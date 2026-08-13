@@ -1,0 +1,3 @@
+interface:
+  display_name: "评审反馈分流"
+  short_description: "登记并将反馈回流到正确的处理环节"

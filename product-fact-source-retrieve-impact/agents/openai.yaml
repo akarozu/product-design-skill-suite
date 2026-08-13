@@ -1,0 +1,3 @@
+interface:
+  display_name: "事实检索与影响判断"
+  short_description: "检索当前事实并识别需求影响范围"

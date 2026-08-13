@@ -1,0 +1,3 @@
+interface:
+  display_name: "HTML 可运行原型"
+  short_description: "根据 PRD 与 UI 决策制作可验证原型"

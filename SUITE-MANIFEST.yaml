@@ -1,0 +1,41 @@
+name: product-design-skill-suite
+version: 0.6
+updated: 2026-08-04
+authority: 可复用产品设计工作流物料的唯一权威来源。
+entry_skill: product-design-orchestrator
+first_use_guide: product-design-orchestrator/references/first-use-guide.md
+fact_source_first_build_guide: product-fact-source-build/references/first-build-guide.md
+skills:
+  - product-design-orchestrator
+  - requirement-intake
+  - product-requirement-analysis
+  - product-fact-source-build
+  - product-fact-source-retrieve-impact
+  - product-fact-source-maintain
+  - prd-writing
+  - product-ui-system
+  - exploration-prototype
+  - html-prototype-builder
+  - prd-prototype-consistency
+  - version-freeze-review-package
+  - review-feedback-triage
+shared_resources:
+  workflow: shared/workflow/
+  stage_cards: shared/stage-cards/
+  methods: shared/methods/
+  templates: shared/templates/
+  checklists: shared/checklists/
+  fact_source_workflow: shared/product-fact-source-workflow/
+  tools: shared/tools/
+  prototype_resources: shared/prototype-resources/
+  workspace_template: shared/workspace-template/
+  initializer: scripts/init-product-design-workspace.js
+runtime_workspace_boundary:
+  bundled:
+    - 通用工作流契约、SOP、模板、检查清单、事实卡模板和工具。
+  excluded:
+    - 产品专属事实源记录、需求、原型、反馈、发布快照和凭据。
+runtime_compatibility:
+  core_contract: SKILL.md、shared/、scripts/ 与 shared/workflow/AGENT-ONBOARDING.md 是跨运行时权威来源。
+  supported_entrypoints: [codex, hermes, workbuddy, claude-code, generic-agent]
+  adapters: adapters/

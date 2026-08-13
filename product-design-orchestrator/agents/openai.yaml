@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品设计助手"
+  short_description: "从项目创建到需求、原型与评审的一站式引导"
+  default_prompt: "使用 $product-design-orchestrator 引导我新建或继续一个产品设计项目。"

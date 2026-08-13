@@ -1,0 +1,3 @@
+interface:
+  display_name: "产品事实源回写维护"
+  short_description: "将已生效变化回写为当前系统事实"

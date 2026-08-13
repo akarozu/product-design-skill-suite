@@ -1,0 +1,3 @@
+interface:
+  display_name: "PRD 规范化与编写"
+  short_description: "产出可开发、可测试的需求规格"

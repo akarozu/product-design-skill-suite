@@ -1,0 +1,3 @@
+interface:
+  display_name: "PRD 与原型一致性检查"
+  short_description: "定位规格、原型与依赖之间的漂移"

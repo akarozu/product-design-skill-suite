@@ -1,0 +1,138 @@
+manifest_version: 1
+updated: 2026-08-04
+
+path_base: manifest_dir
+
+skill_call_policy:
+  pm_default_entry: product-design-orchestrator
+  professional_skills: 由总控按路由隐式调用；用户明确提出专业任务时也可直接调用。
+  direct_call_rule: 直接调用专业 Skill 不得绕过目标产物的前置条件和门禁。
+
+skill_lifecycle:
+  stable: 已纳入标准交付流程并受套件自检覆盖。
+  experimental: 可选能力，需在 state.md 记录使用目的和风险。
+  deprecated: 仅为旧项目兼容保留，不得用于新迭代。
+
+# 按以下顺序解析 Skill：
+# {skill_search_path}/{local_path}
+# 除非以 "~" 或 "/" 开头，否则路径均相对此清单。
+skill_search_paths:
+  - ../..
+  - ~/.codex/skills
+
+resolution_rules:
+  - 正常执行工作流时不从 GitHub 获取 Skill。
+  - GitHub 仓库仅用于安装或版本同步，不是运行时依赖。
+  - 使用 skill_search_paths 中第一个存在的本地路径。
+  - required 为 true 的 Skill 缺失时，阻塞对应环节。
+  - required 为 false 的 Skill 缺失时，说明降级方法，并在 state.md 和 change-log.md 中记录风险。
+  - 使用 Skill 时，在环节产物中记录其解析路径及版本或提交。
+
+skills:
+  product-design-orchestrator:
+    required: true
+    local_path: product-design-orchestrator
+    repo: local-skill-suite
+    version: 0.6
+    used_in: [stage-1, stage-2, stage-3, stage-4, stage-5, stage-6]
+    purpose: 路由 PM 请求、盘点已有产物，并选择最小必要能力。
+
+  requirement-intake:
+    required: true
+    local_path: requirement-intake
+    repo: local-skill-suite
+    version: 0.6
+    used_in: [stage-1]
+    purpose: 导入和澄清需求材料，不丢失原始意图。
+
+  product-fact-source-build:
+    required: false
+    local_path: product-fact-source-build
+    repo: local-skill-suite
+    version: 0.6
+    used_in: [stage-1, stage-6]
+    purpose: 根据确认过的证据建立或重建当前系统产品事实源。
+
+  product-fact-source-retrieve-impact:
+    required: true
+    local_path: product-fact-source-retrieve-impact
+    repo: local-skill-suite
+    version: 0.6
+    used_in: [stage-2]
+    purpose: 检索当前事实并建立可追溯的影响上下文。
+
+  product-requirement-analysis:
+    required: true
+    local_path: product-requirement-analysis
+    repo: local-skill-suite
+    version: 0.6
+    used_in:
+      - stage-2
+    purpose: 将 intake.md 和 product-fact-context.md 转化为 analysis.md，以有证据的分轮方式澄清阻塞性产品决策。
+
+  prd-writing:
+    required: true
+    local_path: prd-writing
+    repo: local-skill-suite
+    version: 0.6
+    used_in: [stage-3]
+    purpose: 规范化并补全可开发、可测试的 PRD。
+
+  product-ui-system:
+    required: true
+    local_path: product-ui-system
+    repo: local-skill-suite
+    version: 0.6
+    used_in:
+      - stage-3
+    purpose: 新系统提出并确认最小 UI 方向；既有系统决定复用、扩展或新增 UI 模式。
+
+  exploration-prototype:
+    required: false
+    local_path: exploration-prototype
+    repo: local-skill-suite
+    version: 0.6
+    used_in: [stage-2, stage-3]
+    purpose: 用可丢弃的探索原型验证 UI、交互、状态或规则问题，不替代正式规格原型。
+    lifecycle: experimental
+
+  html-prototype-builder:
+    required: true
+    local_path: html-prototype-builder
+    repo: local-skill-suite
+    version: 0.6
+    used_in:
+      - stage-3
+    purpose: 制作与 PRD 和 UI 模式对齐的可运行 HTML 原型。
+
+  prd-prototype-consistency:
+    required: true
+    local_path: prd-prototype-consistency
+    repo: local-skill-suite
+    version: 0.6
+    used_in: [stage-4]
+    purpose: 发现并记录 PRD、原型、依赖和事实上下文之间的漂移。
+
+  version-freeze-review-package:
+    required: true
+    local_path: version-freeze-review-package
+    repo: local-skill-suite
+    version: 0.6
+    used_in: [stage-4]
+    purpose: 创建不可变发布快照和 Multica 评审交付包。
+
+  review-feedback-triage:
+    required: true
+    local_path: review-feedback-triage
+    repo: local-skill-suite
+    version: 0.6
+    used_in: [stage-5]
+    purpose: 分类反馈并完成回流，不改写冻结源文件。
+
+  product-fact-source-maintain:
+    required: true
+    local_path: product-fact-source-maintain
+    repo: local-skill-suite
+    version: 0.6
+    used_in: [stage-6]
+    purpose: 将已生效变化回写至事实源和基线原型。

@@ -1,0 +1,333 @@
+name: product-design-agent-workflow
+version: 0.6
+updated: 2026-08-04
+language: zh-CN
+canonical_terms:
+  fact_source_zh: 产品事实源
+  fact_source_en: product fact source
+  fact_source_path: product-fact-source
+  prototype_repo_path: product-prototypes
+  prototype_repo_url: https://github.com/akarozu/product-prototypes
+  iteration_state_file: requirements/iterations/{iteration-id}/state.md
+entrypoints:
+  start_here: START-HERE.md
+  agent_onboarding: AGENT-ONBOARDING.md
+  human_protocol: PRODUCT-DESIGN-PROTOCOL.md
+  codex_protocol: CODEX.md
+  cross_agent_onboarding: AGENT-ONBOARDING.md
+  skills_manifest: skills.manifest.yaml
+  overview: current-analysis.md
+  stage_cards: stage-cards/
+  methods: methods/
+  templates: templates/
+  checklists: checklists/
+  product_prototypes: product-prototypes/
+  product_fact_source_workflow: product-fact-source-workflow/
+  context_recovery: methods/context-recovery/README.md
+  v0_4_design: WORKFLOW-V0.4-DESIGN.md
+entry_router:
+  required_before_module: true
+  is_lifecycle_stage: false
+  responsibilities:
+    - Identify user intent, existing artifacts, target action, maturity, missing prerequisites, and callable module.
+    - Preserve and register externally supplied artifacts before normalizing or modifying them.
+    - Record the routing decision in requirements/iterations/{iteration-id}/state.md.
+  rule: Direct module invocation is allowed; bypassing the target action's gate is not.
+artifact_maturity:
+  ordered_values:
+    - imported
+    - normalized
+    - fact_checked
+    - review_candidate
+    - frozen
+  rules:
+    - imported artifacts preserve external intent and are not assumed correct.
+    - normalized artifacts may be structurally compliant but cannot be frozen without fact checking and review-candidate checks.
+    - frozen artifacts must point to an immutable snapshot and, when available, a Git commit or tag.
+delivery_status:
+  values: [not_submitted, multica_reviewing, revision_required, approved, developing, effective, cancelled, archived]
+  rule: only iterations with delivery_status effective may update the current-system fact source.
+modules:
+  - id: intake
+    stage: stage-1
+    direct_inputs: [idea, feedback, legacy_prd, screenshot, prototype]
+  - id: analysis
+    stage: stage-2
+    direct_inputs: [requirement, change_request, impact_question]
+  - id: spec-prototype
+    stage: stage-3
+    direct_inputs: [prd_draft, page_description, prototype_draft]
+  - id: freeze-review
+    stage: stage-4
+    direct_inputs: [review_candidate_prd, review_candidate_prototype]
+  - id: feedback
+    stage: stage-5
+    direct_inputs: [review_feedback, business_feedback, development_feedback]
+  - id: fact-maintenance
+    stage: stage-6
+    direct_inputs: [effective_confirmation, acceptance_record, release_record]
+global_rules:
+  - The workflow uses one product design agent as the PM-facing entrypoint.
+  - Internal skills are capabilities, not separate PM-facing agents.
+  - Conversation context is not a fact source or task state source.
+  - Each iteration must maintain requirements/iterations/{iteration-id}/state.md.
+  - Stage gates must use checklists/stage-gate-check.md.
+  - current-analysis.md is for background and decisions, not default execution.
+  - product-fact-source/ is the only long-lived current-system fact source.
+  - product-prototypes/ is the independent HTML prototype asset repository.
+  - Iteration PRDs describe changes, not the whole current system.
+  - HTML prototypes are runnable specifications and must stay aligned with PRDs.
+  - Iteration prototypes must not overwrite baseline prototypes before effective confirmation.
+  - Frozen review versions must not be overwritten.
+  - Multica feedback must be classified before source files are changed.
+  - Unconfirmed changes must not be written into product-fact-source/.
+  - product-fact-source/ is product-side internal material and is not a default Multica deliverable.
+  - Pending changes before effective confirmation must be tracked in requirements/pending-change-register.md, not product-fact-source/.
+  - Later iterations may depend on pending changes only when the dependency version, status, files, and fallback handling are explicit in PRD/prototype/freeze records.
+  - A completed artifact gate and the user's authorization to enter another module are separate checks.
+  - After each module gate passes, the agent must summarize the result and ask the user before entering another module unless the user explicitly requested continuous execution.
+  - Skills are resolved from skills.manifest.yaml and local search paths; GitHub is not a runtime dependency.
+  - Required skills missing from all local search paths block the corresponding stage; optional skills may be skipped only with explicit fallback notes in state.md/change-log.md.
+stages:
+  - id: stage-1
+    name: 需求输入、轻量现状预检、澄清与问题定义
+    card: stage-cards/stage-1-intake.md
+    trigger_examples:
+      - 创建一个需求
+      - 整理这个想法
+      - 帮我澄清这个需求
+    inputs:
+      - user_input
+      - requirements/iterations/{iteration-id}/state.md if recovering existing iteration
+      - product-fact-source/index.md
+      - product-fact-source/glossary.md
+      - product-fact-source/domain-model.md if present
+      - requirements/pending-change-register.md if dependency exists
+    outputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - requirements/iterations/{iteration-id}/README.md
+      - requirements/iterations/{iteration-id}/intake.md
+      - requirements/iterations/{iteration-id}/change-log.md
+      - requirements/pending-change-register.md if dependency exists or current iteration enters pending state
+      - product-prototypes/iterations/{iteration-id}/README.md
+    methods:
+      - methods/iteration-start/README.md
+      - methods/requirement-intake/README.md
+      - methods/requirement-intake/requirement-clarification-risk-followup.md
+    skills:
+      - product-design-orchestrator
+      - requirement-intake
+    templates:
+      - templates/iteration-state.md
+      - templates/iteration-readme.md
+      - templates/requirement-intake.md
+      - templates/pending-change-register.md
+      - templates/change-log.md
+      - templates/prototype-readme.md
+    gate: 输入、预检与澄清门禁
+    checklists:
+      - checklists/stage-gate-check.md
+    next: stage-2
+  - id: stage-2
+    name: 正式产品事实源检索、影响分析与需求分析
+    card: stage-cards/stage-2-analysis.md
+    trigger_examples:
+      - 分析这个需求
+      - 判断影响范围
+      - 生成 analysis.md
+    inputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - requirements/iterations/{iteration-id}/intake.md
+      - product-fact-source/index.md
+      - product-fact-source/glossary.md
+      - product-fact-source/**/*.md
+      - requirements/pending-change-register.md if dependency exists
+    outputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - requirements/iterations/{iteration-id}/product-fact-context.md
+      - requirements/iterations/{iteration-id}/analysis.md
+    methods:
+      - product-fact-source-workflow/retrieve-and-impact-analysis.md
+      - methods/product-fact-retrieve-impact/README.md
+      - methods/requirement-analysis/README.md
+      - methods/requirement-analysis/decision-clarification.md
+    templates:
+      - templates/product-fact-context-pack.md
+      - templates/requirement-analysis.md
+    skills:
+      - product-design-orchestrator
+      - product-fact-source-retrieve-impact
+      - product-requirement-analysis
+    gate: 分析与影响门禁
+    checklists:
+      - checklists/stage-gate-check.md
+      - checklists/product-fact-quality-check.md
+    next: stage-3
+  - id: stage-3
+    name: 需求规格、UI 规范与 HTML 原型制作
+    card: stage-cards/stage-3-spec-prototype.md
+    trigger_examples:
+      - 生成 PRD
+      - 生成 HTML 原型
+      - 设计 UI 规范
+    inputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - requirements/iterations/{iteration-id}/analysis.md
+      - requirements/iterations/{iteration-id}/product-fact-context.md
+      - requirements/pending-change-register.md if dependency exists
+      - ui-system/
+    outputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - requirements/iterations/{iteration-id}/shared-context.md
+      - requirements/iterations/{iteration-id}/surfaces/{surface-id}/prd.md (preferred for new iterations)
+      - requirements/iterations/{iteration-id}/admin-prd.md and mobile-prd.md (legacy-compatible)
+      - requirements/iterations/{iteration-id}/product-fact-update-checklist.md
+      - requirements/iterations/{iteration-id}/ui-design-proposal.md for a new system without an effective UI baseline
+      - ui-system/
+      - requirements/iterations/{iteration-id}/ui-pattern-decision.md
+      - product-prototypes/iterations/{iteration-id}/{surface-id}/{version}/
+      - requirements/pending-change-register.md if dependency exists or current iteration enters pending state
+    methods:
+      - methods/prd-writing/README.md
+      - methods/prd-writing/
+      - methods/prototype-design/design-capability-workflow.md
+      - methods/prototype-design/html-prototype-standards.md
+      - methods/prototype-design/interaction-states.md
+      - ../prototype-resources/prototype-management.md
+    templates:
+      - templates/shared-context.md
+      - templates/iteration-prd.md
+      - templates/ui-design-proposal.md
+      - templates/product-fact-update-checklist.md
+    skills:
+      - product-design-orchestrator
+      - prd-writing
+      - product-ui-system
+      - exploration-prototype
+      - html-prototype-builder
+    gate: 规格与原型完整性门禁
+    checklists:
+      - checklists/stage-gate-check.md
+      - checklists/prd-quality-check.md
+      - checklists/prototype-quality-check.md
+    next: stage-4
+  - id: stage-4
+    name: 内部修订、一致性检查、版本冻结与交付包生成
+    card: stage-cards/stage-4-freeze-review-package.md
+    trigger_examples:
+      - 修改需求和原型
+      - 检查需求和原型
+      - 冻结并生成 Multica 交付包
+    inputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - requirements/iterations/{iteration-id}/shared-context.md
+      - requirements/iterations/{iteration-id}/admin-prd.md
+      - requirements/iterations/{iteration-id}/mobile-prd.md
+      - product-prototypes/iterations/{iteration-id}/
+      - ../prototype-resources/prototype-management.md
+      - requirements/iterations/{iteration-id}/product-fact-context.md
+      - requirements/pending-change-register.md if dependency exists
+      - requirements/iterations/{iteration-id}/change-log.md
+    outputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - requirements/iterations/{iteration-id}/consistency-check.md
+      - requirements/iterations/{iteration-id}/freeze-record.md
+      - requirements/iterations/{iteration-id}/releases/{version}/
+      - product-prototypes/iterations/{iteration-id}/releases/{version}/
+      - reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md
+      - reviews/multica/pending/{iteration-id}/delivery/{version}/delivery-manifest.md
+      - reviews/multica/pending/{iteration-id}/submission-record.md
+      - requirements/pending-change-register.md
+    methods:
+      - methods/consistency-check/README.md
+      - methods/version-management/README.md
+      - methods/multica-review-package/README.md
+    skills:
+      - product-design-orchestrator
+      - prd-prototype-consistency
+      - version-freeze-review-package
+    templates:
+      - templates/consistency-check.md
+      - templates/version-freeze.md
+      - templates/multica-review-package.md
+      - templates/delivery-manifest.md
+      - templates/submission-record.md
+    checklists:
+      - checklists/stage-gate-check.md
+      - checklists/prd-prototype-consistency-check.md
+      - checklists/multica-review-readiness-check.md
+    gate: 修订、检查、冻结与交付包门禁
+    next: stage-5
+  - id: stage-5
+    name: Multica 反馈回收与分流
+    card: stage-cards/stage-5-feedback.md
+    trigger_examples:
+      - 处理 Multica 反馈
+      - 根据评审意见修改
+      - 分类这些反馈
+    inputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - requirements/iterations/{iteration-id}/freeze-record.md
+      - reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md
+      - reviews/multica/pending/{iteration-id}/submission-record.md
+      - requirements/iterations/{iteration-id}/product-fact-context.md
+      - requirements/iterations/{iteration-id}/consistency-check.md
+      - requirements/pending-change-register.md if dependency exists or feedback changes current pending status
+      - multica_feedback
+    outputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - reviews/multica/feedback/{iteration-id}/review-feedback.md
+      - requirements/iterations/{iteration-id}/revision-summary.md
+      - requirements/iterations/{iteration-id}/product-fact-update-checklist.md
+      - requirements/pending-change-register.md if dependency exists or current iteration status changes
+    methods:
+      - methods/review-feedback-recovery/README.md
+    skills:
+      - product-design-orchestrator
+      - review-feedback-triage
+    templates:
+      - templates/review-feedback.md
+      - templates/revision-summary.md
+    checklists:
+      - checklists/stage-gate-check.md
+      - checklists/feedback-processing-check.md
+    possible_returns:
+      - stage-2
+      - stage-3
+      - stage-4
+    next: stage-6
+  - id: stage-6
+    name: 产品事实源回写与快照维护
+    card: stage-cards/stage-6-fact-source-maintenance.md
+    trigger_examples:
+      - 更新产品事实源
+      - 回写已生效需求
+      - 生成事实源快照
+    inputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - requirements/iterations/{iteration-id}/product-fact-update-checklist.md
+      - requirements/iterations/{iteration-id}/revision-summary.md
+      - requirements/pending-change-register.md
+      - effective_confirmation
+    outputs:
+      - requirements/iterations/{iteration-id}/state.md
+      - requirements/iterations/{iteration-id}/product-fact-update-record.md
+      - product-fact-source/index.md
+      - product-fact-source/**/*.md
+      - snapshots/product-fact-source/{snapshot-id}/
+      - product-prototypes/baseline/
+      - product-prototypes/baseline/prototype-map.md
+      - requirements/pending-change-register.md
+    methods:
+      - methods/product-fact-maintenance/README.md
+      - product-fact-source-workflow/maintain-product-fact-source.md
+    skills:
+      - product-design-orchestrator
+      - product-fact-source-maintain
+    templates:
+      - templates/product-fact-update-record.md
+    checklists:
+      - checklists/stage-gate-check.md
+      - checklists/product-fact-quality-check.md
+    gate: 产品事实源回写门禁
+    next: archived

@@ -1,0 +1,3 @@
+interface:
+  display_name: "UI 方案与模式决策"
+  short_description: "决定 UI 复用、扩展或新系统方向"
