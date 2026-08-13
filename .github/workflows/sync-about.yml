@@ -10,9 +10,6 @@ on:
 jobs:
   sync-about:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      metadata: write
     steps:
       - uses: actions/checkout@v4
 
