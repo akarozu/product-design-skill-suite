@@ -5,6 +5,8 @@ description: 检索已确认的产品现状，并判断需求或变更的直接�
 
 # 事实检索与影响判断
 
+执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+
 ## 核心步骤
 
 1. 读取 `../shared/product-fact-source-workflow/retrieve-and-impact-analysis.md`、`../shared/methods/domain-modeling.md`、目标工作区的索引、术语表、领域模型及相关对象卡。事实源为空、未命中或覆盖不足时，先按 SOP 发起“迭代驱动渐进建设”：从本次需求推导最小对象集，自动检索工作区证据，再只引导用户补充阻塞事实。

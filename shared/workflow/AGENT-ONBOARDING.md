@@ -6,7 +6,7 @@
 
 本文件用于把 `product-design/` 工作区交给 Codex、Hermes、WorkBuddy、Claude、Multica 或其他智能体执行。
 
-它只提供接手入口和 Prompt，不重复阶段流程。阶段细节以以下文件为准：
+它只提供接手入口和 Prompt，不重复阶段流程。开始前先读取 `SUITE-RESOURCE-RESOLUTION.md`，定位完整套件的 `{resources_root}` 与目标 `{project_root}`；专业 Skill 脱离完整分发包时不得猜测共享资源路径。阶段细节以以下文件为准：
 
 ```text
 PRODUCT-DESIGN-PROTOCOL.md

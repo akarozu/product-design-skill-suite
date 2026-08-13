@@ -10,7 +10,7 @@
 | 迭代 ID | `{iteration-id}` |
 | 冻结版本 | `{version}` |
 | 交付根目录 | `reviews/multica/pending/{iteration-id}/delivery/{version}/` |
-| 交付清单 | `delivery/{version}/delivery-manifest.md` |
+| 完整性附件 | `delivery/{version}/package-manifest.json` |
 | 快照 / 交付载荷哈希 |  |
 
 ## 2. 分发与访问验证

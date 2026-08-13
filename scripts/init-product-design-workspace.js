@@ -49,12 +49,14 @@ try {
   fs.mkdirSync(target, { recursive: false });
   [
     'requirements/iterations',
+    'requirements/iterations/.template/working/surfaces',
     'reviews/multica/pending',
     'reviews/multica/feedback',
     'snapshots/product-fact-source',
     'product-prototypes/baseline/admin',
     'product-prototypes/baseline/mobile',
     'product-prototypes/iterations',
+    'product-prototypes/iterations/.template/working',
     'product-prototypes/shared',
     'product-fact-source/source-inventory',
     'product-fact-source/extraction-candidates',
@@ -83,6 +85,8 @@ try {
     'fact_source_status: empty',
   ].join('\n') + '\n');
   write('requirements/pending-change-register.md', '# 待生效变更登记\n\n| 需求 ID | 迭代 ID | 需求名称 | 状态 | 冻结快照 | 可被后续需求依赖 | 最近更新时间 |\n|---|---|---|---|---|---|---|\n| 暂无 |  |  |  |  |  |  |\n');
+  write('requirements/iterations/.template/README.md', '# 新迭代目录模板\n\n每个新迭代在本目录外创建 `{iteration-id}/`，并使用 `working/` 保存可修改的输入、分析、PRD 和共享上下文。只有通过冻结的版本可写入 `releases/{version}/`；评审、开发和依赖必须引用该快照，不能引用 `working/`。\n');
+  write('product-prototypes/iterations/.template/README.md', '# 新迭代原型目录模板\n\n当前可修改原型放在 `{iteration-id}/working/{surface-id}/`；冻结后复制到 `{iteration-id}/releases/{version}/{surface-id}/`。\n');
   write('product-fact-source/README.md', '# 产品事实源\n\n本目录只记录已确认且已生效的当前系统事实。草稿、评审中、开发中和推断内容不得写入主体。\n\n原始资料先经过结构化分析，候选抽取包保存在 `extraction-candidates/`；只有经确认并编译的候选才能写入本目录的正式事实卡、领域模型和索引。\n');
   write('product-fact-source/extraction-candidates/README.md', '# 事实候选抽取包\n\n本目录保存原始材料结构化分析后的候选事实批次，不是产品事实源主体。每批按 Skill 套件的 `fact-extraction-candidate.md` 模板创建；仅已确认候选可被编译为正式事实卡。\n');
   write('product-fact-source/index.md', '# 产品事实源索引\n\n当前尚未建立事实卡。先使用 `product-fact-source-build` Skill 导入已确认的当前系统资料。\n');

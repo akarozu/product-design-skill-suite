@@ -36,8 +36,9 @@
 
 | 端 | 版本 | 路径 | 对应 PRD | 状态 |
 |---|---|---|---|---|
-| 管理后台 | `v0.1-draft` | `product-prototypes/iterations/{iteration-id}/admin/v0.1-draft/` | `requirements/iterations/{iteration-id}/admin-prd.md` | 未创建 / 草稿 / 已冻结 |
-| 移动端 | `v0.1-draft` | `product-prototypes/iterations/{iteration-id}/mobile/v0.1-draft/` | `requirements/iterations/{iteration-id}/mobile-prd.md` | 未创建 / 草稿 / 已冻结 |
+| 管理后台 | `working` | `product-prototypes/iterations/{iteration-id}/working/admin/` | `requirements/iterations/{iteration-id}/working/surfaces/admin/prd.md` | 未创建 / 草稿 |
+| 移动端 | `working` | `product-prototypes/iterations/{iteration-id}/working/mobile/` | `requirements/iterations/{iteration-id}/working/surfaces/mobile/prd.md` | 未创建 / 草稿 |
+| `{surface-id}` | `{version}` | `product-prototypes/iterations/{iteration-id}/releases/{version}/{surface-id}/` | `requirements/iterations/{iteration-id}/releases/{version}/surfaces/{surface-id}/prd.md` | 已冻结 |
 
 ## 3. 运行方式
 

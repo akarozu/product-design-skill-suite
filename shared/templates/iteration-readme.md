@@ -20,12 +20,11 @@
 
 | 文件 | 状态 | 说明 |
 |---|---|---|
-| `intake.md` | 已创建 / 未创建 | 需求输入记录 |
-| `product-fact-context.md` | 已创建 / 未创建 | 产品事实源上下文包 |
-| `analysis.md` | 已创建 / 未创建 | 需求分析报告 |
-| `shared-context.md` | 已创建 / 未创建 / 不适用 | 跨端共享上下文 |
-| `admin-prd.md` | 已创建 / 未创建 / 不适用 | 管理后台 PRD |
-| `mobile-prd.md` | 已创建 / 未创建 / 不适用 | 移动端 PRD |
+| `working/intake.md` | 已创建 / 未创建 | 需求输入记录 |
+| `working/product-fact-context.md` | 已创建 / 未创建 | 产品事实源上下文包 |
+| `working/analysis.md` | 已创建 / 未创建 | 需求分析报告 |
+| `working/shared-context.md` | 已创建 / 未创建 / 不适用 | 跨端共享上下文 |
+| `working/surfaces/{surface-id}/prd.md` | 已创建 / 未创建 / 不适用 | 端侧 PRD |
 | `change-log.md` | 已创建 / 未创建 | 内部修订记录 |
 | `consistency-check.md` | 已创建 / 未创建 | PRD 与原型一致性检查 |
 | `freeze-record.md` | 已创建 / 未创建 | 版本冻结记录 |
@@ -35,7 +34,8 @@
 
 | 端 | 版本 | 路径 | 状态 |
 |---|---|---|---|
-| `{surface-id}` | `{version}` | `requirements/iterations/{iteration-id}/surfaces/{surface-id}/prd.md` | `product-prototypes/iterations/{iteration-id}/{surface-id}/{version}/` | 未创建 / 草稿 / 已冻结 |
+| `{surface-id}` | `working` | `requirements/iterations/{iteration-id}/working/surfaces/{surface-id}/prd.md` | `product-prototypes/iterations/{iteration-id}/working/{surface-id}/` | 未创建 / 草稿 |
+| `{surface-id}` | `{version}` | `requirements/iterations/{iteration-id}/releases/{version}/surfaces/{surface-id}/prd.md` | `product-prototypes/iterations/{iteration-id}/releases/{version}/{surface-id}/` | 已冻结 |
 
 ## 4. 当前结论
 

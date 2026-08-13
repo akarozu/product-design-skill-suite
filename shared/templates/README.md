@@ -27,7 +27,7 @@
 | `consistency-check.md` | `consistency-check.md` | 阶段 4 |
 | `version-freeze.md` | `freeze-record.md` | 阶段 4 |
 | `multica-review-package.md` | `multica-review-package.md` | 阶段 4 |
-| `delivery-manifest.md` | `delivery-manifest.md` | 阶段 4，生成跨机便携交付包时 |
+| `package-manifest.json` | `package-manifest.json` | 阶段 4，便携交付包的机器可校验完整性附件 |
 | `submission-record.md` | `submission-record.md` | 阶段 4，记录共享与跨机验证后是否提交 |
 | `review-feedback.md` | `review-feedback.md` | 阶段 5 |
 | `revision-summary.md` | `revision-summary.md` | 阶段 5 |
@@ -44,7 +44,7 @@ iteration-state.md + requirement-intake.md + change-log.md
 → shared-context.md + iteration-prd.md + prototype-readme.md
 → consistency-check.md
 → version-freeze.md
-→ delivery/{version}/multica-review-package.md + delivery-manifest.md
+→ delivery/{version}/multica-review-package.md + package-manifest.json
 → submission-record.md（共享或提交时）
 → review-feedback.md
 → revision-summary.md

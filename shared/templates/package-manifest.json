@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "package_type": "multica-portable-delivery",
+  "requirement_id": "{REQ-ID}",
+  "iteration_id": "{iteration-id}",
+  "version": "{version}",
+  "entrypoint": "multica-review-package.md",
+  "source_snapshots": {
+    "requirements": "requirements/iterations/{iteration-id}/releases/{version}/",
+    "prototypes": "product-prototypes/iterations/{iteration-id}/releases/{version}/"
+  },
+  "files": [
+    {
+      "role": "review_entrypoint",
+      "path": "multica-review-package.md",
+      "sha256": "{sha256}"
+    }
+  ],
+  "generated_at": "{ISO-8601}",
+  "package_sha256": "{sha256}"
+}

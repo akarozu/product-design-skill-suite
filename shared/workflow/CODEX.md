@@ -23,6 +23,8 @@ checklists/
 
 `current-analysis.md` 只用于追溯背景，不作为默认执行手册。
 
+执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}` 和 `{project_root}`。所有 Node 校验命令必须使用 `{resources_root}/tools/...` 的绝对路径，不依赖当前 shell 目录。
+
 ## 2. 启动读取
 
 新任务默认读取：

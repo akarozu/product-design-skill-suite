@@ -20,8 +20,8 @@ product-prototypes/
     README.md
     change-log.md
     review-notes.md
-    admin/{version}/
-    mobile/{version}/
+    working/{surface-id}/
+    releases/{version}/{surface-id}/
 ```
 
 需求文档只引用原型路径、页面 ID、运行方式和 Git commit / tag，不嵌入 HTML 文件。
@@ -31,8 +31,8 @@ product-prototypes/
 | 输入 | 目的 |
 |---|---|
 | `analysis.md` | 原型目标和范围 |
-| `admin-prd.md` / `mobile-prd.md` | 页面、字段、操作、状态、权限 |
-| `shared-context.md` | 跨端共享规则 |
+| `working/surfaces/{surface-id}/prd.md` | 页面、字段、操作、状态、权限 |
+| `working/shared-context.md` | 跨端共享规则 |
 | `product-fact-context.md` | 当前事实和约束 |
 | `ui-system/` | UI 规范和实现规则 |
 | `../../prototype-resources/prototype-management.md` | 原型引用管理 |
@@ -99,13 +99,7 @@ prototype-readme.md
 
 新系统的 `direction-draft` 仅用于 UI 方向确认，未取得方案卡确认前不得作为本节所称的正式原型、评审输入或冻结对象。
 
-## 7. 端侧规则
-
-| 端 | 规则 |
-|---|---|
-| 管理后台 | 优先桌面宽度；表格、筛选、操作区不能错位；信息密度服务扫描和处理 |
-| 移动端 | 优先手机宽度；操作可触达；文案不溢出；不依赖悬停 |
-| 跨端 | 分别生成管理后台和移动端原型，共享规则写入 `shared-context.md` |
+端侧差异读取 `admin-console.md` 或 `mobile-app.md`；跨端共享规则写入 `working/shared-context.md`。
 
 ## 8. UI 一致性
 
@@ -140,14 +134,3 @@ prototype-readme.md
 | 可追溯 | PRD 页面、字段、操作、状态能在原型中找到 |
 | 上下文保真 | 既有页面改造可定位基线/当前页面依据，原型展示必要页面上下文和变更位置；缺少依据时已明确标记待核验 |
 | 版本一致 | 原型路径和 commit / tag 与冻结记录一致 |
-
-## 11. 常见故障处理
-
-| 现象 | 处理 |
-|---|---|
-| 页面空白 | 检查 JS 初始化、根节点、脚本加载顺序 |
-| 样式丢失 | 改用相对路径和本地样式 |
-| 点击无反应 | 检查事件绑定、选择器和函数名 |
-| 状态切换失败 | 统一状态常量、CSS class 和 JS 逻辑 |
-| 本地跳转失败 | 使用相对路径 |
-| 移动端错位 | 回到移动端页面模式重新约束布局 |

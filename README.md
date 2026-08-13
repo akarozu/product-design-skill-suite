@@ -1,12 +1,6 @@
 # 产品设计 Skill 套件
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.6-blue.svg)](./SUITE-MANIFEST.yaml)
-[![Skills](https://img.shields.io/badge/skills-13-green.svg)](./SUITE-MANIFEST.yaml)
-
-这是一个中文的产品设计工作流套件：产品经理通过"产品设计总控与引导"处理任意入口的需求，智能体再按需调用需求接入、事实检索、分析、PRD、UI、原型、冻结、反馈和事实维护能力。
-
-> 本仓库遵循 [MIT License](./LICENSE)。
+这是一个中文的产品设计工作流套件：产品经理通过“产品设计总控与引导”处理任意入口的需求，智能体再按需调用需求接入、事实检索、分析、PRD、UI、原型、冻结、反馈和事实维护能力。
 
 ## 跨运行时原则
 
@@ -14,12 +8,14 @@
 
 | 运行环境 | 推荐入口 |
 |---|---|
-| Codex | 安装 `skills/` 下各 Skill；`agents/openai.yaml` 提供界面名称与简介。 |
+| Codex | 安装完整构建包中的 `skills/` 目录；`agents/openai.yaml` 提供界面名称与简介。 |
 | Hermes / WorkBuddy | 导入通用包，使用 `shared/workflow/AGENT-ONBOARDING.md` 的通用启动 Prompt。 |
 | Claude Code | 构建 Claude Plugin 包后安装；其入口也遵循通用启动 Prompt。 |
 | 其他智能体 | 使用通用包与 `AGENT-ONBOARDING.md`，将当前工作区路径和任务描述提供给智能体。 |
 
-> WorkBuddy 等会保留对话或项目记忆的运行环境，卸载再安装 Skill 不等于清空工作区上下文。套件以"本次任务是否确认有效工作区"而不是"是否第一次安装"决定是否引导；未提供工作区时应重新显示新建 / 继续 / 导入 / 建立事实源入口。
+> 必须保持 `skills/{skill-name}` 和 `skills/shared` 同级；专业 Skill 不能脱离共享资源单独安装。资源定位、源码与分发目录差异见 [`SUITE-RESOURCE-RESOLUTION.md`](shared/workflow/SUITE-RESOURCE-RESOLUTION.md)。
+
+> WorkBuddy 等会保留对话或项目记忆的运行环境，卸载再安装 Skill 不等于清空工作区上下文。套件以“本次任务是否确认有效工作区”而不是“是否第一次安装”决定是否引导；未提供工作区时应重新显示新建 / 继续 / 导入 / 建立事实源入口。
 
 ## 构建分发包
 

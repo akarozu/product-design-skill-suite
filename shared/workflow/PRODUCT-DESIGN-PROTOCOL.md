@@ -55,7 +55,7 @@ methods/context-recovery/README.md
 7. 管理后台和移动端分别维护需求与原型，跨端规则写入 `shared-context.md`。
 8. Multica 交付包是正式交付入口，不替代 PRD 或原型；产品事实源默认不交付给 Multica。
 9. 未确认生效的内容不得写入 `product-fact-source/` 主体。
-10. 冻结版本不得直接覆盖。
+10. 冻结版本不得直接覆盖。新迭代使用 `working/` 与 `releases/{version}/` 分离模型；完整目录、快照清单和旧项目兼容规则见 `ITERATION-VERSION-LAYOUT.md`。
 11. 未上线但已冻结、评审中、开发中或待上线的变化写入 `requirements/pending-change-register.md`，不得当作当前系统事实。
 12. 后续迭代可以依赖待生效变更，但必须显式声明依赖版本、状态和变化后的处理方式。
 13. 阶段产物门禁通过后，必须复述阶段结论、门禁结果、遗留问题和下一阶段动作；跨阶段/跨模块执行前等待用户明确指示，除非用户明确要求连续执行。
@@ -85,8 +85,9 @@ methods/context-recovery/README.md
 | 需求输入 | `intake.md` |
 | 需求分析 | `analysis.md` |
 | 事实上下文 | `product-fact-context.md` |
-| 开发规格 | `admin-prd.md`、`mobile-prd.md`、`shared-context.md` |
-| 迭代原型 | `product-prototypes/iterations/{iteration-id}/{admin|mobile}/{version}/` |
+| 开发规格 | `working/surfaces/{surface-id}/prd.md`、`working/shared-context.md`（旧版 `admin-prd.md`、`mobile-prd.md` 兼容） |
+| 当前工作稿 | `requirements/iterations/{iteration-id}/working/`、`product-prototypes/iterations/{iteration-id}/working/{surface-id}/` |
+| 冻结版本 | `requirements/iterations/{iteration-id}/releases/{version}/`、`product-prototypes/iterations/{iteration-id}/releases/{version}/` |
 | 原型基线 | `product-prototypes/baseline/`、`prototype-map.md` |
 | 可评审版本 | `freeze-record.md` 指向的冻结文件 |
 | Multica 入口 | `reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md` |
@@ -183,13 +184,13 @@ methods/context-recovery/README.md
 - 冻结版 HTML 原型，或说明无需原型。
 - `consistency-check.md` 且无未处理 P0。
 - `freeze-record.md`。
-- `delivery/{version}/multica-review-package.md` 与 `delivery-manifest.md`。
+- `delivery/{version}/multica-review-package.md` 与 `package-manifest.json`。
 
 其中 `product-fact-context.md`、`consistency-check.md`、`freeze-record.md` 是产品侧内部门禁材料，默认不作为 Multica 交付物。
 
 正式交付给 Multica 的内容只包含：
 
-- `delivery/{version}/multica-review-package.md`、交付版 PRD 和 HTML 原型。
+- `delivery/{version}/multica-review-package.md`（唯一业务入口）、交付版 PRD 和 HTML 原型；`package-manifest.json` 仅作包完整性附件。
 - 冻结版 PRD。
 - 冻结版 HTML 原型，或无需原型说明。
 - 必要验收清单；如已包含在 PRD 中，可不单独提供。

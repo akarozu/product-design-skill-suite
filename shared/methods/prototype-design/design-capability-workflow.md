@@ -20,8 +20,8 @@ Skill 路径必须按 `skills.manifest.yaml` 解析。`product-ui-system` 和 `h
 | 输入 | 目的 |
 |---|---|
 | `analysis.md` | 目标、范围、原型指令 |
-| `admin-prd.md` / `mobile-prd.md` | 页面、字段、操作、状态、权限 |
-| `shared-context.md` | 跨端共享规则 |
+| `working/surfaces/{surface-id}/prd.md` | 页面、字段、操作、状态、权限 |
+| `working/shared-context.md` | 跨端共享规则 |
 | `product-fact-context.md` | 当前系统事实和约束 |
 | `ui-system/` | 项目 UI 事实 |
 | `product-prototypes/baseline/prototype-map.md` | 基线原型引用与受影响页面定位 |

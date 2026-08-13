@@ -5,6 +5,8 @@ description: 为需求和原型决定可复用的 UI 页面、组件、交互、
 
 # UI 方案与模式决策
 
+执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+
 ## 核心步骤
 
 1. 读取 `../shared/methods/prototype-design/design-capability-workflow.md`、UI 方案模板及项目中的基线原型、设计令牌和既有模式决策。

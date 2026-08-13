@@ -12,8 +12,8 @@
 
 | 输入 | 规则 |
 |---|---|
-| `shared-context.md` | 跨端需求必读 |
-| `admin-prd.md` / `mobile-prd.md` | 涉及哪个端读哪个 |
+| `working/shared-context.md` | 跨端需求必读 |
+| `working/surfaces/{surface-id}/prd.md` | 涉及哪个端读哪个（旧路径兼容） |
 | HTML 原型目录 | 读取当前版本 |
 | `product-fact-context.md` | 校验当前事实 |
 | `requirements/pending-change-register.md` | 校验待生效前置依赖，存在依赖时读取 |

@@ -85,15 +85,15 @@ requirements/iterations/{iteration-id}/releases/{version}/
 product-prototypes/iterations/{iteration-id}/releases/{version}/
 ```
 
-若使用 Git，记录对应 commit/tag；若未使用 Git，必须保留上述只读快照目录及清单哈希。
+若使用 Git，记录对应 commit/tag；若未使用 Git，必须保留上述只读快照目录及清单哈希。工作稿与快照的完整布局及兼容策略见 `ITERATION-VERSION-LAYOUT.md`。
 
 ## 6. 可扩展端模型
 
 端不再限定为管理后台和移动端。任何端以 `{surface-id}` 表示，例如 `admin`、`mobile`、`customer-scan`。端侧 PRD 和原型路径统一为：
 
 ```text
-requirements/iterations/{iteration-id}/surfaces/{surface-id}/prd.md
-product-prototypes/iterations/{iteration-id}/{surface-id}/{version}/
+requirements/iterations/{iteration-id}/working/surfaces/{surface-id}/prd.md
+product-prototypes/iterations/{iteration-id}/working/{surface-id}/
 ```
 
 既有 `admin-prd.md`、`mobile-prd.md` 可继续兼容；新迭代优先采用统一目录。

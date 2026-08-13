@@ -7,13 +7,13 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 
 ## 核心步骤
 
-1. 将 `../shared/` 视为套件资源根目录，读取工作流清单、产品设计协议和工作区边界；先确认本次任务的工作区上下文。
+1. 先读取 `SUITE-RESOURCE-RESOLUTION.md`，定位 `{resources_root}` 与 `{project_root}`；再从 `{resources_root}/workflow/` 读取工作流清单、产品设计协议和工作区边界。
    - 完成条件：当前消息明确提供有效工作区，或当前工作目录已验证含 `product-design.workspace.yaml`；不得仅以历史对话、智能体记忆或此前安装状态推定工作区。
 2. 未确认有效工作区时，每次都读取 `references/first-use-guide.md` 并显示工作区选择入口：新建空白工作区、继续已有工作区、导入已有材料、建立产品事实源。
    - 完成条件：仅收集所选路径所需的最少信息；产品经理不需要选择阶段或专业 Skill。此入口可通过“开始新的产品设计项目”“切换工作区”或“重新选择工作区”随时重新触发。
 3. 工作区确认后，读取已有迭代的 `state.md`，盘点产物、成熟度、缺失前置和用户目标。
    - 完成条件：仅将已从工作区文件读取到的状态作为任务状态依据。
-4. 新建工作区时，用户提供项目名和明确不存在的目标目录后，运行 `node ../scripts/init-product-design-workspace.js <workspace-path> --name <project-name>`，再主动询问是否有现状材料可建立事实源。
+4. 新建工作区时，用户提供项目名和明确不存在的目标目录后，按资源定位契约运行初始化脚本（源码形态：`node {suite_root}/scripts/init-product-design-workspace.js {workspace-path} --name {project-name}`；分发形态：`node {suite_root}/skills/scripts/init-product-design-workspace.js {workspace-path} --name {project-name}`），再主动询问是否有现状材料可建立事实源。
    - 完成条件：不初始化到已有目录。
 5. 在 `state.md` 记录用户目标、来源材料、成熟度、缺失前置和本次模块，并路由到最小必要能力。
    - 完成条件：已说明本次要做什么、为什么以及完成后会产出什么。
@@ -33,5 +33,20 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 | 冻结、提交 Multica | `version-freeze-review-package` |
 | 处理评审意见 | `review-feedback-triage` |
 | 回写已生效能力 | `product-fact-source-maintain` |
+
+## 最小路径与用户确认
+
+先按下表确定最小必要路径，不因输入形式机械重跑全部阶段。用户只需确认会改变业务边界、核心规则、权限、数据对象、状态机、跨端职责或既有 UI 方向的选择。
+
+| 输入或目标 | 最小前置 | 本次产物 | 必须停下确认的时点 |
+|---|---|---|---|
+| 新想法、反馈、旧材料 | 有效工作区 | `intake.md`、`state.md` | 需求问题定义与范围形成后 |
+| 仅整理旧 PRD 的格式 | 导入原件并建档 | 标记为 `normalized` 的 PRD | 仅有业务含义不清或补全会改变原意时 |
+| 判断影响或选择方案 | 可追溯事实；缺口则渐进建设 | `product-fact-context.md`、`analysis.md` | 每个阻塞 `DEC-*` 决策关闭前 |
+| 写 PRD 或制作正式原型 | 已完成 `analysis.md`；新系统还需 UI 方向 | PRD、`shared-context.md`、原型 | UI 方向或关键业务取舍确认后 |
+| 快速验证假设 | 明确问题与判定标准 | 可丢弃探索原型与结论 | 探索结论拟进入正式规格前 |
+| 冻结、提交评审 | `review_candidate` 且一致性检查无 P0 | 快照、冻结记录、交付包 | 冻结完成后，提交/分发前 |
+| 处理评审反馈 | 已登记反馈与冻结版本 | `review-feedback.md`、回流建议 | 反馈涉及业务取舍或回流范围不明时 |
+| 回写当前系统事实 | 已验收、上线或明确生效证据 | 事实卡、更新记录、基线原型 | 生效范围或废弃策略不明确时 |
 
 复杂度为 S 的小变更，读取 `../shared/methods/iteration-start/lightweight-s-change.md`，使用最小产物集而非机械完成六阶段。成熟度依次为 `imported → normalized → fact_checked → review_candidate → frozen`，并与交付状态分开记录。产品经理默认从本 Skill 进入；专业 Skill 由本 Skill 路由，或在用户明确提出专业任务时直接调用。一次只加载所选能力及其所需方法/模板；完成模块后向用户说明结论、产物、门禁、遗留项和建议下一步，未获继续指示不自动跨模块。

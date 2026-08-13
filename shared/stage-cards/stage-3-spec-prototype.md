@@ -48,12 +48,12 @@
 
 - `requirements/iterations/{iteration-id}/state.md`
 - `requirements/iterations/{iteration-id}/shared-context.md`
-- `requirements/iterations/{iteration-id}/surfaces/{surface-id}/prd.md`（新迭代优先；兼容既有 `admin-prd.md`、`mobile-prd.md`）
+- `requirements/iterations/{iteration-id}/working/surfaces/{surface-id}/prd.md`（新迭代优先；兼容既有 `admin-prd.md`、`mobile-prd.md`）
 - `requirements/iterations/{iteration-id}/product-fact-update-checklist.md`
 - `requirements/iterations/{iteration-id}/ui-pattern-decision.md`，如发生 UI 模式判断
 - `requirements/iterations/{iteration-id}/ui-design-proposal.md`，新系统首次建立 UI 方向时
 - `ui-system/`，如需建立或更新
-- `product-prototypes/iterations/{iteration-id}/{surface-id}/{version}/`
+- `product-prototypes/iterations/{iteration-id}/working/{surface-id}/`
 - `product-prototypes/iterations/{iteration-id}/README.md`
 - `product-prototypes/iterations/{iteration-id}/change-log.md`
 

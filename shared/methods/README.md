@@ -16,31 +16,23 @@
 
 产品事实源专项方法只维护在 `product-fact-source-workflow/`。`methods/product-fact-*` 只保留阶段接入 SOP。
 
-## 2. 执行规则
+## 2. 读取规则
 
-智能体读取 method 时按以下顺序执行：
-
-1. 判断触发条件。
-2. 读取必读输入。
-3. 按执行动作生成或更新产物。
-4. 遇到分支按判断表处理。
-5. 更新 `state.md` 和 `change-log.md`。
-6. 执行对应 checklist。
-7. 不满足门禁时回流到指定阶段。
+只读取当前任务所需方法。全局状态、门禁、用户确认、工作稿/冻结快照和路径兼容规则以 [`../workflow/PRODUCT-DESIGN-PROTOCOL.md`](../workflow/PRODUCT-DESIGN-PROTOCOL.md)、[`../workflow/ITERATION-VERSION-LAYOUT.md`](../workflow/ITERATION-VERSION-LAYOUT.md) 与阶段卡为准；方法文件只补充本领域不可替代的判断或写法。
 
 ## 3. 方法清单
 
 | 方法 | 阶段 | 类型 | 产出 |
 |---|---|---|---|
 | `context-recovery/README.md` | 全阶段 | 恢复 SOP | 恢复诊断、`state.md` 更新 |
-| `iteration-start/README.md` | 阶段 1 | 启动 SOP | 迭代目录、`state.md`、`intake.md`、`change-log.md` |
-| `requirement-intake/README.md` | 阶段 1 | 阶段 SOP | `intake.md`、阶段 1 门禁 |
+| `iteration-start/README.md` | 阶段 1 | 启动 SOP | 迭代目录、`state.md`、`working/intake.md`、`change-log.md` |
+| `requirement-intake/README.md` | 阶段 1 | 阶段 SOP | `working/intake.md`、阶段 1 门禁 |
 | `requirement-intake/requirement-clarification-risk-followup.md` | 阶段 1 | 专项方法 | 决策树式需求澄清访谈、风险判断与共同理解确认 |
-| `product-fact-retrieve-impact/README.md` | 阶段 2 | 接入 SOP | `product-fact-context.md` |
-| `requirement-analysis/README.md` | 阶段 2 | 分析 SOP | `analysis.md`、PRD 指令、原型指令 |
+| `product-fact-retrieve-impact/README.md` | 阶段 2 | 接入 SOP | `working/product-fact-context.md` |
+| `requirement-analysis/README.md` | 阶段 2 | 分析 SOP | `working/analysis.md`、PRD 指令、原型指令 |
 | `requirement-analysis/decision-clarification.md` | 阶段 2 | 决策澄清协议 | `DEC-*` 确认记录、分析边界 |
-| `prd-writing/admin-console.md` | 阶段 3 | PRD 写法 | `admin-prd.md` |
-| `prd-writing/mobile-app.md` | 阶段 3 | PRD 写法 | `mobile-prd.md` |
+| `prd-writing/admin-console.md` | 阶段 3 | PRD 写法 | `working/surfaces/admin/prd.md` |
+| `prd-writing/mobile-app.md` | 阶段 3 | PRD 写法 | `working/surfaces/mobile/prd.md` |
 | `prd-writing/workflow-requirements.md` | 阶段 3 | PRD 写法 | 流程规则章节 |
 | `prd-writing/permission-requirements.md` | 阶段 3 | PRD 写法 | 权限规则章节 |
 | `prd-writing/data-and-field-rules.md` | 阶段 3 | PRD 写法 | 数据与字段规则章节 |
@@ -72,16 +64,6 @@
 | 产品事实源回写 | `product-fact-maintenance/README.md` |
 | 恢复任务 | `context-recovery/README.md` |
 
-## 5. 方法文件合格标准
+## 5. 写作标准
 
-每个 method 必须尽量包含：
-
-- 触发条件
-- 必读输入
-- 必须输出
-- 执行动作
-- 分支处理
-- 完成门禁
-- 禁止项
-
-例外：PRD 写法和问题库可以保留领域表格，但必须能指导具体字段、页面、状态或验收项。
+执行 SOP 仅保留触发、输入、动作、输出或门禁中确有差异的部分；写法指南只保留端侧差异和可直接落入 PRD/原型的规则。不要复述全局门禁、`state.md` 更新、冻结原则或通用禁止项。

@@ -5,6 +5,8 @@ description: 基于可追溯的现状事实完成需求分析、范围取舍和�
 
 # 需求分析与方案决策
 
+执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+
 ## 核心步骤
 
 1. 读取迭代 `intake.md`、`product-fact-context.md`、`../shared/methods/requirement-analysis/README.md` 和分析模板；未取得现状事实时先调用事实检索与影响判断。

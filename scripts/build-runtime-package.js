@@ -38,7 +38,7 @@ if (runtime === "claude-code") {
   fs.mkdirSync(pluginDir);
   fs.writeFileSync(path.join(pluginDir, "plugin.json"), `${JSON.stringify({
     name: "product-design-skill-suite",
-    version: (manifest.match(/^version:\s*(.+)$/m) || [])[1] || "0.6",
+    version: (manifest.match(/^version:\s*(.+)$/m) || [])[1] || "0.7",
     description: "中文产品设计工作流：需求、PRD、原型、冻结与事实源维护",
   }, null, 2)}\n`);
 }

@@ -5,6 +5,8 @@ description: 接收想法、反馈、旧 PRD、截图或原型等需求材料，
 
 # 需求接入与建档
 
+执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+
 ## 核心步骤
 
 1. 读取 `../shared/methods/iteration-start/README.md`、`../shared/methods/requirement-intake/README.md`、阶段 1 卡片及接入/状态模板；仅在目标项目工作区写入。

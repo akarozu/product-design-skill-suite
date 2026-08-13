@@ -16,8 +16,8 @@
 
 - `requirements/iterations/{iteration-id}/state.md`
 - `requirements/iterations/{iteration-id}/shared-context.md`
-- `requirements/iterations/{iteration-id}/admin-prd.md`，若存在
-- `requirements/iterations/{iteration-id}/mobile-prd.md`，若存在
+- `requirements/iterations/{iteration-id}/working/`，或旧版 `admin-prd.md`、`mobile-prd.md`
+- `product-prototypes/iterations/{iteration-id}/working/`，或旧版原型工作稿目录
 - `requirements/iterations/{iteration-id}/product-fact-context.md`
 - `requirements/pending-change-register.md`，如存在前置依赖
 - `requirements/iterations/{iteration-id}/change-log.md`
@@ -25,7 +25,7 @@
 - `templates/consistency-check.md`
 - `templates/version-freeze.md`
 - `templates/multica-review-package.md`
-- `templates/delivery-manifest.md`，生成便携交付包时
+- `templates/package-manifest.json`，生成便携交付包时
 - `checklists/stage-gate-check.md`
 
 按需：
@@ -49,7 +49,7 @@
 - `requirements/iterations/{iteration-id}/consistency-check.md`
 - `requirements/iterations/{iteration-id}/freeze-record.md`
 - `reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md`
-- `reviews/multica/pending/{iteration-id}/delivery/{version}/delivery-manifest.md`
+- `reviews/multica/pending/{iteration-id}/delivery/{version}/package-manifest.json`
 - `reviews/multica/pending/{iteration-id}/submission-record.md`
 
 ## 执行动作
@@ -62,9 +62,9 @@
 6. 生成需求和原型的不可变 releases 快照；评审包与待生效登记只能引用快照及对应 commit/tag（如有）。
 7. 更新或新增 `requirements/pending-change-register.md` 中当前迭代记录。
 8. 选择团队 Git 仓库、静态原型站点、团队文件库或便携交付包作为跨机分发方式；外部发布前取得用户授权。
-9. 基于冻结快照仅在 `delivery/{version}/` 中生成一份 `multica-review-package.md`，并生成 `delivery-manifest.md` 与内部 `submission-record.md`。
+9. 基于冻结快照仅在 `delivery/{version}/` 中生成一份 `multica-review-package.md`（Multica 唯一业务入口）、`package-manifest.json`（完整性附件）与内部 `submission-record.md`。
 10. 仅本地冻结或尚未完成跨机访问验证时，保持 `not_submitted`；已共享并在非作者机器验证的便携包，或已验证的远端发布版本，才可设为 `multica_reviewing`。
-11. 更新 `state.md`。
+11. 从 `working/` 创建同版本的需求与原型 `releases/{version}/` 快照及 `snapshot-manifest.json`，再更新 `state.md`。不允许直接冻结或交付工作稿。
 
 ## 门禁
 

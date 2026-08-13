@@ -1,6 +1,6 @@
 name: product-design-agent-workflow
-version: 0.6
-updated: 2026-08-04
+version: 0.7
+updated: 2026-08-13
 language: zh-CN
 canonical_terms:
   fact_source_zh: 产品事实源
@@ -179,13 +179,13 @@ stages:
     outputs:
       - requirements/iterations/{iteration-id}/state.md
       - requirements/iterations/{iteration-id}/shared-context.md
-      - requirements/iterations/{iteration-id}/surfaces/{surface-id}/prd.md (preferred for new iterations)
+      - requirements/iterations/{iteration-id}/working/surfaces/{surface-id}/prd.md (preferred for new iterations)
       - requirements/iterations/{iteration-id}/admin-prd.md and mobile-prd.md (legacy-compatible)
       - requirements/iterations/{iteration-id}/product-fact-update-checklist.md
       - requirements/iterations/{iteration-id}/ui-design-proposal.md for a new system without an effective UI baseline
       - ui-system/
       - requirements/iterations/{iteration-id}/ui-pattern-decision.md
-      - product-prototypes/iterations/{iteration-id}/{surface-id}/{version}/
+      - product-prototypes/iterations/{iteration-id}/working/{surface-id}/
       - requirements/pending-change-register.md if dependency exists or current iteration enters pending state
     methods:
       - methods/prd-writing/README.md
@@ -221,9 +221,8 @@ stages:
     inputs:
       - requirements/iterations/{iteration-id}/state.md
       - requirements/iterations/{iteration-id}/shared-context.md
-      - requirements/iterations/{iteration-id}/admin-prd.md
-      - requirements/iterations/{iteration-id}/mobile-prd.md
-      - product-prototypes/iterations/{iteration-id}/
+      - requirements/iterations/{iteration-id}/working/
+      - product-prototypes/iterations/{iteration-id}/working/
       - ../prototype-resources/prototype-management.md
       - requirements/iterations/{iteration-id}/product-fact-context.md
       - requirements/pending-change-register.md if dependency exists
@@ -235,7 +234,7 @@ stages:
       - requirements/iterations/{iteration-id}/releases/{version}/
       - product-prototypes/iterations/{iteration-id}/releases/{version}/
       - reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md
-      - reviews/multica/pending/{iteration-id}/delivery/{version}/delivery-manifest.md
+      - reviews/multica/pending/{iteration-id}/delivery/{version}/package-manifest.json
       - reviews/multica/pending/{iteration-id}/submission-record.md
       - requirements/pending-change-register.md
     methods:
@@ -250,7 +249,7 @@ stages:
       - templates/consistency-check.md
       - templates/version-freeze.md
       - templates/multica-review-package.md
-      - templates/delivery-manifest.md
+      - templates/package-manifest.json
       - templates/submission-record.md
     checklists:
       - checklists/stage-gate-check.md

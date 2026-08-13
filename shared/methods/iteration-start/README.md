@@ -46,15 +46,18 @@ product-prototypes/iterations/{iteration-id}/
 只有涉及端已明确时，才创建端侧原型目录：
 
 ```text
-product-prototypes/iterations/{iteration-id}/admin/v0.1-draft/
-product-prototypes/iterations/{iteration-id}/mobile/v0.1-draft/
+requirements/iterations/{iteration-id}/working/
+requirements/iterations/{iteration-id}/working/surfaces/{surface-id}/prd.md
+product-prototypes/iterations/{iteration-id}/working/{surface-id}/
+requirements/iterations/{iteration-id}/releases/{version}/
+product-prototypes/iterations/{iteration-id}/releases/{version}/{surface-id}/
 ```
 
 ## 5. 执行动作
 
 1. 生成需求 ID、迭代 ID、初始版本。
 2. 创建迭代目录和原型迭代目录。
-3. 基于模板生成 `state.md`、`intake.md`、`change-log.md`。
+3. 基于模板生成 `state.md`、`working/intake.md`、`change-log.md`，并创建 `working/` 和端侧工作稿目录；仅在冻结时创建 `releases/{version}/`。
 4. 把用户原始输入写入 `intake.md / 原始输入`。
 5. 把当前阶段写为阶段 1，状态写为 `draft`。
 6. 记录已知信息、明确假设、待确认问题和下一步。

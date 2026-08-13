@@ -5,6 +5,8 @@ description: 将需求整理、补全或修订为可开发、可测试的 PRD。
 
 # PRD 规范化与编写
 
+执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+
 ## 核心步骤
 
 1. 读取迭代分析和事实上下文（如存在）、`../shared/methods/prd-writing/README.md`、适用端侧/流程/权限/数据规则方法及 PRD 模板。

@@ -12,8 +12,8 @@
 
 | 输入 | 用途 |
 |---|---|
-| `requirements/iterations/{iteration-id}/analysis.md` | 需求结论、范围、风险、PRD 写作指令 |
-| `requirements/iterations/{iteration-id}/product-fact-context.md` | 当前事实、影响对象、缺口和回归建议 |
+| `requirements/iterations/{iteration-id}/working/analysis.md` | 需求结论、范围、风险、PRD 写作指令 |
+| `requirements/iterations/{iteration-id}/working/product-fact-context.md` | 当前事实、影响对象、缺口和回归建议 |
 | `templates/iteration-prd.md` | PRD 输出结构 |
 | `requirements/pending-change-register.md` | 存在前置待生效依赖时读取 |
 
@@ -30,7 +30,7 @@
 ## 3. 写作顺序
 
 1. 判断涉及端：管理后台、移动端、客户侧页面或跨端。
-2. 先写 `shared-context.md`，固定跨端共同背景、边界、术语和依赖。
+2. 先写 `working/shared-context.md`，固定跨端共同背景、边界、术语和依赖。
 3. 按涉及端生成对应 PRD；不涉及的端写明无需生成。
 4. 如果存在前置待生效依赖，在 PRD 的“前置依赖”章节写清依赖 ID、状态、版本和变化处理方式。
 5. 按页面、流程、字段、权限、数据规则、验收标准逐项落地。
@@ -57,3 +57,5 @@
 - 不替开发拆 issue 或写实现方案。
 - 不把未确认问题包装成已确定需求。
 - 不跳过权限、字段、状态、异常和验收。
+
+端侧差异只在 `admin-console.md`、`mobile-app.md` 中读取；流程、数据/字段和权限方法只在相应规则命中时叠加。

@@ -5,6 +5,8 @@ description: 根据已确认的现状材料建立、按迭代补建或修复产�
 
 # 产品事实源建设
 
+执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+
 ## 核心步骤
 
 1. 读取 `../shared/product-fact-source-workflow/build-product-fact-source.md`、`../shared/methods/domain-modeling.md`、`../shared/templates/fact-extraction-candidate.md`、命名规范、事实卡模板和质量检查清单；首次建设时再读取 `references/first-build-guide.md`。若由当前迭代触发，先读取 `product-fact-context.md` 中定义的最小对象集和覆盖目标，不要求盘点全系统。

@@ -1,6 +1,6 @@
 name: product-design-skill-suite
-version: 0.6
-updated: 2026-08-04
+version: 0.7
+updated: 2026-08-13
 authority: 可复用产品设计工作流物料的唯一权威来源。
 entry_skill: product-design-orchestrator
 first_use_guide: product-design-orchestrator/references/first-use-guide.md
@@ -30,12 +30,14 @@ shared_resources:
   prototype_resources: shared/prototype-resources/
   workspace_template: shared/workspace-template/
   initializer: scripts/init-product-design-workspace.js
+  resource_resolution: shared/workflow/SUITE-RESOURCE-RESOLUTION.md
+  iteration_version_layout: shared/workflow/ITERATION-VERSION-LAYOUT.md
 runtime_workspace_boundary:
   bundled:
     - 通用工作流契约、SOP、模板、检查清单、事实卡模板和工具。
   excluded:
     - 产品专属事实源记录、需求、原型、反馈、发布快照和凭据。
 runtime_compatibility:
-  core_contract: SKILL.md、shared/、scripts/ 与 shared/workflow/AGENT-ONBOARDING.md 是跨运行时权威来源。
+  core_contract: SKILL.md、shared/、scripts/、shared/workflow/AGENT-ONBOARDING.md 与 shared/workflow/SUITE-RESOURCE-RESOLUTION.md 是跨运行时权威来源。
   supported_entrypoints: [codex, hermes, workbuddy, claude-code, generic-agent]
   adapters: adapters/

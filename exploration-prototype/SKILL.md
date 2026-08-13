@@ -5,6 +5,8 @@ description: 用低成本、可丢弃的原型验证一个 UI、交互、状态�
 
 # 探索型原型
 
+执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+
 ## 核心步骤
 
 1. 读取 `../shared/methods/prototype-design/exploration-prototype.md` 和相关需求材料；为本次探索定义一个可回答的问题及判断标准。

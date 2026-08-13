@@ -17,20 +17,20 @@
 | HTML 原型 README 和冻结目录 | 引用原型 |
 | `consistency-check.md` | 确认交付前一致性已通过 |
 | `checklists/multica-review-readiness-check.md` | 提交前检查 |
-| `templates/delivery-manifest.md` | 生成便携交付包时的文件清单与跨机验证记录 |
+| `templates/package-manifest.json` | 生成便携交付包时的机器可校验文件清单与哈希 |
 
 ## 3. 输出路径
 
 ```text
 reviews/multica/pending/{iteration-id}/delivery/{version}/
   multica-review-package.md
-  delivery-manifest.md
+  package-manifest.json
   {交付版 PRD}
   {原型与资源}
 reviews/multica/pending/{iteration-id}/submission-record.md
 ```
 
-`delivery/{version}/multica-review-package.md` 是唯一开发侧入口。`submission-record.md` 仅记录分发地址和验证结果，不作为交付内容。提交后可归档到：
+`delivery/{version}/multica-review-package.md` 是唯一开发侧入口，Multica 必须从该文件开始。`package-manifest.json` 仅供接收校验、完整性核验或排障；`submission-record.md` 仅记录分发地址和验证结果，不作为交付内容。提交后可归档到：
 
 ```text
 reviews/multica/submitted/{iteration-id}/
@@ -44,7 +44,7 @@ reviews/multica/submitted/{iteration-id}/
 4. 列交付文件路径：PRD、HTML 原型、必要验收清单。
 5. 选择分发方式：团队 Git 仓库、静态原型站点、团队文件库或便携交付包。未经用户授权，不推送、上传或部署到外部系统。
 6. 远端分发时，写入团队可访问 URL 和对应 commit/tag；原型必须有可执行的静态访问 URL 或明确的下载运行方式。
-7. 从冻结快照复制仅供交付的 PRD、原型、原型 README 和必要验收材料到 `reviews/multica/pending/{iteration-id}/delivery/{version}/`，生成该目录内唯一的 `multica-review-package.md` 和 `delivery-manifest.md`；不得复制产品事实源、分析过程或内部附录。
+7. 从冻结快照复制仅供交付的 PRD、原型、原型 README 和必要验收材料到 `reviews/multica/pending/{iteration-id}/delivery/{version}/`，生成该目录内唯一的 `multica-review-package.md` 和 `package-manifest.json`；不得复制产品事实源、分析过程或内部附录。
 8. 不在 pending 根目录生成第二份 `multica-review-package.md`，也不生成 `multica-review-package-portable.md`。
 9. 生成 `submission-record.md`，记录待选分发方式；让非作者机器或指定评审者验证 PRD 与原型可访问，并记录验证人和时间。未验证时维持 `local_frozen`。
 10. 如存在待生效前置依赖，确认 PRD 已声明依赖 ID、状态、版本和变化处理方式。

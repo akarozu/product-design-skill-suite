@@ -16,6 +16,8 @@
 |---|---|
 | `state.md` | 当前阶段、当前状态、当前版本、冻结版本、下一步 |
 | `change-log.md` | 发生了什么变化、谁触发、影响哪些文件 |
+| `working/` | 可持续修改的 PRD、分析、上下文与端侧原型工作稿 |
+| `releases/{version}/` | 同版本不可变需求与原型快照，供评审、开发和依赖引用 |
 | `freeze-record.md` | 冻结版本的文件路径、原型路径、commit / tag、门禁结论 |
 | `requirements/pending-change-register.md` | 登记已冻结但尚未生效的需求变化和可依赖状态 |
 
@@ -88,8 +90,8 @@ not_submitted → multica_reviewing → revision_required / approved → develop
 ```text
 state.md
 change-log.md
-admin-prd.md / mobile-prd.md
-HTML 原型版本目录
+working/surfaces/{surface-id}/prd.md
+`working/` 中的 HTML 原型目录
 product-fact-context.md
 consistency-check.md
 ```
@@ -99,32 +101,21 @@ consistency-check.md
 1. 确认一致性检查无 P0。
 2. 确认 PRD、原型、产品事实源上下文路径稳定。
 3. 生成或更新 `freeze-record.md`。
-4. 将冻结范围复制到 `requirements/iterations/{iteration-id}/releases/{version}/` 和相应原型 releases 目录，生成快照清单哈希；如使用 Git，同步记录 commit/tag。
-5. 如存在前置依赖，在冻结记录中固定依赖版本、状态和文件路径。
-6. 把产物成熟度写为 `frozen`、分发状态写为 `local_frozen`、交付状态写为 `not_submitted`。
-7. 把冻结版本、快照 ID 和路径写入 `state.md`。
-8. 新增或更新 `requirements/pending-change-register.md` 中当前迭代记录，且只引用快照路径。
+4. 将 `working/`、`state.md`、`change-log.md` 和必要控制记录复制到 `requirements/iterations/{iteration-id}/releases/{version}/`；将各端 `product-prototypes/iterations/{iteration-id}/working/{surface-id}/` 复制到相同版本的原型 releases 目录。
+5. 在需求与原型快照根目录各生成 `snapshot-manifest.json`，记录来源工作稿、文件清单、SHA-256 和生成时间；再记录清单哈希。若使用 Git，同步记录 commit/tag。
+6. 如存在前置依赖，在冻结记录中固定依赖版本、状态和文件路径。
+7. 把产物成熟度写为 `frozen`、分发状态写为 `local_frozen`、交付状态写为 `not_submitted`。
+8. 把冻结版本、快照 ID 和路径写入 `state.md`。
+9. 新增或更新 `requirements/pending-change-register.md` 中当前迭代记录，且只引用快照路径。
 
 冻结后如需提交 Multica：
 
 1. 取得用户授权后，发布到团队 Git 仓库、静态原型站点或团队文件库；或生成并共享便携交付包。
-2. 在 `delivery-manifest.md` 和评审包中记录团队 URL/包路径、commit/tag 或清单哈希。
+2. 在 `package-manifest.json` 和评审包中记录团队 URL/包路径、commit/tag 或清单哈希。
 3. 由非作者机器或指定评审者验证 PRD 与原型访问。
 4. 已共享便携包并完成跨机验证时，将分发状态更新为 `portable_ready`；已发布远端并完成跨机验证时，更新为 `remotely_published`。两种状态均可将交付状态更新为 `multica_reviewing`。
 
-## 7. 回归版本
-
-回归版本不是新的全量需求文档。它是基于产品事实源、冻结记录和本次变化生成的验证视图。
-
-输出可为：
-
-```text
-regression-scope.md
-release-checklist.md
-snapshots/releases/{snapshot-id}/
-```
-
-## 8. 完成门禁
+## 7. 完成门禁
 
 | 检查项 | 通过标准 |
 |---|---|
@@ -136,7 +127,7 @@ snapshots/releases/{snapshot-id}/
 | 待生效登记 | 未生效冻结版本已登记；依赖版本变化已标记重检 |
 | 下一步 | 需要重新检查、重新冻结或回写的事项已标记 |
 
-## 9. 禁止项
+## 8. 禁止项
 
 - 不覆盖 `frozen` 或 `multica_reviewing` 的提交材料。
 - 不把 `approved` 直接写成产品事实源当前事实。

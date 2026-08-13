@@ -5,6 +5,8 @@ description: 在需求已验收、上线或明确生效后，回写和维护当�
 
 # 产品事实源回写维护
 
+执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下方法、模板和清单均从该目录读取。
+
 ## 核心步骤
 
 1. 读取事实维护方法、维护工作流、`../shared/methods/domain-modeling.md`、更新记录模板和质量清单；仅在目标项目工作区写入。
