@@ -7,23 +7,21 @@ on:
       - 'SUITE-MANIFEST.yaml'
       - '.github/workflows/sync-about.yml'
 
-permissions:
-  contents: read
-
 jobs:
   sync-about:
     runs-on: ubuntu-latest
     permissions:
-      metadata: write  # 允许更新仓库 About/Topics
+      contents: read
+      metadata: write
     steps:
       - uses: actions/checkout@v4
 
-      - name: Parse version + updated from SUITE-MANIFEST.yaml
+      - name: Parse version + skill_count from SUITE-MANIFEST.yaml
         id: meta
         run: |
           VERSION=$(grep -E '^version:' SUITE-MANIFEST.yaml | head -1 | awk '{print $2}')
           UPDATED=$(grep -E '^updated:' SUITE-MANIFEST.yaml | head -1 | awk '{print $2}')
-          SKILL_COUNT=$(awk '/^skills:/{flag=1; next} flag && /^  - /{count++} flag && !/^  - /{if(count) exit}' SUITE-MANIFEST.yaml | wc -l | tr -d ' ')
+          SKILL_COUNT=$(awk '/^skills:/{flag=1; next} flag && /^  - /{count++} flag && !/^  - /{if(count) exit} END{if(count) print count}' SUITE-MANIFEST.yaml)
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "updated=$UPDATED" >> "$GITHUB_OUTPUT"
           echo "skill_count=$SKILL_COUNT" >> "$GITHUB_OUTPUT"
@@ -40,7 +38,7 @@ jobs:
             });
             core.info(`Updated description to: ${desc}`);
 
-      - name: Add release-drafter topics if missing
+      - name: Ensure topics include hermes-agent, prd, product-design, prototype, skills, workflow
         uses: actions/github-script@v7
         with:
           script: |
