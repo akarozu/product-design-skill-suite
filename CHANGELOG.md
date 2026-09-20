@@ -7,6 +7,22 @@
 
 > 尚未发布的变更集中在此处。发布时把 "Unreleased" 标题替换为版本号 + 日期，并新增新的 Unreleased 段。
 
+## [v0.8.0] - 2026-09-20
+
+> 配套 git tag: `v0.8.0`。
+> 配套 GitHub Release: [v0.8.0](https://github.com/HotlLabs/product-design/releases/tag/v0.8.0)。
+
+### Changed
+- `SUITE-MANIFEST.yaml` `version` 字段从 `0.7` → `0.8`，`updated` 从 `2026-08-13` → `2026-09-20`。
+- `README.md` 顶部恢复 License / Version / Skills 三枚 badge（v0.7 推送时的同步补丁在源目录清空后被覆盖，本次随 v0.8 一起重新同步）。
+- `shared/templates/delivery-manifest.md` 弃用 stub 恢复（源目录在 v0.7 后清理时删除了该 stub，v0.8 重新补回，保留到 v0.9）。
+
+### Fixed
+- 仓库层 CI workflow `sync-about` 因 token permission deadlock 已移除（`347ce5c`），About 描述改为手动 `gh repo edit` 同步。
+
+### Deprecated
+- `shared/templates/delivery-manifest.md` 仍处于弃用状态（保留至 v0.9 后删除，迁移指引见文件内嵌说明）。
+
 ## [v0.7.0] - 2026-08-13
 
 > 配套 git tag: `v0.7.0`（打在 `577e06d`）。

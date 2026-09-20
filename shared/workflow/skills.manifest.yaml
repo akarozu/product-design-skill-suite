@@ -1,5 +1,5 @@
 manifest_version: 1
-updated: 2026-08-13
+updated: 2026-09-20
 
 path_base: manifest_dir
 
@@ -33,7 +33,7 @@ skills:
     required: true
     local_path: product-design-orchestrator
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in: [stage-1, stage-2, stage-3, stage-4, stage-5, stage-6]
     purpose: 路由 PM 请求、盘点已有产物，并选择最小必要能力。
 
@@ -41,7 +41,7 @@ skills:
     required: true
     local_path: requirement-intake
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in: [stage-1]
     purpose: 导入和澄清需求材料，不丢失原始意图。
 
@@ -49,7 +49,7 @@ skills:
     required: false
     local_path: product-fact-source-build
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in: [stage-1, stage-6]
     purpose: 根据确认过的证据建立或重建当前系统产品事实源。
 
@@ -57,7 +57,7 @@ skills:
     required: true
     local_path: product-fact-source-retrieve-impact
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in: [stage-2]
     purpose: 检索当前事实并建立可追溯的影响上下文。
 
@@ -65,7 +65,7 @@ skills:
     required: true
     local_path: product-requirement-analysis
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in:
       - stage-2
     purpose: 将 intake.md 和 product-fact-context.md 转化为 analysis.md，以有证据的分轮方式澄清阻塞性产品决策。
@@ -74,7 +74,7 @@ skills:
     required: true
     local_path: prd-writing
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in: [stage-3]
     purpose: 规范化并补全可开发、可测试的 PRD。
 
@@ -82,7 +82,7 @@ skills:
     required: true
     local_path: product-ui-system
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in:
       - stage-3
     purpose: 新系统提出并确认最小 UI 方向；既有系统决定复用、扩展或新增 UI 模式。
@@ -91,7 +91,7 @@ skills:
     required: false
     local_path: exploration-prototype
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in: [stage-2, stage-3]
     purpose: 用可丢弃的探索原型验证 UI、交互、状态或规则问题，不替代正式规格原型。
     lifecycle: experimental
@@ -100,7 +100,7 @@ skills:
     required: true
     local_path: html-prototype-builder
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in:
       - stage-3
     purpose: 制作与 PRD 和 UI 模式对齐的可运行 HTML 原型。
@@ -109,7 +109,7 @@ skills:
     required: true
     local_path: prd-prototype-consistency
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in: [stage-4]
     purpose: 发现并记录 PRD、原型、依赖和事实上下文之间的漂移。
 
@@ -117,7 +117,7 @@ skills:
     required: true
     local_path: version-freeze-review-package
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in: [stage-4]
     purpose: 创建不可变发布快照和 Multica 评审交付包。
 
@@ -125,7 +125,7 @@ skills:
     required: true
     local_path: review-feedback-triage
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in: [stage-5]
     purpose: 分类反馈并完成回流，不改写冻结源文件。
 
@@ -133,6 +133,6 @@ skills:
     required: true
     local_path: product-fact-source-maintain
     repo: local-skill-suite
-    version: 0.7
+    version: 0.8
     used_in: [stage-6]
     purpose: 将已生效变化回写至事实源和基线原型。

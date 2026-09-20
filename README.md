@@ -1,7 +1,7 @@
 # 产品设计 Skill 套件
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.7-blue.svg)](./SUITE-MANIFEST.yaml)
+[![Version](https://img.shields.io/badge/version-v0.8-blue.svg)](./SUITE-MANIFEST.yaml)
 [![Skills](https://img.shields.io/badge/skills-13-green.svg)](./SUITE-MANIFEST.yaml)
 
 这是一个中文的产品设计工作流套件：产品经理通过“产品设计总控与引导”处理任意入口的需求，智能体再按需调用需求接入、事实检索、分析、PRD、UI、原型、冻结、反馈和事实维护能力。
