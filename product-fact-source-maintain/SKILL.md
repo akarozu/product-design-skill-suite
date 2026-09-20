@@ -5,7 +5,7 @@ description: 在需求已验收、上线或明确生效后，回写和维护当�
 
 # 产品事实源回写维护
 
-执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下方法、模板和清单均从该目录读取。
+执行前先定位 `{resources_root}`：从本 Skill 目录向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录，即为 `{suite_root}`（`{resources_root}` 取该目录下实际存在的 `shared/`：扁平安装形态即 `{suite_root}/shared`，带 `skills/` 层的分发包为 `{suite_root}/skills/shared`）；完整解析契约见 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md`。以下方法、模板和清单均从该目录读取。
 
 ## 核心步骤
 

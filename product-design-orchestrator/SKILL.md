@@ -7,7 +7,7 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 
 ## 核心步骤
 
-1. 先读取 `SUITE-RESOURCE-RESOLUTION.md`，定位 `{resources_root}` 与 `{project_root}`；再从 `{resources_root}/workflow/` 读取工作流清单、产品设计协议和工作区边界。
+1. 先定位 `{resources_root}`：从本 Skill 目录向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录，即为 `{suite_root}`（`{resources_root}` 取该目录下实际存在的 `shared/`：扁平安装形态即 `{suite_root}/shared`，带 `skills/` 层的分发包为 `{suite_root}/skills/shared`），完整解析契约见 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md`；同时确定 `{project_root}`。再从 `{resources_root}/workflow/` 读取工作流清单、产品设计协议和工作区边界。
    - 完成条件：当前消息明确提供有效工作区，或当前工作目录已验证含 `product-design.workspace.yaml`；不得仅以历史对话、智能体记忆或此前安装状态推定工作区。
 2. 未确认有效工作区时，每次都读取 `references/first-use-guide.md` 并显示工作区选择入口：新建空白工作区、继续已有工作区、导入已有材料、建立产品事实源。
    - 完成条件：仅收集所选路径所需的最少信息；产品经理不需要选择阶段或专业 Skill。此入口可通过“开始新的产品设计项目”“切换工作区”或“重新选择工作区”随时重新触发。
@@ -29,6 +29,7 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 | 决定 UI 复用或新方向 | `product-ui-system` |
 | 快速验证一个界面、交互、状态或规则假设 | `exploration-prototype` |
 | 制作可运行原型 | `html-prototype-builder` |
+| 后期批量改稿 / 一键冻结交付 | `prototype-iteration-hardening`（改稿防竞态 + 平铺布局冻结打包） |
 | 检查 PRD 与原型 | `prd-prototype-consistency` |
 | 冻结、提交 Multica | `version-freeze-review-package` |
 | 处理评审意见 | `review-feedback-triage` |

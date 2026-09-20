@@ -5,7 +5,7 @@ description: 检索已确认的产品现状，并判断需求或变更的直接�
 
 # 事实检索与影响判断
 
-执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+执行前先定位 `{resources_root}`：从本 Skill 目录向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录，即为 `{suite_root}`（`{resources_root}` 取该目录下实际存在的 `shared/`：扁平安装形态即 `{suite_root}/shared`，带 `skills/` 层的分发包为 `{suite_root}/skills/shared`）；完整解析契约见 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md`。以下 `../shared/` 资源均从 `{resources_root}/` 读取。
 
 ## 核心步骤
 

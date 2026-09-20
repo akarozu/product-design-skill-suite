@@ -9,13 +9,12 @@
 - 初始化产品事实源后
 - 迭代需求开始前读取产品事实源时
 - 需求确认生效后回写产品事实源时
-- 生成产品事实源快照前
 - 发现 PRD、原型与产品事实源冲突时
 
 可先运行轻量检查脚本：
 
 ```bash
-node {skill-suite}/shared/tools/lint-product-fact-source.js {项目工作区路径}
+node {resources_root}/tools/lint-product-fact-source.js {project_root}
 ```
 
 脚本结果用于辅助定位问题，不替代人工判断。脚本报告为 `error` 的问题应优先处理；`warning` 可根据当前迭代命中范围决定是否立即修复。

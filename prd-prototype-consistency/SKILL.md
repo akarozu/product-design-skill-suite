@@ -5,7 +5,7 @@ description: 检查 PRD、原型、共享上下文、依赖与事实上下文是
 
 # PRD 与原型一致性检查
 
-执行前先按 `SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`；以下方法、检查清单和脚本均从该目录读取或执行。
+执行前先定位 `{resources_root}`：从本 Skill 目录向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录，即为 `{suite_root}`（`{resources_root}` 取该目录下实际存在的 `shared/`：扁平安装形态即 `{suite_root}/shared`，带 `skills/` 层的分发包为 `{suite_root}/skills/shared`）；完整解析契约见 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md`。以下方法、检查清单和脚本均从该目录读取或执行。
 
 ## 核心步骤
 

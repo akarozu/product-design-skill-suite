@@ -7,6 +7,32 @@
 
 > 尚未发布的变更集中在此处。发布时把 "Unreleased" 标题替换为版本号 + 日期，并新增新的 Unreleased 段。
 
+## [v0.9.0] - 2026-09-20
+
+> 配套 git tag: `v0.9.0`。
+> 配套 GitHub Release: [v0.9.0](https://github.com/HotlLabs/product-design/releases/tag/v0.9.0)。
+
+### Added
+- **新增 Skill `prototype-iteration-hardening`（第 14 个）**：对进入开发后期的可运行原型做批量修订、冻结与便携交付的提效编排（防同文件多 Edit 并行竞态 + 平铺布局一键冻结打包），不替代 `html-prototype-builder` 与 `version-freeze-review-package` 的前置门禁。
+- `shared/methods/product-method-library/`：9 个产品方法学文档 + README（5-why / competitive-analysis / empathy-map / issue-tree / kano / moscow / persona / rice / swot / user-journey），仅作为需求分析阶段的可选透镜，不产生事实。
+- `shared/workspace-template/ui-system/`：7 个 UI 系统模板（README / change-log / component-patterns / design-tokens / interaction-patterns / page-patterns / prototype-rules）。
+- `shared/tools/freeze-flat.js`：平铺布局版本冻结 + 交付包生成适配器（解决 `create-freeze-snapshot.js` 硬编码 `working/` 布局的限制）。
+- `shared/tools/lint-ui-system.js`：UI 系统规范层 lint 工具。
+- `shared/tools/lint-workspace.js`：工作区结构 lint 工具。
+- `shared/tools/patch-template.js`：批量改稿补丁模板（防同文件多条 Edit 并行只末条生效的竞态）。
+
+### Changed
+- `SUITE-MANIFEST.yaml` `version` 字段从 `0.8` → `0.9`，`updated` 同步。
+- `shared/workflow/workflow.manifest.yaml` `version` 字段从 `0.8` → `0.9`。
+- `shared/workflow/skills.manifest.yaml`：13 个原有 skill `version: 0.8` → `0.9`，并新增 `prototype-iteration-hardening` 声明（`required: false`、`lifecycle: experimental`、`used_in: [stage-3, stage-4]`）。
+- 14 个 SKILL.md 顶部 `执行前先定位` 段统一引用 `SUITE-RESOURCE-RESOLUTION.md` 的 `{resources_root}` 解析契约（含 `suite_root` 与 `resources_root` 边界说明），消除 `../shared/` 引用歧义。
+- `README.md`：新增 WorkBuddy 安装形态说明（`~/.workbuddy/skills/<package>/`，扁平形态不再嵌套 `skills/`）+ 三个 lint 工具（`lint-workspace.js` / `lint-product-fact-source.js` / `lint-ui-system.js`）使用说明。
+- `scripts/build-runtime-package.js`：默认版本号 fallback `0.6` → `0.7`。
+- 顶部恢复 License / Version / Skills（v0.9）三枚 badge。
+
+### Deprecated
+- `shared/templates/delivery-manifest.md` **在本版本周期结束（v0.9 后）彻底删除**。当前 stub 已恢复，迁移指引见文件内嵌说明 → 改用 `package-manifest.json`。
+
 ## [v0.8.0] - 2026-09-20
 
 > 配套 git tag: `v0.8.0`。

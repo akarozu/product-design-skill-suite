@@ -11,6 +11,6 @@
 3. 先抽取产品边界、模块导航、核心角色和主流程。
 4. 每轮只请 PM 确认 3–5 个高价值事实。
 5. 将确认内容写入事实卡；把冲突、缺失和推断写入 `gaps.md`。
-6. 运行事实源 lint（`node {skill-suite}/shared/tools/lint-product-fact-source.js {项目工作区路径}`），并说明当前覆盖范围和下一批建议。
+6. 运行事实源 lint（`node {resources_root}/tools/lint-product-fact-source.js {project_root}`），并说明当前覆盖范围和下一批建议。
 
 不要要求 PM 手工填写模块、页面、流程或数据对象表。没有任何材料时，只创建空骨架、资料清单和缺口清单，不生成业务事实。
