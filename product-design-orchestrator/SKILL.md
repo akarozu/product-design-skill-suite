@@ -26,12 +26,13 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 | 建立当前系统事实 | `product-fact-source-build` |
 | 判断现状与影响 | `product-fact-source-retrieve-impact` → `product-requirement-analysis` |
 | 规范或补全 PRD | `prd-writing` |
+| 生成公司模板需求说明书与 UAT 测试案例 | `delivery-doc-compiler` |
 | 决定 UI 复用或新方向 | `product-ui-system` |
 | 快速验证一个界面、交互、状态或规则假设 | `exploration-prototype` |
 | 制作可运行原型 | `html-prototype-builder` |
 | 后期批量改稿 / 一键冻结交付 | `prototype-iteration-hardening`（改稿防竞态 + 平铺布局冻结打包） |
 | 检查 PRD 与原型 | `prd-prototype-consistency` |
-| 冻结、提交 Multica | `version-freeze-review-package` |
+| 冻结、提交 Hotline | `version-freeze-review-package` |
 | 处理评审意见 | `review-feedback-triage` |
 | 回写已生效能力 | `product-fact-source-maintain` |
 
@@ -45,6 +46,7 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 | 仅整理旧 PRD 的格式 | 导入原件并建档 | 标记为 `normalized` 的 PRD | 仅有业务含义不清或补全会改变原意时 |
 | 判断影响或选择方案 | 可追溯事实；缺口则渐进建设 | `product-fact-context.md`、`analysis.md` | 每个阻塞 `DEC-*` 决策关闭前 |
 | 写 PRD 或制作正式原型 | 已完成 `analysis.md`；新系统还需 UI 方向 | PRD、`shared-context.md`、原型 | UI 方向或关键业务取舍确认后 |
+| 生成公司格式需求文档与测试案例 | 已完成端侧 PRD（含 `AC-*`）与原型 | `business-requirement-doc.docx`、`uat-test-cases.xlsx` | 覆盖不足或存在只能人工确认的合规/非功能项时 |
 | 快速验证假设 | 明确问题与判定标准 | 可丢弃探索原型与结论 | 探索结论拟进入正式规格前 |
 | 冻结、提交评审 | `review_candidate` 且一致性检查无 P0 | 快照、冻结记录、交付包 | 冻结完成后，提交/分发前 |
 | 处理评审反馈 | 已登记反馈与冻结版本 | `review-feedback.md`、回流建议 | 反馈涉及业务取舍或回流范围不明时 |

@@ -22,7 +22,7 @@ if (prototypeSnapshot && !fs.existsSync(prototypeSnapshot)) fail(`原型快照�
 
 const errors = [];
 const freeze = fs.readFileSync(freezePath, "utf8");
-for (const name of ["multica-review-package.md", "package-manifest.json"]) {
+for (const name of ["hotline-review-package.md", "package-manifest.json"]) {
   if (!fs.existsSync(path.join(deliveryRoot, name))) errors.push(`交付目录缺少 ${name}`);
 }
 if (/\{version\}|\{iteration-id\}|\{REQ-ID\}/.test(freeze)) errors.push("冻结记录仍含未替换的占位符。");
@@ -39,19 +39,24 @@ for (const snapshot of [requirementSnapshot, prototypeSnapshot].filter(Boolean))
     }
   }
 }
-const reviewPackage = path.join(deliveryRoot, "multica-review-package.md");
+const reviewPackage = path.join(deliveryRoot, "hotline-review-package.md");
 if (fs.existsSync(reviewPackage) && /\]\(\/Users\/|`\/Users\//.test(fs.readFileSync(reviewPackage, "utf8"))) {
   errors.push("评审入口包含作者本机绝对路径。");
 }
-if (fs.existsSync(reviewPackage) && !fs.readFileSync(reviewPackage, "utf8").includes("Multica 请从本文件开始")) {
-  errors.push("评审入口未声明 Multica 的唯一入口职责。");
+if (fs.existsSync(reviewPackage) && !fs.readFileSync(reviewPackage, "utf8").includes("Hotline 请从本文件开始")) {
+  errors.push("评审入口未声明 Hotline 的唯一入口职责。");
 }
 const packageManifest = path.join(deliveryRoot, "package-manifest.json");
 if (fs.existsSync(packageManifest)) {
   try {
     const parsed = JSON.parse(fs.readFileSync(packageManifest, "utf8"));
-    if (parsed.schema_version !== 1 || parsed.entrypoint !== "multica-review-package.md" || !Array.isArray(parsed.files)) {
+    if (parsed.schema_version !== 1 || parsed.entrypoint !== "hotline-review-package.md" || !Array.isArray(parsed.files)) {
       errors.push("package-manifest.json 缺少 schema_version、entrypoint 或 files 契约。");
+    }
+    for (const file of parsed.files || []) {
+      const rel = file && file.path;
+      if (!rel) { errors.push("package-manifest.json 存在缺少 path 的文件条目。"); continue; }
+      if (!fs.existsSync(path.join(deliveryRoot, rel))) errors.push(`package-manifest.json 声明的文件在交付目录中不存在：${rel}`);
     }
   } catch {
     errors.push("package-manifest.json 不是有效 JSON。");

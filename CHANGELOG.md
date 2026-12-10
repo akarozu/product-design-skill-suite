@@ -7,6 +7,63 @@
 
 > 尚未发布的变更集中在此处。发布时把 "Unreleased" 标题替换为版本号 + 日期，并新增新的 Unreleased 段。
 
+## [v0.16.0] - 2026-12-08
+
+> 配套 git tag: `v0.16.0`。
+> 配套 GitHub Release: [v0.16.0](https://github.com/HotlLabs/product-design/releases/tag/v0.16.0)。
+>
+> 本次是 v0.9.0 之后的首次同步，跨越 v0.10 – v0.16 共 7 个版本。
+
+### Added
+
+- **新增 Skill `delivery-doc-compiler`（第 15 个）**：把已定稿的迭代 PRD 投影为公司模板《业务需求说明书》与 UAT 测试案例（`.docx` / `.xlsx`），校验 `AC-*` 覆盖率、正反成对与章节结构；它是**投影器不是规格作者**，发现 PRD 缺规则或验收不可测时回阶段 3，不在编译阶段就地发明规则。
+- `shared/methods/delivery-docs/README.md`：需求说明书写作与版式方法（内容边界「写用户看到的、不写不展示的」）。
+- `shared/templates/company-req-doc.md` / `company-req-doc-boilerplate.md` / `uat-test-cases.md`：公司模板需求说明书与 UAT 案例模板。
+- `shared/checklists/delivery-docs-check.md`：交付文档检查清单（含设计词/实现词提示、单段超 160 字、一段塞 3 个以上编号等 fail-open 提示）。
+- `shared/methods/prototype-design/dev-annotation-delivery.md` + `shared/templates/dev-annotation/`：开发期标注交付 SOP 与参考实现（`index-dev.template.html` + `dev-annotate.reference.js/.css`），**标注版独立于评审原型**，不并入 `index.html`。
+- `shared/tools/build-delivery-docs.js`：需求说明书 `.docx` 生成器（正文首行缩进 2 字符、行距 1.5 倍、列表按缩进深度递进、`<br>` 渲染为 `<w:br/>`；封面按固定行高 + 间距常量落地，行标内置）。
+- `shared/tools/finalize-delivery.js`：交付包收口工具（角色映射、标注版三件套齐套校验、html 本地 css/js 存在性校验、切图 `@1x/@2x` 成套校验、生成 `package-manifest.json`）。
+- `shared/tools/check-dev-annotation.js`：标注版规格表与 DOM 的自证校验（逐条声明值立为 `PROBES` 探针）。
+- `shared/tools/shoot-prototype.js`：原型批量截图工具。
+- `shared/assets/brand/logo-xiamen-bank.png`：内置行标（456×140），`build-delivery-docs.js` 的 `--logo` 可覆盖，缺失时整块跳过不生成破图。
+- `shared/templates/gaps.md` / `fact-source-log.md`：缺口登记簿与事实源日志模板（固定表头 + 结构约束 + `|` 转义提示）。
+- `shared/checklists/hotline-review-readiness-check.md`、`shared/methods/hotline-review-package/`、`shared/templates/hotline-review-package.md`：Hotline 评审就绪检查与评审包方法（由 multica 命名迁移）。
+- `.workbuddy/memory/`：套件项目记忆随源归档（2026-11-20 / 11-26 / 12-08 三份工作日志 + MEMORY.md）。
+
+### Changed
+
+- `SUITE-MANIFEST.yaml` `version` 从 `0.9` → `0.16`，`updated` 从 `2026-09-22` → `2026-12-08`；`shared/workflow/workflow.manifest.yaml` `version` 同步为 `0.16`。
+- `shared/workflow/skills.manifest.yaml`：15 个 Skill 逐个登记版本（`0.13` / `0.14`），新增 `delivery-doc-compiler`（`required: true`、`used_in: [stage-3]`）。
+- **事实源 lint 全面加严**（`shared/tools/lint-product-fact-source.js`）：
+  - 新增 `checkTableStructure`：Markdown 表格列数一致 + 表内无孤儿行，列数错位判 **error**。
+  - 新增 `checkGapsFile`：章节整行定位、两节表头逐字校验、`GAP-{DOMAIN}-{SEQ}` 格式与全局唯一性、状态词表归一（6 类）。
+  - 新增 `checkGapRegistryClosure`：卡片缺口未登记进 `gaps.md` → error；卡片与登记簿状态类别不一致 → error。
+  - `checkFactSourceLog`：5 列表头 + 时间列 `YYYY-MM-DD`。
+  - 缺口 ID 全局唯一性由 warning 升 **error**；缺口表改为五列（业务问题/业务后果/关联对象/处理状态与下一步），编号只做追溯不做表达。
+- `shared/tools/freeze-flat.js`：`copySurface` 改为递归（切图子目录不再被静默漏掉）；交付清单新增「尺寸标注版/标注实现/设计切图」角色；S3 末尾提示跑 `finalize-delivery.js`。
+- `shared/tools/verify-freeze.js`：改为由 `__dirname` 解析资源路径，移除硬编码本机绝对路径。
+- `shared/workspace-template/product-fact-source/naming-conventions.md`：新增缺口 ID 唯一性约束 + 家族前缀登记表（`MD-DAILY`/`SYS-DEPT`/`SYS-PARAM`/`SYS-ROLE`/`SUB-RULE`/`SYS-PERM` 等可读词前缀，替代易撞车的两字母缩写）。
+- `README.md`：顶部恢复 License / Version（v0.16）/ Skills（15）三枚 badge；简介补「交付文档」能力。
+- `产品设计专业Skill目录.md`：新增「交付文档编译」一行，末尾技能数由 14 改为 15。
+
+### Deprecated
+
+- `方案介绍_产品设计工作流.md`：v0.6 时期的一次性方案汇报稿，内容已分散到结构化方法与模板，继续维护会产生第二份事实来源。已替换为 **deprecation stub**，指向 README、`产品设计专业Skill目录.md` 与 `shared/methods/`；保留 2 个版本周期（v0.16、v0.17），v0.18 起彻底删除。
+
+### Removed
+
+- `shared/templates/delivery-manifest.md`：**v0.7 起弃用、v0.9 后按计划彻底删除**。该文件实际由 `shared/tools/freeze-flat.js` 在 S3 阶段内联生成（`writeFileSync(DELIVERY/delivery-manifest.md)`），源码域内不再需要模板文件；`shared/templates/README.md` 亦未收录。
+
+### Fixed
+
+- 交付类脚本的**静默降级**修复：`--delivery` 缺失时显式 WARN（原为只做 S1 却打印完成且退出码 0）；交付文件残留可识别附录标题即 fail-closed（退出码 1）。
+- 需求说明书封面版式按**实测墨迹坐标**而非目测调版，两轮收敛到标题/副标题/信息表首行偏差 `0.0pt`；A4 与 Letter 的页高差由 `COVER.shiftPt` 做重心补偿。
+- `shared/tools/validate-skill-suite.js` 扩容校验项（清单、版本一致性、Skill 元数据、资源定位判据、UI 规范层契约、构建包完整性）。
+
+### Security
+
+- 交付包凭据边界：套件**不含**产品专属事实源记录、需求、原型、反馈、发布快照与凭据（`runtime_workspace_boundary.excluded` 明确排除）。
+
 ## [v0.9.0] - 2026-09-20
 
 > 配套 git tag: `v0.9.0`。
@@ -90,5 +147,8 @@
 
 ---
 
+[v0.16.0]: https://github.com/HotlLabs/product-design/releases/tag/v0.16.0
+[v0.9.0]: https://github.com/HotlLabs/product-design/releases/tag/v0.9.0
+[v0.8.0]: https://github.com/HotlLabs/product-design/releases/tag/v0.8.0
 [v0.7.0]: https://github.com/HotlLabs/product-design/releases/tag/v0.7.0
 [v0.6.0]: https://github.com/HotlLabs/product-design/releases/tag/v0.6.0

@@ -4,7 +4,7 @@
 
 ## 1. 使用时机
 
-用于处理用户修改意见、Multica 评审反馈、开发前发现的问题或原型自检问题。
+用于处理用户修改意见、Hotline 评审反馈、开发前发现的问题或原型自检问题。
 
 ## 2. 反馈分类
 
@@ -17,7 +17,7 @@
 | PRD 缺失 | 页面、字段、流程、权限、规则、验收项缺失 | 阶段 3 |
 | 原型缺失 | 页面、交互、状态、数据、权限表现缺失 | 阶段 3 |
 | 一致性问题 | PRD 与原型互相冲突 | 阶段 3 修正源文件后进入阶段 4 |
-| 评审包问题 | Multica 入口、路径、口径、摘要不清 | 阶段 4 |
+| 评审包问题 | Hotline 入口、路径、口径、摘要不清 | 阶段 4 |
 | 非阻塞建议 | 不影响本次评审或开发理解 | 记录后择机处理 |
 
 ## 3. 必查项
@@ -49,7 +49,7 @@
 
 - 阶段 2：更新 `analysis.md`、`product-fact-context.md` 或补充产品事实源影响分析。
 - 阶段 3：更新 `admin-prd.md`、`mobile-prd.md`、`shared-context.md` 或 HTML 原型文件。
-- 阶段 4：更新 `consistency-check.md`、`freeze-record.md` 或 `multica-review-package.md`。
+- 阶段 4：更新 `consistency-check.md`、`freeze-record.md` 或 `hotline-review-package.md`。
 
 ## 5. 完成标准
 
@@ -57,4 +57,4 @@
 - 阻塞反馈已经回流到对应阶段或转为明确待确认问题
 - 需要修改 PRD 或原型的反馈已回到阶段 3
 - 需要重新冻结或重生成评审包的反馈已回到阶段 4
-- Multica 再评审所需材料已标记待更新或已由阶段 4 更新
+- Hotline 再评审所需材料已标记待更新或已由阶段 4 更新

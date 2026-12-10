@@ -13,7 +13,7 @@
 | 当前阶段 | stage-1 |
 | 当前模块 | intake |
 | 产物成熟度 | imported / normalized / fact_checked / review_candidate / frozen |
-| 交付状态 | not_submitted / multica_reviewing / revision_required / approved / developing / effective / cancelled / archived |
+| 交付状态 | not_submitted / hotline_reviewing / revision_required / approved / developing / effective / cancelled / archived |
 | 分发状态 | 未冻结 / local_frozen / portable_ready / remotely_published |
 | 最近更新人 | Codex |
 

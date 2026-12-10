@@ -1,0 +1,3 @@
+interface:
+  display_name: "交付文档编译（需求说明书 + 测试案例）"
+  short_description: "把 PRD 编译成公司模板需求文档与 UAT 测试案例"

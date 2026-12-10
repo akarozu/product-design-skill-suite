@@ -4,7 +4,7 @@
 
 ## 1. 协议定位
 
-本协议规定 `product-design/` 中产品需求、HTML 原型、产品事实源和 Multica 评审交付的总规则。
+本协议规定 `product-design/` 中产品需求、HTML 原型、产品事实源和 Hotline 评审交付的总规则。
 
 执行细节不在本文件展开：
 
@@ -53,7 +53,7 @@ methods/context-recovery/README.md
 5. 迭代 PRD 只描述本次变化，不替代产品事实源。
 6. HTML 原型是可运行规格，必须与 PRD 同步维护。
 7. 管理后台和移动端分别维护需求与原型，跨端规则写入 `shared-context.md`。
-8. Multica 交付包是正式交付入口，不替代 PRD 或原型；产品事实源默认不交付给 Multica。
+8. Hotline 交付包是正式交付入口，不替代 PRD 或原型；产品事实源默认不交付给 Hotline。
 9. 未确认生效的内容不得写入 `product-fact-source/` 主体。
 10. 冻结版本不得直接覆盖。新迭代使用 `working/` 与 `releases/{version}/` 分离模型；完整目录、快照清单和旧项目兼容规则见 `ITERATION-VERSION-LAYOUT.md`。
 11. 未上线但已冻结、评审中、开发中或待上线的变化写入 `requirements/pending-change-register.md`，不得当作当前系统事实。
@@ -69,11 +69,11 @@ methods/context-recovery/README.md
 | 1 | 需求输入、轻量现状预检、澄清与问题定义 | `state.md`、`intake.md`、`change-log.md` |
 | 2 | 正式产品事实源检索、影响分析与需求分析 | `product-fact-context.md`、`analysis.md` |
 | 3 | 需求规格、UI 规范与 HTML 原型制作 | `shared-context.md`、端侧 PRD、HTML 原型 |
-| 4 | 内部修订、一致性检查、版本冻结与交付包生成 | `consistency-check.md`、`freeze-record.md`、`delivery/{version}/multica-review-package.md` |
-| 5 | Multica 反馈回收与分流 | `review-feedback.md`、`revision-summary.md` |
-| 6 | 产品事实源回写与快照维护 | `product-fact-update-record.md`、产品事实源更新 |
+| 4 | 内部修订、一致性检查、版本冻结与交付包生成 | `consistency-check.md`、`freeze-record.md`、`delivery/{version}/hotline-review-package.md` |
+| 5 | Hotline 反馈回收与分流 | `review-feedback.md`、`revision-summary.md` |
+| 6 | 产品事实源回写与基线维护 | `product-fact-update-record.md`、产品事实源更新 |
 
-阶段既是生命周期环节，也是可独立调用的能力模块。产品经理可从已有 PRD、原型、反馈或生效确认直接切入；智能体只补齐目标动作所必需的前置条件，不能跳过冻结、评审或回写门禁。模块调用与产物成熟度见 `WORKFLOW-V0.4-DESIGN.md`。Multica 反馈要求修改 PRD 或原型时，先在阶段 5 分类，再回到阶段 3 或 4。
+阶段既是生命周期环节，也是可独立调用的能力模块。产品经理可从已有 PRD、原型、反馈或生效确认直接切入；智能体只补齐目标动作所必需的前置条件，不能跳过冻结、评审或回写门禁。模块调用与产物成熟度见 `WORKFLOW-V0.4-DESIGN.md`。Hotline 反馈要求修改 PRD 或原型时，先在阶段 5 分类，再回到阶段 3 或 4。
 
 ## 5. 产物权威关系
 
@@ -90,7 +90,7 @@ methods/context-recovery/README.md
 | 冻结版本 | `requirements/iterations/{iteration-id}/releases/{version}/`、`product-prototypes/iterations/{iteration-id}/releases/{version}/` |
 | 原型基线 | `product-prototypes/baseline/`、`prototype-map.md` |
 | 可评审版本 | `freeze-record.md` 指向的冻结文件 |
-| Multica 入口 | `reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md` |
+| Hotline 入口 | `reviews/hotline/pending/{iteration-id}/delivery/{version}/hotline-review-package.md` |
 | 待回写事实 | `product-fact-update-checklist.md` |
 | 已回写记录 | `product-fact-update-record.md` |
 
@@ -108,8 +108,8 @@ methods/context-recovery/README.md
 | 分析需求或判断影响范围 | 阶段 2 |
 | 生成 PRD、UI 规范或 HTML 原型 | 阶段 3 |
 | 修改需求/原型、检查一致性、冻结、生成可跨机访问的评审包 | 阶段 4 |
-| 处理 Multica 反馈 | 阶段 5 |
-| 更新产品事实源或生成快照 | 阶段 6 |
+| 处理 Hotline 反馈 | 阶段 5 |
+| 更新产品事实源或回写基线 | 阶段 6 |
 
 具体读取文件以对应阶段卡片为准。
 
@@ -118,7 +118,7 @@ methods/context-recovery/README.md
 1. 阶段 1 未生成 `state.md`、`intake.md`、`change-log.md`，不进入阶段 2。
 2. 阶段 2 未生成 `product-fact-context.md`、`analysis.md`，不进入阶段 3。
 3. 阶段 3 未生成涉及端 PRD，且未说明无需原型，不进入阶段 4。
-4. 阶段 4 未生成 `consistency-check.md`、`freeze-record.md`，不生成正式 Multica 交付包。
+4. 阶段 4 未生成 `consistency-check.md`、`freeze-record.md`，不生成正式 Hotline 交付包。
 5. 阶段 5 不直接修改冻结版源文件；必须先生成 `review-feedback.md` 并判断回流阶段。
 6. 阶段 6 只回写已确认生效内容。
 7. 每个阶段完成或关键状态变化时必须更新 `state.md`。
@@ -149,7 +149,7 @@ methods/context-recovery/README.md
 | 用户补充或改口 | 判断影响阶段，必要时回到阶段 1、2 或 3 |
 | 自检问题 | 在当前阶段修正；影响上游结论时回流 |
 | PRD 与原型不一致 | 回到阶段 3 修正，再进入阶段 4 |
-| Multica 反馈 | 先阶段 5 分类，再按类型回流 |
+| Hotline 反馈 | 先阶段 5 分类，再按类型回流 |
 | 产品事实源缺口或过时 | 记录到 `product-fact-context.md` 或 `product-fact-update-checklist.md` |
 | 前置迭代尚未生效但被当前需求依赖 | 写入 `pending-change-register.md`，当前迭代显式声明依赖 |
 | 前置迭代变化影响当前迭代 | 当前迭代回到阶段 2 或阶段 3 重检 |
@@ -165,7 +165,7 @@ methods/context-recovery/README.md
 | 显式声明 | 当前迭代必须记录前置依赖、依赖版本、依赖状态和变化处理方式 |
 | 重检触发 | 前置迭代 PRD、原型、状态、开发结论变化时，当前迭代回到阶段 2 或阶段 3 |
 | 回写时机 | 只有前置迭代 effective 后，才允许回写产品事实源主体 |
-| 交付边界 | 待生效依赖可以写入 PRD 约束，不把前置迭代过程文件默认交付 Multica |
+| 交付边界 | 待生效依赖可以写入 PRD 约束，不把前置迭代过程文件默认交付 Hotline |
 
 ## 10. 复杂度分级
 
@@ -176,25 +176,25 @@ methods/context-recovery/README.md
 | L | 跨端、跨模块、权限、状态机、关键业务规则 | 阶段 1-6 |
 | XL | 新模块、新业务流、多角色、多系统集成 | 阶段 1-6 + 专项评审 |
 
-## 11. Multica 交付定义
+## 11. Hotline 交付定义
 
-正式交付给 Multica 前必须具备：
+正式交付给 Hotline 前必须具备：
 
 - 冻结版 PRD。
 - 冻结版 HTML 原型，或说明无需原型。
 - `consistency-check.md` 且无未处理 P0。
 - `freeze-record.md`。
-- `delivery/{version}/multica-review-package.md` 与 `package-manifest.json`。
+- `delivery/{version}/hotline-review-package.md` 与 `package-manifest.json`。
 
-其中 `product-fact-context.md`、`consistency-check.md`、`freeze-record.md` 是产品侧内部门禁材料，默认不作为 Multica 交付物。
+其中 `product-fact-context.md`、`consistency-check.md`、`freeze-record.md` 是产品侧内部门禁材料，默认不作为 Hotline 交付物。
 
-正式交付给 Multica 的内容只包含：
+正式交付给 Hotline 的内容只包含：
 
-- `delivery/{version}/multica-review-package.md`（唯一业务入口）、交付版 PRD 和 HTML 原型；`package-manifest.json` 仅作包完整性附件。
+- `delivery/{version}/hotline-review-package.md`（唯一业务入口）、交付版 PRD 和 HTML 原型；`package-manifest.json` 仅作包完整性附件。
 - 冻结版 PRD。
 - 冻结版 HTML 原型，或无需原型说明。
 - 必要验收清单；如已包含在 PRD 中，可不单独提供。
 
 PRD 是本次需求规格唯一来源。若 PRD 源文件包含“内部附录：产品侧追踪”，交付版应删除该附录，或在交付包中明确该附录不纳入评审和开发依据。
 
-交付包只写交付声明、文件路径、原型访问方式、交付前确认、产品依赖确认项和 Multica 处理口径，不重复 PRD 中已有的需求边界、页面、字段、流程、影响分析、回归关注和验收细节。
+交付包只写交付声明、文件路径、原型访问方式、交付前确认、产品依赖确认项和 Hotline 处理口径，不重复 PRD 中已有的需求边界、页面、字段、流程、影响分析、回归关注和验收细节。

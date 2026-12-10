@@ -30,7 +30,7 @@
 
 | 依赖需求 ID | 依赖迭代 ID | 依赖原型路径 | 依赖状态 | 若前置原型变化 |
 |---|---|---|---|---|
-| REQ-001 | ITER-001 |  | frozen / multica_reviewing / approved / developing / effective / cancelled | 重新对齐 / 阻塞 / 兼容旧基线 |
+| REQ-001 | ITER-001 |  | frozen / hotline_reviewing / approved / developing / effective / cancelled | 重新对齐 / 阻塞 / 兼容旧基线 |
 
 ## 2. 版本索引
 

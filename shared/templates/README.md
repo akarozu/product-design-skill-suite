@@ -22,11 +22,14 @@
 | `iteration-prd.md` | `admin-prd.md` / `mobile-prd.md` | 阶段 3 |
 | `ui-design-proposal.md` | `ui-design-proposal.md` | 阶段 3，新系统首次建立 UI 方向时 |
 | `product-fact-update-checklist.md` | `product-fact-update-checklist.md` | 阶段 3 / 5 / 6 前 |
+| `company-req-doc.md` | `business-requirement-doc.md` / `.docx` | 阶段 3 末尾，PRD 定稿后 |
+| `company-req-doc-boilerplate.md` | 无（`4.6` / `4.7` 原文样板，逐字引用） | 阶段 3 末尾，编译需求说明书时 |
+| `uat-test-cases.md` | `uat-test-cases.md` / `.xlsx` | 阶段 3 末尾，PRD 定稿后 |
 | `prototype-readme.md` | 原型迭代 `README.md` | 阶段 1 / 3 |
 | `change-log.md` | `change-log.md` | 全阶段 |
 | `consistency-check.md` | `consistency-check.md` | 阶段 4 |
 | `version-freeze.md` | `freeze-record.md` | 阶段 4 |
-| `multica-review-package.md` | `multica-review-package.md` | 阶段 4 |
+| `hotline-review-package.md` | `hotline-review-package.md` | 阶段 4 |
 | `package-manifest.json` | `package-manifest.json` | 阶段 4，便携交付包的机器可校验完整性附件 |
 | `submission-record.md` | `submission-record.md` | 阶段 4，记录共享与跨机验证后是否提交 |
 | `review-feedback.md` | `review-feedback.md` | 阶段 5 |
@@ -42,9 +45,10 @@ iteration-state.md + requirement-intake.md + change-log.md
 → product-fact-context-pack.md
 → requirement-analysis.md
 → shared-context.md + iteration-prd.md + prototype-readme.md
+→ company-req-doc.md + uat-test-cases.md（阶段 3 末尾派生，build-delivery-docs.js 生成 docx/xlsx）
 → consistency-check.md
 → version-freeze.md
-→ delivery/{version}/multica-review-package.md + package-manifest.json
+→ delivery/{version}/hotline-review-package.md + package-manifest.json
 → submission-record.md（共享或提交时）
 → review-feedback.md
 → revision-summary.md

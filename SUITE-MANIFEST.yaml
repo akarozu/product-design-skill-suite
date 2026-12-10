@@ -1,6 +1,6 @@
 name: product-design-skill-suite
-version: 0.9
-updated: 2026-09-20
+version: 0.16
+updated: 2026-12-08
 authority: 可复用产品设计工作流物料的唯一权威来源。
 entry_skill: product-design-orchestrator
 first_use_guide: product-design-orchestrator/references/first-use-guide.md
@@ -17,6 +17,7 @@ skills:
   - exploration-prototype
   - html-prototype-builder
   - prd-prototype-consistency
+  - delivery-doc-compiler
   - version-freeze-review-package
   - review-feedback-triage
   - prototype-iteration-hardening
@@ -28,8 +29,10 @@ shared_resources:
   checklists: shared/checklists/
   fact_source_workflow: shared/product-fact-source-workflow/
   tools: shared/tools/
+  workspace_lint_entry: shared/tools/lint-workspace.js
   prototype_resources: shared/prototype-resources/
   workspace_template: shared/workspace-template/
+  ui_system_template: shared/workspace-template/ui-system/
   initializer: scripts/init-product-design-workspace.js
   resource_resolution: shared/workflow/SUITE-RESOURCE-RESOLUTION.md
   iteration_version_layout: shared/workflow/ITERATION-VERSION-LAYOUT.md

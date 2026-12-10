@@ -25,6 +25,8 @@
 - `templates/iteration-prd.md`
 - `templates/ui-design-proposal.md`，新系统且尚无有效 UI 基线时
 - `templates/product-fact-update-checklist.md`
+- `templates/company-req-doc.md`（公司模板需求说明书骨架）
+- `templates/uat-test-cases.md`（UAT 测试案例列定义与书写规则）
 - `../prototype-resources/prototype-management.md`（套件内原型管理规范）
 - `checklists/stage-gate-check.md`
 - `skills.manifest.yaml`
@@ -50,6 +52,8 @@
 - `requirements/iterations/{iteration-id}/shared-context.md`
 - `requirements/iterations/{iteration-id}/working/surfaces/{surface-id}/prd.md`（新迭代优先；兼容既有 `admin-prd.md`、`mobile-prd.md`）
 - `requirements/iterations/{iteration-id}/product-fact-update-checklist.md`
+- `requirements/iterations/{iteration-id}/business-requirement-doc.md` 与 `.docx`（公司模板对外交付版，PRD 定稿后派生）
+- `requirements/iterations/{iteration-id}/uat-test-cases.md` 与 `.xlsx`（验收级测试案例，由 AC-* 派生）
 - `requirements/iterations/{iteration-id}/ui-pattern-decision.md`，如发生 UI 模式判断
 - `requirements/iterations/{iteration-id}/ui-design-proposal.md`，新系统首次建立 UI 方向时
 - `ui-system/`，如需建立或更新
@@ -65,11 +69,12 @@
 4. 生成或修订 HTML 原型，并在原型 README 中记录前置原型依赖。
 5. 对齐页面、字段、操作、状态、权限和验收项的稳定 ID。
 6. 写回原型路径、运行方式和引用信息。
-7. 更新产品事实源待回写清单、待生效变更登记、`state.md` 和 `change-log.md`。
+7. 按 `methods/delivery-docs/README.md` 生成公司模板《业务需求说明书》与 UAT 测试案例，并运行 `tools/build-delivery-docs.js check`（覆盖率、正反成对、章节结构）后 `emit` 出 `.docx` / `.xlsx`。
+8. 更新产品事实源待回写清单、待生效变更登记、`state.md` 和 `change-log.md`。
 
 ## 门禁
 
-按 `checklists/stage-gate-check.md` 的阶段 3 检查；PRD 与原型质量分别按专项 checklist 检查。
+按 `checklists/stage-gate-check.md` 的阶段 3 检查；PRD、原型与两份交付文档质量分别按对应专项 checklist 检查（交付文档用 `checklists/delivery-docs-check.md`）。
 
 ## 下一阶段
 

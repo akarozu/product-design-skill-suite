@@ -72,6 +72,16 @@ prototype-readme.md
 | `data.js` | 示例数据、枚举、角色、权限、状态 |
 | `prototype-readme.md` | 版本、运行方式、覆盖范围、缺口、引用 |
 
+需要交前端实现时，同一目录额外产出开发期标注三件套（上线整体剔除，不得进入 `baseline/`）：
+
+```text
+index-dev.html      # 尺寸标注版入口（同源加载同一份 app.js / data.js / styles.css）
+dev-annotate.css    # 标注层样式
+dev-annotate.js     # 读数 / 全显尺寸 / 规格表 / 规格自检
+```
+
+规则见 `prototype-design/dev-annotation-delivery.md`；模板见 `{resources_root}/templates/dev-annotation/`。`index.html` 不得包含任何工具条、浮层或调试节点。
+
 ## 5. 稳定 ID
 
 关键元素必须使用稳定属性，并与 PRD 对齐：

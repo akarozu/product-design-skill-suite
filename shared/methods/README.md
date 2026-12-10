@@ -31,6 +31,7 @@
 | `product-fact-retrieve-impact/README.md` | 阶段 2 | 接入 SOP | `working/product-fact-context.md` |
 | `requirement-analysis/README.md` | 阶段 2 | 分析 SOP | `working/analysis.md`、PRD 指令、原型指令 |
 | `requirement-analysis/decision-clarification.md` | 阶段 2 | 决策澄清协议 | `DEC-*` 确认记录、分析边界 |
+| `product-method-library/README.md` | 阶段 2 | 可选分析透镜 | `analysis.md` 结论（方法不替代证据） |
 | `prd-writing/admin-console.md` | 阶段 3 | PRD 写法 | `working/surfaces/admin/prd.md` |
 | `prd-writing/mobile-app.md` | 阶段 3 | PRD 写法 | `working/surfaces/mobile/prd.md` |
 | `prd-writing/workflow-requirements.md` | 阶段 3 | PRD 写法 | 流程规则章节 |
@@ -41,9 +42,11 @@
 | `prototype-design/mobile-app.md` | 阶段 3 | 原型 SOP | 移动端 HTML 原型 |
 | `prototype-design/html-prototype-standards.md` | 阶段 3/4 | 实现 SOP | 原型版本目录、`prototype-readme.md` |
 | `prototype-design/interaction-states.md` | 阶段 3/4 | 状态 SOP | 状态规则、状态 ID |
+| `prototype-design/dev-annotation-delivery.md` | 阶段 3/4（前端交接） | 标注交付 SOP | 尺寸标注版原型（`index-dev.html` + `dev-annotate.*`）、页面切图（`design/`）、规格自检结论 |
+| `delivery-docs/README.md` | 阶段 3 | 文档编译 SOP | `business-requirement-doc.md`、`uat-test-cases.md` 及 `.docx` / `.xlsx` |
 | `consistency-check/README.md` | 阶段 4 | 检查 SOP | `consistency-check.md` |
 | `version-management/README.md` | 阶段 1/4/5/6 | 版本 SOP | `state.md`、`change-log.md`、`freeze-record.md` |
-| `multica-review-package/README.md` | 阶段 4 | 交付 SOP | `multica-review-package.md` |
+| `hotline-review-package/README.md` | 阶段 4 | 交付 SOP | `hotline-review-package.md` |
 | `review-feedback-recovery/README.md` | 阶段 5 | 反馈 SOP | `review-feedback.md`、`revision-summary.md` |
 | `product-fact-maintenance/README.md` | 阶段 6 | 接入 SOP | `product-fact-update-record.md`、产品事实源更新 |
 
@@ -53,13 +56,14 @@
 |---|---|
 | 新需求建档 | `iteration-start/README.md` + `requirement-intake/README.md` |
 | 需求澄清访谈 | `requirement-intake/README.md` + `requirement-intake/requirement-clarification-risk-followup.md` |
-| 需求分析 | `product-fact-retrieve-impact/README.md` + `requirement-analysis/README.md` |
+| 需求分析 | `product-fact-retrieve-impact/README.md` + `requirement-analysis/README.md`；按需叠加 `product-method-library/`（≤2 个框架） |
 | 管理后台 PRD | `prd-writing/admin-console.md`，按需叠加权限、字段、流程方法 |
 | 移动端 PRD | `prd-writing/mobile-app.md`，按需叠加权限、字段、流程方法 |
 | HTML 原型 | `prototype-design/design-capability-workflow.md` + 端侧原型 SOP + `html-prototype-standards.md` |
+| 公司模板需求文档与测试案例 | `delivery-docs/README.md` |
 | PRD 与原型一致性检查 | `consistency-check/README.md` |
 | 版本冻结 | `version-management/README.md` |
-| Multica 交付包 | `multica-review-package/README.md` |
+| Hotline 交付包 | `hotline-review-package/README.md` |
 | 评审反馈处理 | `review-feedback-recovery/README.md` |
 | 产品事实源回写 | `product-fact-maintenance/README.md` |
 | 恢复任务 | `context-recovery/README.md` |

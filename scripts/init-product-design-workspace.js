@@ -50,8 +50,8 @@ try {
   [
     'requirements/iterations',
     'requirements/iterations/.template/working/surfaces',
-    'reviews/multica/pending',
-    'reviews/multica/feedback',
+    'reviews/hotline/pending',
+    'reviews/hotline/feedback',
     'product-prototypes/baseline/admin',
     'product-prototypes/baseline/mobile',
     'product-prototypes/iterations',

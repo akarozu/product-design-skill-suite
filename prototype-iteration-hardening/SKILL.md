@@ -14,7 +14,7 @@ description: 对已进入开发后期的可运行原型做批量修订、冻结�
 | 资源解析契约 | `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md` | 定位 `{suite_root}`／`{resources_root}`／`{project_root}`；源码形态即 `{suite_root}/shared/workflow/` |
 | 补丁模板 | `{resources_root}/tools/patch-template.js` | 批量改稿，防同文件并行 Edit 竞态 |
 | 平铺冻结 | `{resources_root}/tools/freeze-flat.js` | 一键快照 + 校验 + 交付包 + 评审入口 |
-| 冻结校验 | `{resources_root}/tools/verify-freeze.js` | 由 freeze-flat 内部复用 |
+| 冻结校验 | `{resources_root}/tools/verify-freeze.js` | 由 freeze-flat 在 S3/S4 之后复用；需 `freeze-record.md`，缺失时状态为 PENDING（不等于通过） |
 
 ## 核心步骤
 
@@ -28,10 +28,13 @@ description: 对已进入开发后期的可运行原型做批量修订、冻结�
    - 完成条件：所有补丁在干跑阶段 anchor 计数全部匹配预期；apply 后复核确认替换已生效。
 
 3. **平铺布局一键冻结 + 交付**（需求 md 直放迭代根、原型 mobile/admin/xe-site 直放原型迭代根时）：
-   - 运行 `node {resources_root}/tools/freeze-flat.js --iteration <迭代目录> --prototype <原型迭代目录|-> --version vX.Y [--req-id x] [--req-name x] [--extra-prds '子迭代a.md,子迭代b.md'] [--extra-proto <子迭代原型目录>] --apply`。
-   - 一条命令完成：S1 冻结快照 + SHA-256 清单；S2 校验（复用 `verify-freeze.js`）；S3 生成交付包（PRD 自动截断至「内部附录」前 + 三端原型 + `package-manifest.json` 全量 SHA-256 + `delivery-manifest.md`）；S4 生成评审入口骨架 `multica-review-package.md`。
+   - 运行 `node {resources_root}/tools/freeze-flat.js --iteration <迭代目录> --prototype <原型迭代目录|-> --version vX.Y --delivery <delivery根> [--req-id x] [--req-name x] [--extra-prds '子迭代a.md,子迭代b.md'] [--extra-proto <子迭代原型目录>] [--write-freeze-record] --apply`。
+   - **`--delivery` 不可省略**：缺它时 S3/S4/S2 全部不执行，本次只生成冻结快照（脚本会 WARN，并在结束行逐项列出各阶段实际状态）。
+   - 一条命令完成：S1 冻结快照与 SHA-256 清单 → S3 交付包（PRD 与原型总览截断至「内部附录」之前 + 三端原型 + `package-manifest.json` 全量 SHA-256 + `delivery-manifest.md`）→ S4 评审入口骨架 `hotline-review-package.md` → S2 交付校验。
+   - **S2 排在 S3/S4 之后**：校验对象（`package-manifest.json`、评审入口）由 S3 产出，排在 S3 之前只会恒跳过而给出"已校验"的错觉。S2 需要 `freeze-record.md`，而该记录含 S1 刚产出的快照哈希，单次运行无法预先具备，故推荐加 `--write-freeze-record` 让脚本写出骨架（哈希为实测值、门禁结论留待产品侧填写）；未提供记录时 S2 输出 `PENDING`——**PENDING 不等于通过**，加 `--require-verify` 可直接判为失败。
+   - 交付包内若仍存在可识别的内部附录标题（含 `## 9. 内部附录` 等带章节号写法），脚本直接失败（退出码 1），不静默交付。
    - 冻结版本已存在时脚本会拒绝覆盖（不可变快照保护）；需用 `--dry-run` 先预演，再 `--apply` 实写。
-   - 完成条件：快照清单哈希、交付包文件集合与冻结记录一致；PRD 截断正确；评审从 `multica-review-package.md` 开始。
+   - 完成条件：结束行显示 S1/S3/S4 已完成且 `S2=已通过`；快照清单哈希、交付包文件集合与冻结记录一致；评审从 `hotline-review-package.md` 开始。
 
 4. 与既有门禁衔接：改稿完成后走 `html-prototype-builder` 的 README 记录与一致性检查；冻结/交付完成后走 `version-freeze-review-package` 的跨机分发与 `submission-record.md` 记录。
    - 完成条件：不因本 Skill 提效而跳过 PRD/原型一致性检查与评审就绪门禁。

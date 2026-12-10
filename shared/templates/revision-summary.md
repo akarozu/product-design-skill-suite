@@ -7,7 +7,7 @@
 | 需求 ID | `{REQ-ID}` |
 | 评审版本 | `{version-before}` |
 | 最新冻结版本 | `{version-after}` / 暂无 |
-| 反馈来源 | 用户修改 / Codex 自检 / Multica 反馈 |
+| 反馈来源 | 用户修改 / Codex 自检 / Hotline 反馈 |
 | 记录时间 | `{YYYY-MM-DD}` |
 
 ## 2. 分流摘要
@@ -43,5 +43,5 @@
 
 - 是否需要重新冻结：
 - 新冻结版本：
-- 是否需要重新提交 Multica：
+- 是否需要重新提交 Hotline：
 - 对应评审包：

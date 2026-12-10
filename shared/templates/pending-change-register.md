@@ -6,20 +6,20 @@
 
 本文件登记已冻结、评审中、开发中、待上线，但尚未回写产品事实源主体的需求变化。
 
-它是产品侧内部索引，不是产品事实源主体，不作为 Multica 默认交付物。
+它是产品侧内部索引，不是产品事实源主体，不作为 Hotline 默认交付物。
 
 ## 2. 登记表
 
 | 需求 ID | 迭代 ID | 需求名称 | 状态 | 冻结 PRD | 冻结原型 | 影响对象 | 可被后续需求依赖 | 最近更新时间 |
 |---|---|---|---|---|---|---|---|---|
-| `{REQ-ID}` | `{iteration-id}` |  | frozen / multica_reviewing / approved / developing / effective / cancelled |  |  |  | 是 / 否 / 有条件 | `{YYYY-MM-DD}` |
+| `{REQ-ID}` | `{iteration-id}` |  | frozen / hotline_reviewing / approved / developing / effective / cancelled |  |  |  | 是 / 否 / 有条件 | `{YYYY-MM-DD}` |
 
 ## 3. 状态规则
 
 | 状态 | 含义 | 是否可进入产品事实源 |
 |---|---|---|
 | frozen | 已冻结，等待评审或提交 | 否 |
-| multica_reviewing | Multica 评审中 | 否 |
+| hotline_reviewing | Hotline 评审中 | 否 |
 | approved | 已评审通过，未开发或未验收 | 否 |
 | developing | 开发中或待上线 | 否 |
 | effective | 已上线、已验收或用户确认生效 | 是 |

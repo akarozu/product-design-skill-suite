@@ -19,6 +19,6 @@
 | `stage-1-intake.md` | 新需求启动、输入整理、轻量现状预检、澄清与问题定义 |
 | `stage-2-analysis.md` | 正式产品事实源检索、影响分析和需求分析 |
 | `stage-3-spec-prototype.md` | PRD、UI 规范和 HTML 原型制作 |
-| `stage-4-freeze-review-package.md` | 修订、一致性检查、版本冻结和 Multica 交付包生成 |
-| `stage-5-feedback.md` | Multica 反馈回收、分类、分流和处理追踪 |
-| `stage-6-fact-source-maintenance.md` | 产品事实源回写、索引维护和快照维护 |
+| `stage-4-freeze-review-package.md` | 修订、一致性检查、版本冻结和 Hotline 交付包生成 |
+| `stage-5-feedback.md` | Hotline 反馈回收、分类、分流和处理追踪 |
+| `stage-6-fact-source-maintenance.md` | 产品事实源回写、索引维护和基线维护 |

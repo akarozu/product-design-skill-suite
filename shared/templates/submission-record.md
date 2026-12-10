@@ -1,6 +1,6 @@
-# Multica 提交记录：{需求名称}
+# Hotline 提交记录：{需求名称}
 
-> 本文件是产品侧内部提交留档，不是开发侧评审入口。开发/评审者只使用 `delivery/{version}/multica-review-package.md` 及其同级交付内容。
+> 本文件是产品侧内部提交留档，不是开发侧评审入口。开发/评审者只使用 `delivery/{version}/hotline-review-package.md` 及其同级交付内容。
 
 ## 1. 版本与交付根目录
 
@@ -9,7 +9,7 @@
 | 需求 ID | `{REQ-ID}` |
 | 迭代 ID | `{iteration-id}` |
 | 冻结版本 | `{version}` |
-| 交付根目录 | `reviews/multica/pending/{iteration-id}/delivery/{version}/` |
+| 交付根目录 | `reviews/hotline/pending/{iteration-id}/delivery/{version}/` |
 | 完整性附件 | `delivery/{version}/package-manifest.json` |
 | 快照 / 交付载荷哈希 |  |
 
@@ -29,8 +29,8 @@
 
 | 项目 | 内容 |
 |---|---|
-| 是否可提交 Multica | 是 / 否 |
+| 是否可提交 Hotline | 是 / 否 |
 | 提交时间 |  |
 | 提交人 |  |
-| 交付状态 | `not_submitted` / `multica_reviewing` |
+| 交付状态 | `not_submitted` / `hotline_reviewing` |
 | 说明 |  |

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>厦e站 · 快捷支付绑卡｜开发核对（含尺寸标注）</title>
+  <link rel="stylesheet" href="mobile.css?v=xe-mobile-iter-qpv15">
+  <link rel="stylesheet" href="dev-annotate.css?v=xe-mobile-iter-qpv15">
+</head>
+<body class="dev">
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     开发期工具条（生产不包含此节点）
+     标注模式：按 I ｜ 全显尺寸：按 A ｜ 规格表：按 G ｜ 自检：按 C ｜ 全屏：按 F ｜ Esc 退出
+     ══════════════════════════════════════════════════════════════════════ -->
+<div class="devbar" id="devbar">
+  <span class="devbar__brand">开发核对</span>
+  <span class="devbar__scope">本次新增页面</span>
+
+  <label class="devbar__field">
+    <span>页面</span>
+    <select id="pageSel"></select>
+  </label>
+
+  <label class="devbar__field">
+    <span>弹层</span>
+    <select id="overlaySel">
+      <option value="none">无</option>
+      <option value="card">切换银行卡</option>
+      <option value="agree">协议清单确认框</option>
+      <option value="toast">短信发送提示</option>
+    </select>
+  </label>
+
+  <button class="devbar__btn devbar__btn--primary" id="btnInspect">标注模式 <kbd>I</kbd></button>
+  <button class="devbar__btn" id="btnDim">全显尺寸 <kbd>A</kbd></button>
+  <button class="devbar__btn" id="btnSpec">规格表 <kbd>G</kbd></button>
+  <button class="devbar__btn" id="btnFull">全屏 <kbd>F</kbd></button>
+
+  <span class="devbar__hint">悬停任意元素读实测值 · 点击锁定 · 数值为 390×844 视口下的最终渲染值 · 自检（C）比对规格表声明值</span>
+</div>
+
+<!-- 手机壳、状态栏、导航栏、页面内容全部由 app.js 渲染（与原型同一份代码） -->
+<div id="app"></div>
+
+<!-- ── 标注浮层（开发期）────────────────────────────────────────────── -->
+<div class="inspector hide" id="inspector"></div>
+
+<!-- ── 全显尺寸层（开发期）──────────────────────────────────────────── -->
+<div class="dim-layer hide" id="dimLayer"></div>
+
+<!-- ── 规格表抽屉（开发期）──────────────────────────────────────────── -->
+<aside class="specsheet hide" id="specsheet">
+  <header class="specsheet__hd">
+    <strong>样式规格表 · 快捷支付一键绑卡</strong>
+    <button class="specsheet__close" id="specClose">×</button>
+  </header>
+  <div class="specsheet__bd">
+
+    <p class="hint">
+      范围：本迭代<strong>新增的 5 个页面</strong>（绑定 / 授权申请 / 选择账号 / 短信验证 / 绑定结果）与 3 个浮层（切换银行卡、协议清单、短信提示）。
+      入口改造（设置页、我的页）不在本版标注范围。
+    </p>
+
+    <p class="hint">
+      <strong>本表数值受自检约束。</strong>工具条「自检 <kbd>C</kbd>」会把下表每一项立成探针，对着真实 DOM 量一遍；
+      不符项标红并给出实测值。改样式后必须让自检回到 <strong>全部一致</strong>再交付——否则这张表就是在撒谎。
+      全场景扫描覆盖 11 个场景 + 3 个浮层。
+    </p>
+
+    <h4>① 画布与内容区</h4>
+    <table>
+      <thead><tr><th>项</th><th>取值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>设计画布</td><td class="v">390 × 844</td><td>iPhone 14 视口；PC 预览壳另加 11px 黑边</td></tr>
+        <tr><td>内容区宽</td><td class="v">368</td><td>= 390 − 11×2，生产按屏宽自适应</td></tr>
+        <tr><td>状态栏 / 导航栏</td><td class="v">44 / 44</td><td>小程序原生提供，前端不实现</td></tr>
+        <tr><td>页面底色</td><td class="v">#f4f6fa</td><td>卡片白底、无阴影，靠留白分块</td></tr>
+        <tr><td>卡片左右外边距</td><td class="v">12</td><td>卡片宽 = 368 − 24 = 344</td></tr>
+        <tr><td>底部操作区</td><td class="v">16 16 22</td><td>按钮宽 336（368 − 32）</td></tr>
+      </tbody>
+    </table>
+
+    <h4>② 字号 / 字重 / 字色（按视觉层级降序）</h4>
+    <table>
+      <thead><tr><th>用途</th><th>字号</th><th>字重</th><th>行高</th><th>字色</th></tr></thead>
+      <tbody>
+        <tr><td>结果页标题 .qp-ok-t</td><td class="v">18px</td><td>700</td><td>normal</td><td>#1b2330</td></tr>
+        <tr><td>导航标题 .nav-title</td><td class="v">17px</td><td>600</td><td>—</td><td>#1b2330</td></tr>
+        <tr><td>协议弹框标题 / 切卡标题</td><td class="v">16px</td><td>700 / 600</td><td>—</td><td>#1b2330</td></tr>
+        <tr><td>主按钮 .qp-btn</td><td class="v">16px</td><td>600</td><td>按钮高 46</td><td>#fff / 置灰 #aab3c0</td></tr>
+        <tr><td>渠道名 .qp-name</td><td class="v">15px</td><td>700</td><td>—</td><td>#1b2330</td></tr>
+        <tr><td>权限值 / 账号行 / 卡名</td><td class="v">15px</td><td>400</td><td>—</td><td>#1b2330</td></tr>
+        <tr><td>协议清单项 .qa-item</td><td class="v">14px</td><td>400</td><td>1.5 / 21</td><td>#1b2330</td></tr>
+        <tr><td>卡号后四位 .qp-ci small</td><td class="v">14px</td><td>400</td><td>—</td><td>#7a8698</td></tr>
+        <tr><td>分组标题 / 状态标签 / 切换入口</td><td class="v">13px</td><td>400</td><td>—</td><td>#7a8698 / #2fb078 / #e8542f / #2f6bff</td></tr>
+        <tr><td>协议勾选行 .qp-agree</td><td class="v">13px</td><td>400</td><td>1.5 / 19.5</td><td>#3b4452</td></tr>
+        <tr><td>账号页分组名 .qp-gh</td><td class="v">13px</td><td>700</td><td>—</td><td>#7a8698</td></tr>
+        <tr><td>已绑定账号 / 标签 / 失败原因</td><td class="v">12px</td><td>400</td><td>—</td><td>#2fb078 / #e8542f</td></tr>
+        <tr><td>页面提示 .qp-tip</td><td class="v">12px</td><td>400</td><td>1.6 / 19.2</td><td>#7a8698</td></tr>
+        <tr><td>机构名 .qp-orgname</td><td class="v">12px</td><td>700</td><td>—</td><td>#1b2330</td></tr>
+        <tr><td>验证码按钮 .code-btn</td><td class="v">12px</td><td>400</td><td>—</td><td>#2f6bff</td></tr>
+        <tr><td>短信提示 Toast</td><td class="v">14px</td><td>400</td><td>1.6 / 22.4</td><td>#fff</td></tr>
+      </tbody>
+    </table>
+
+    <h4>③ 颜色</h4>
+    <table>
+      <thead><tr><th>Token</th><th>色值</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">--brand-blue</td><td><i class="sw" style="background:#2f6bff"></i>#2f6bff</td><td>主按钮、勾选选中、切换入口、协议链接</td></tr>
+        <tr><td class="mono">--page-bg</td><td><i class="sw" style="background:#f4f6fa"></i>#f4f6fa</td><td>页面底色</td></tr>
+        <tr><td class="mono">--text</td><td><i class="sw" style="background:#1b2330"></i>#1b2330</td><td>一级文字</td></tr>
+        <tr><td class="mono">--text-sub</td><td><i class="sw" style="background:#7a8698"></i>#7a8698</td><td>二级文字：分组标题、字段名、提示</td></tr>
+        <tr><td class="mono">--text-mute</td><td><i class="sw" style="background:#aab3c0"></i>#aab3c0</td><td>禁用按钮字 / 弱提示</td></tr>
+        <tr><td class="mono">--line</td><td><i class="sw" style="background:#edf0f5"></i>#edf0f5</td><td>1px 分隔线</td></tr>
+        <tr><td class="mono">--green</td><td><i class="sw" style="background:#2fb078"></i>#2fb078</td><td>已绑定标签 / 成功圆底 / 成功状态字</td></tr>
+        <tr><td class="mono">失败红</td><td><i class="sw" style="background:#e8542f"></i>#e8542f</td><td>失败原因 / 失败标签 / 红框次按钮</td></tr>
+        <tr><td class="mono">警告橙</td><td><i class="sw" style="background:#ff9f2e"></i>#ff9f2e</td><td>部分成功结果圆底</td></tr>
+        <tr><td class="mono">勾选框边</td><td><i class="sw" style="background:#cfd6e0"></i>#cfd6e0</td><td>未选中圆环 1.5px</td></tr>
+        <tr><td class="mono">选中行底</td><td><i class="sw" style="background:#f5f8ff"></i>#f5f8ff</td><td>已勾选渠道行</td></tr>
+        <tr><td class="mono">标签底</td><td><i class="sw" style="background:#e9f7ef"></i>#e9f7ef</td><td>「已绑定」标签底</td></tr>
+        <tr><td class="mono">禁用按钮底</td><td><i class="sw" style="background:#e9edf3"></i>#e9edf3</td><td>主按钮置灰</td></tr>
+        <tr><td class="mono">协议正文</td><td><i class="sw" style="background:#3b4452"></i>#3b4452</td><td>协议勾选行文字</td></tr>
+        <tr><td class="mono">Toast 底</td><td><i class="sw" style="background:rgba(30,36,46,.88)"></i>rgba(30,36,46,.88)</td><td>短信发送提示浮层</td></tr>
+        <tr><td class="mono">遮罩</td><td><i class="sw" style="background:rgba(0,0,0,.45)"></i>rgba(0,0,0,.45)</td><td>底部弹层遮罩 z-index 58</td></tr>
+      </tbody>
+    </table>
+
+    <h4>④ 圆角 / 阴影 / 层级</h4>
+    <table>
+      <thead><tr><th>项</th><th>取值</th></tr></thead>
+      <tbody>
+        <tr><td>内容卡片圆角</td><td class="v">12px</td></tr>
+        <tr><td>主按钮圆角（功能页）</td><td class="v">6px</td></tr>
+        <tr><td>协议确认按钮圆角</td><td class="v">8px</td></tr>
+        <tr><td>底部弹层圆角</td><td class="v">14px 14px 0 0</td></tr>
+        <tr><td>「已绑定」标签圆角</td><td class="v">10px</td></tr>
+        <tr><td>勾选框 / 单选 / 结果圆</td><td class="v">50%</td></tr>
+        <tr><td>内容卡片阴影</td><td class="v">无</td></tr>
+        <tr><td>Toast 阴影</td><td class="v">0 6px 20px rgba(0,0,0,.2)</td></tr>
+        <tr><td>弹层 / Toast 层级</td><td class="v">z-index 58</td></tr>
+      </tbody>
+    </table>
+
+    <h4>⑤ 组件尺寸速查（渲染值）</h4>
+    <table>
+      <thead><tr><th>组件</th><th>尺寸</th><th>关键值</th></tr></thead>
+      <tbody>
+        <tr><td>卡信息条 .qp-cardbar</td><td class="v">344 × 49</td><td>padding 14 / 圆角 12 / 无银行图标</td></tr>
+        <tr><td>分组标题 .qp-sech</td><td class="v">336 × 17</td><td>margin 16 16 8</td></tr>
+        <tr><td>渠道行 .qp-row</td><td class="v">344 × 65</td><td>padding 15 16 / gap 12</td></tr>
+        <tr><td>渠道行（已绑定）</td><td class="v">344 × 69</td><td>多一行账号，无勾选框；账号文案不同会量到 70，自检按 ±1px 判等</td></tr>
+        <tr><td>渠道图标 .qp-ico</td><td class="v">34 × 34</td><td>object-fit contain</td></tr>
+        <tr><td>授权页图标 .qp-ico.lg</td><td class="v">44 × 44</td><td>flex 0 0 44</td></tr>
+        <tr><td>圆形勾选框 .qp-cb</td><td class="v">20 × 20</td><td>边框 1.5px #cfd6e0</td></tr>
+        <tr><td>已绑定标签 .qp-badge</td><td class="v">56 × 22</td><td>padding 3 10 / 圆角 10</td></tr>
+        <tr><td>主按钮 .qp-btn</td><td class="v">336 × 46</td><td>圆角 6 / 16px 600</td></tr>
+        <tr><td>授权页机构区 .qp-orgs</td><td class="v">344 × 108</td><td>padding 20 8 / gap 4 / nowrap</td></tr>
+        <tr><td>权限表容器 .qp-perms</td><td class="v">344 × 203</td><td>padding 4 16 / 行高 49</td></tr>
+        <tr><td>权限字段名 .qp-kv .k</td><td class="v">宽 72</td><td>固定列宽，值不换行</td></tr>
+        <tr><td>账号行 .qp-acc</td><td class="v">344 × 50</td><td>padding 15 16</td></tr>
+        <tr><td>单选 .qp-radio</td><td class="v">20 × 20</td><td>选中蓝点 11 × 11</td></tr>
+        <tr><td>短信表单卡 .qp-form</td><td class="v">344 × 60</td><td>行 padding 14 0 / 字段宽 64</td></tr>
+        <tr><td>验证码按钮 .code-btn</td><td class="v">78 × 31</td><td>圆角 6 / 12px</td></tr>
+        <tr><td>结果圆 .qp-ok</td><td class="v">64 × 64</td><td>成功 #2fb078 / 部分 #ff9f2e</td></tr>
+        <tr><td>结果明细行 .qp-res-row</td><td class="v">344 × 65</td><td>含失败原因 70</td></tr>
+        <tr><td>协议弹层 .qa-sheet</td><td class="v">宽 100%</td><td>max-height 82% / 圆角 14</td></tr>
+        <tr><td>协议项 .qa-item</td><td class="v">min-h 56</td><td>padding 12 0 / 14px 1.5</td></tr>
+        <tr><td>协议确认按钮 .qa-confirm</td><td class="v">336 × 46</td><td>圆角 8 / 白字 16px 600</td></tr>
+        <tr><td>切卡弹层 .cert-sheet</td><td class="v">宽 100%</td><td>max-height 76% / 圆角 14</td></tr>
+        <tr><td>切卡行 .cert-item</td><td class="v">高 50</td><td>padding 15 20</td></tr>
+      </tbody>
+    </table>
+
+    <h4>⑥ 易错点（本次新增页面）</h4>
+    <ul class="hint">
+      <li><b>规格表不是手写圣经。</b>本页所有声明值都由「自检 C」对着 DOM 复核；改了样式不同步 <span class="mono">PROBES</span>，工具条会直接标红。交付前必须是「自检 66/66」。</li>
+      <li>卡信息条<b>不放银行图标</b>——已按 2026-11-25 要求删除（`DEC-038`），条高因此为 49 而非 58。</li>
+      <li>功能页主按钮 <b>46px / 6px 圆角</b>；卡券页仍是基线 <b>48px / 8px</b>，两套并存，勿统一。</li>
+      <li>授权页 4 个机构图标<b>必须单排</b>：容器 <span class="mono">flex-wrap:nowrap</span> + 单元 <span class="mono">flex:1 1 0</span>，改 wrap 会在 375 屏掉成 2+2。</li>
+      <li>图标 34 / 44 是<b>渲染尺寸</b>，素材 96×96 用 <span class="mono">object-fit:contain</span> 缩放；不要拿 34 的图往上拉。</li>
+      <li>置灰主按钮点击<b>不弹 toast</b>，靠视觉置灰表达；已绑定行也无勾选框。</li>
+      <li>协议勾选<b>先弹清单再置勾</b>（`DEC-033`）；清单按已选渠道动态生成并去重。</li>
+      <li>短信页正文<b>不常驻发送说明</b>，结果只由 Toast 承载，3 秒自动消失、不拦截点击（`DEC-034`）。</li>
+      <li>本页所有数值均在 <b>390×844 视口、已消除预览壳 scale(.92)</b> 下实测；生产不得带这层缩放。</li>
+    </ul>
+  </div>
+</aside>
+
+<script src="data.js?v=xe-mobile-iter-qpv15"></script>
+<script src="app.js?v=xe-mobile-iter-qpv15"></script>
+<script src="dev-annotate.js?v=xe-mobile-iter-qpv15"></script>
+</body>
+</html>

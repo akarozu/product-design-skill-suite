@@ -1,14 +1,14 @@
-# 阶段 5：Multica 反馈回收与分流
+# 阶段 5：Hotline 反馈回收与分流
 
 ## 目标
 
-接收 Multica 反馈，完成分类、影响判断、回流阶段判断和处理追踪。
+接收 Hotline 反馈，完成分类、影响判断、回流阶段判断和处理追踪。
 
 本阶段不直接修改 PRD 或 HTML 原型源文件。
 
 ## 触发
 
-- 收到 Multica 评审意见。
+- 收到 Hotline 评审意见。
 - 用户要求“处理反馈”“根据评审意见修改”“判断反馈要不要采纳”。
 
 本模块可独立调用：即使当前迭代状态不明，也先盘点反馈对应的版本和冻结快照。无法定位对应版本时，只登记反馈为 `open`，不得据此修改产物。
@@ -19,8 +19,8 @@
 
 - `requirements/iterations/{iteration-id}/state.md`
 - `requirements/iterations/{iteration-id}/freeze-record.md`
-- `reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md`
-- `reviews/multica/pending/{iteration-id}/submission-record.md`
+- `reviews/hotline/pending/{iteration-id}/delivery/{version}/hotline-review-package.md`
+- `reviews/hotline/pending/{iteration-id}/submission-record.md`
 - `requirements/iterations/{iteration-id}/product-fact-context.md`
 - `requirements/iterations/{iteration-id}/consistency-check.md`
 - `templates/review-feedback.md`
@@ -41,7 +41,7 @@
 ## 输出
 
 - `requirements/iterations/{iteration-id}/state.md`
-- `reviews/multica/feedback/{iteration-id}/review-feedback.md`
+- `reviews/hotline/feedback/{iteration-id}/review-feedback.md`
 - `requirements/iterations/{iteration-id}/revision-summary.md`
 - `requirements/iterations/{iteration-id}/product-fact-update-checklist.md`，如涉及产品事实源待办
 

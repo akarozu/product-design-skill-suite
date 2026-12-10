@@ -17,6 +17,9 @@ description: 根据已确认 PRD 与 UI 决策制作或修订可运行的 HTML �
    - 完成条件：关键路径可运行，且每个必要状态可被查看或操作验证。
 4. 在原型 README 记录启动方式和依赖。
    - 完成条件：其他人可按 README 运行和定位该版本原型，并能找到基线/当前页面依据、上下文保真结论和单独交互样例（如有）。
+5. 迭代原型需要交前端开发时，按 `{resources_root}/methods/prototype-design/dev-annotation-delivery.md` 产出**尺寸标注版 + 页面切图**：`working/mobile/index-dev.html`（同源加载同一份 `app.js`/`mobile.css`/`data.js`，不复制页面实现）＋ `dev-annotate.css/js` ＋ `working/design/`（`DESIGN-SPEC.md` / `SLICES.md` / `slices.html` / `assets/` 三档 PNG）。模板见 `{resources_root}/templates/dev-annotation/`。
+   - 完成条件：标注版规格表每条声明值都在 `PROBES` 里立成探针，按 `C` 全场景自检结果为「0 不符 · 全探针覆盖」；`index.html` 不含任何工具条/调试节点，390 视口无标注痕迹；README 写明上线需剔除的三个 dev 文件。自检未收敛不得交付。
+   - 边界：基线原型（`product-prototypes/baseline/`）不出标注版、不出切图；标注能力不得合并进 `index.html`。
 
 ## 修订纪律（改稿防竞态）
 

@@ -6,7 +6,7 @@
 
 产品事实源是当前系统已确认、生效的产品事实库。它服务产品侧需求分析、影响分析、PRD、HTML 原型和回归范围判断。
 
-它不是历史 PRD 堆叠，不是开发事实源，也不是 Multica issue 归档。产品事实源默认不交付给 Multica；相关结论应吸收进 PRD 和原型。
+它不是历史 PRD 堆叠，不是开发事实源，也不是 Hotline issue 归档。产品事实源默认不交付给 Hotline；相关结论应吸收进 PRD 和原型。
 
 参考 llm-wiki 类知识库组织思路，产品事实源采用“原始资料不变、主体事实编译、索引可检索、缺口可追踪、变更有日志”的管理方式。
 
@@ -25,7 +25,7 @@
 | 原始资料层 | `source-inventory/` 指向的源文档、源码、原型 | 证明事实来源 | 不改写原始资料，只登记来源和差异 |
 | 编译事实层 | `modules/`、`pages/`、`flows/`、`data-objects/`、`business-rules/`、`roles/`、`concepts/`、`invariants/` | 当前已生效产品事实 | 只写确认事实，使用稳定 ID 和事实卡 |
 | 领域模型层 | `domain-model.md` | 实体、概念、受控关系、约束与不变量 | 只引用已确认事实；关系/约束/不变量必须有证据 |
-| 索引层 | `index.md`、`object-registry.md`、`glossary.md`、`naming-conventions.md` | 快速检索和统一命名 | 每次主体对象变化同步更新 |
+| 索引层 | `index.md`、`object-registry.md`、`glossary.md`、`naming-conventions.md`、`id-index.md` | 快速检索和统一命名；`id-index.md` 是编号→中文名对照，供业务方读缺口表 | 每次主体对象变化同步更新 |
 | 缺口层 | `gaps.md`、`source-vs-requirement-differences.md` | 冲突、缺失、待确认 | 不混入主体事实 |
 | 维护日志 | `fact-source-log.md`、迭代内 `product-fact-update-record.md` | 追踪写入原因和影响对象 | 主体事实变化时记录 |
 
@@ -54,6 +54,7 @@ product-fact-source/
   prototypes/
   decisions/
   gaps.md
+  id-index.md
 ```
 
 ## 5. 对象类型
@@ -75,6 +76,17 @@ product-fact-source/
 | Decision | 产品决策 |
 | Gap | 缺口、冲突、未确认信息 |
 
+## 5.1 `ui-patterns/` 与 `ui-system/` 的边界
+
+两个目录都涉及"页面模式/组件模式/交互模式"，但回答的问题不同，**不得互相替代或混写**：
+
+| 判断 | 去向 | 判据 |
+|---|---|---|
+| 描述"当前系统现在是什么" | `product-fact-source/ui-patterns/`（事实层） | 有可追溯来源（截图/源码/已生效文档）与确认依据，纳入影响分析检索 |
+| 约束"后续实现该怎么做" | 工作区 `ui-system/`（规范层） | 已确认生效、对后续原型有约束力，由 `product-ui-system` 建立或更新 |
+
+`ui-patterns/` 的模式卡是 `ui-system/` 规则的**事实依据**；`ui-system/` 可以引用 `UIP-*`，但 `UIP-*` 不因被引用而搬离 `ui-patterns/`。从现状抽取的模式在 UI 方向确认后才可能被提炼为规范。
+
 ## 6. ID 规则
 
 详细命名以 `product-fact-source/naming-conventions.md` 为准。
@@ -88,7 +100,7 @@ product-fact-source/
 | 角色 | `ROLE-角色` | `ROLE-HR` |
 | 数据对象 | `DATA-对象` | `DATA-ONB-TASK` |
 | 业务规则 | `RULE-模块-序号` | `RULE-ONB-001` |
-| UI 模式 | `UIP-类型-名称` | `UIP-ADMIN-LIST` |
+| UI 模式 | `UIP-{DOMAIN}-{NAME}` | `UIP-ACTIVITY-01`、`UIP-ADMIN-LIST` |
 | 产品决策 | `DEC-模块-序号` | `DEC-ONB-001` |
 | 缺口 | `GAP-模块-序号` | `GAP-ONB-001` |
 

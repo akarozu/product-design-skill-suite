@@ -58,7 +58,7 @@
 
 | 依赖需求 ID | 依赖迭代 ID | 依赖名称 | 依赖状态 | 依赖版本 | 依赖文件 | 对本需求影响 | 若依赖变化 |
 |---|---|---|---|---|---|---|---|
-| REQ-001 | ITER-001 |  | frozen / multica_reviewing / approved / developing / effective / cancelled |  |  |  | 回阶段 2 / 回阶段 3 / 阻塞 / 兼容旧逻辑 |
+| REQ-001 | ITER-001 |  | frozen / hotline_reviewing / approved / developing / effective / cancelled |  |  |  | 回阶段 2 / 回阶段 3 / 阻塞 / 兼容旧逻辑 |
 
 ## 5. 已读取产品事实源文件
 

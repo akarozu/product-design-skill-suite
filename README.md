@@ -1,10 +1,10 @@
 # 产品设计 Skill 套件
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.9-blue.svg)](./SUITE-MANIFEST.yaml)
-[![Skills](https://img.shields.io/badge/skills-14-green.svg)](./SUITE-MANIFEST.yaml)
+[![Version](https://img.shields.io/badge/version-v0.16-blue.svg)](./SUITE-MANIFEST.yaml)
+[![Skills](https://img.shields.io/badge/skills-15-green.svg)](./SUITE-MANIFEST.yaml)
 
-这是一个中文的产品设计工作流套件：产品经理通过“产品设计总控与引导”处理任意入口的需求，智能体再按需调用需求接入、事实检索、分析、PRD、UI、原型、冻结、反馈和事实维护能力。
+这是一个中文的产品设计工作流套件：产品经理通过“产品设计总控与引导”处理任意入口的需求，智能体再按需调用需求接入、事实检索、分析、PRD、UI、原型、交付文档、冻结、反馈和事实维护能力。
 
 ## 跨运行时原则
 

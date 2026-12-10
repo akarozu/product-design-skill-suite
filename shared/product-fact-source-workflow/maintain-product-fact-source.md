@@ -20,7 +20,7 @@
 - 迭代草稿。
 - 评审中的方案。
 - 未来规划。
-- Multica 评论中的临时意见。
+- Hotline 评论中的临时意见。
 - 开发中尚未验收的实现。
 - 无法确认的猜测。
 - 智能体推断。
@@ -54,6 +54,9 @@ product-fact-source/fact-source-log.md
 9. 更新 `product-fact-source/fact-source-log.md`。
 10. 生成 `product-fact-update-record.md`。
 11. 执行质量检查。
+12. 运行事实源 lint，并单独回看 `gaps.md`、`fact-source-log.md`、`domain-model.md` 的表格结构：列数是否与表头一致、追加的行是否落在正确的章节下、缺口 ID 是否唯一、**卡片里的缺口 ID 是否都已在 `gaps.md` 登记且状态一致**。**lint 通过不等于结构完整**——脚本能查表格列数、行归属、ID 唯一与登记闭环，查不出缺口描述是否清楚、状态是否真实反映进展，这些必须逐表回看。
+    - 新增缺口先写 `gaps.md` 拿 ID，再写进卡片；卡片状态不单独维护，随登记簿同步。
+    - 缺口按五列写，编号只进「关联对象」列并写成 `中文名（编号）`；新增或改名事实卡时同步 `id-index.md`，否则业务方查不到这个编号叫什么。
 
 ## 5. 受影响对象定位
 
@@ -111,3 +114,7 @@ product-fact-source/fact-source-log.md
 - 主体事实变更已写入 `fact-source-log.md`。
 - `product-fact-update-record.md` 记录本次回写范围。
 - `pending-change-register.md` 已更新当前迭代状态。
+- `gaps.md` 与 `fact-source-log.md` 表格结构完整：数据行列数与表头一致、表格块内无孤儿行、缺口 ID 无重复、缺口行未落到 `## 2. 未取得材料` 之下。
+- 缺口登记闭环成立：本轮改动涉及的卡片缺口均已在 `gaps.md` 登记，卡片状态与登记簿一致。
+- 缺口可读性守住：业务两列无内部编号、「关联对象」全部为 `中文名（编号）`、新增编号已进 `id-index.md`。
+- 事实源 lint 报 0 error；若仍有 error，已定位到具体文件与行并记录处理计划。

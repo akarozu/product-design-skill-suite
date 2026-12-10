@@ -4,7 +4,7 @@
 
 ## 1. 文件定位
 
-本文件用于把 `product-design/` 工作区交给 Codex、Hermes、WorkBuddy、Claude、Multica 或其他智能体执行。
+本文件用于把 `product-design/` 工作区交给 Codex、Hermes、WorkBuddy、Claude、Hotline 或其他智能体执行。
 
 它只提供接手入口和 Prompt，不重复阶段流程。开始前先读取 `SUITE-RESOURCE-RESOLUTION.md`，定位完整套件的 `{resources_root}` 与目标 `{project_root}`；专业 Skill 脱离完整分发包时不得猜测共享资源路径。阶段细节以以下文件为准：
 
@@ -72,7 +72,7 @@ requirements/pending-change-register.md
 - 迭代 PRD 只描述本次变化，不替代产品事实源。
 - HTML 原型是可运行规格，必须与 PRD 同步维护。
 - 未完成阶段门禁，不进入下一阶段。
-- Multica 反馈必须先分类分流，再决定是否回到阶段 2、3 或 4。
+- Hotline 反馈必须先分类分流，再决定是否回到阶段 2、3 或 4。
 - 未确认生效的内容不得写入 product-fact-source/ 主体。
 - 已冻结、评审中、开发中但未生效的变化，只能进入 requirements/pending-change-register.md。
 - 当前需求依赖待生效变化时，必须写清前置需求 ID、迭代 ID、状态、版本和变化处理方式。
@@ -104,17 +104,17 @@ requirements/pending-change-register.md
 然后读取 skills.manifest.yaml 和对应 stage card，再按阶段卡片引用的方法、模板、Skill 和检查清单推进。
 
 如果需要修改 PRD、HTML 原型或评审包，请同步更新 state.md 和 change-log.md。
-如果需要冻结版本或提交 Multica 评审，请先执行一致性检查。
+如果需要冻结版本或提交 Hotline 评审，请先执行一致性检查。
 如果发现产品事实源缺口，请记录到 product-fact-context.md 或 product-fact-update-checklist.md，不要直接写入 product-fact-source/ 主体。
 如果本需求基于尚未上线的前置需求，请读取 requirements/pending-change-register.md，并在 PRD、原型 README 和冻结记录中显式声明依赖。
 每个阶段完成后，请先停下，说明阶段结论和下一阶段建议，等待用户回复“继续”或指定下一步。
 执行阶段需要 Skill 时，请先按 skills.manifest.yaml 解析本地路径；不要临时访问 GitHub 作为运行依赖。
 ```
 
-## 5. Multica 评审 Prompt
+## 5. Hotline 评审 Prompt
 
 ```text
-请评审 reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md。
+请评审 reviews/hotline/pending/{iteration-id}/delivery/{version}/hotline-review-package.md。
 
 评审时请重点检查：
 1. PRD 交付主体是否足够说明需求概述、需求边界、产品约束和验收口径。
@@ -123,7 +123,7 @@ requirements/pending-change-register.md
 4. 是否存在产品侧阻塞问题。
 
 请按评审包中的反馈格式输出意见。
-技术拆分、实现方案和开发 issue 由 Multica 开发环节自行判断；产品事实源不是默认交付物。
+技术拆分、实现方案和开发 issue 由 Hotline 开发环节自行判断；产品事实源不是默认交付物。
 如 PRD 包含“内部附录：产品侧追踪”，该附录不作为评审和开发依据。
 ```
 
@@ -135,8 +135,8 @@ requirements/pending-change-register.md
 | 分析需求、判断影响范围 | 阶段 2 | `stage-cards/stage-2-analysis.md` |
 | 生成 PRD、UI 规范或 HTML 原型 | 阶段 3 | `stage-cards/stage-3-spec-prototype.md` |
 | 修改需求或原型、检查一致性、冻结版本、生成评审包 | 阶段 4 | `stage-cards/stage-4-freeze-review-package.md` |
-| 处理 Multica 反馈 | 阶段 5 | `stage-cards/stage-5-feedback.md` |
-| 更新产品事实源、生成快照 | 阶段 6 | `stage-cards/stage-6-fact-source-maintenance.md` |
+| 处理 Hotline 反馈 | 阶段 5 | `stage-cards/stage-5-feedback.md` |
+| 更新产品事实源、回写基线 | 阶段 6 | `stage-cards/stage-6-fact-source-maintenance.md` |
 
 ## 7. 输出要求
 

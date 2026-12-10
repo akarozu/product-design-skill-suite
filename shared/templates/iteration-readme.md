@@ -9,7 +9,7 @@
 | 迭代 ID | `{iteration-id}` |
 | 当前阶段 | 阶段 1：需求输入、轻量现状预检、澄清与问题定义 |
 | 产物成熟度 | imported / normalized / fact_checked / review_candidate / frozen |
-| 交付状态 | not_submitted / multica_reviewing / revision_required / approved / developing / effective / cancelled / archived |
+| 交付状态 | not_submitted / hotline_reviewing / revision_required / approved / developing / effective / cancelled / archived |
 | 当前版本 | `v0.1-draft` |
 | 涉及端 | 管理后台 / 移动端 / 跨端 / 待确认 |
 | 涉及模块 |  |

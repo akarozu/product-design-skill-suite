@@ -1,6 +1,6 @@
 # 工具脚本目录
 
-更新时间：2026-07-30
+更新时间：2026-11-18
 
 ## 1. 定位
 
@@ -12,17 +12,43 @@
 
 | 工具 | 作用 | 使用方式 |
 |---|---|---|
-| `lint-product-fact-source.js` | 检查产品事实源 Markdown 链接、事实卡元信息、主体事实混层风险 | `node {skill-suite}/shared/tools/lint-product-fact-source.js {项目工作区路径}` |
-| `validate-skill-suite.js` | 检查 Skill 清单、版本、入口元数据和关键资源路径契约 | `node {skill-suite}/shared/tools/validate-skill-suite.js` |
-| `check-prd-prototype-ids.js` | 检查 PRD 中页面、字段、操作、状态、步骤 ID 是否在原型中出现 | `node {skill-suite}/shared/tools/check-prd-prototype-ids.js {PRD路径} {原型目录}` |
+| `lint-workspace.js` | **工作区校验唯一入口**：依次调用下面两层 lint，透传输出并汇总结论与退出码（0 通过 / 1 存在 error / 2 路径或参数有误）；冻结前必跑 | `node {resources_root}/tools/lint-workspace.js {项目工作区路径}`（排障时可加 `--only fact\|ui`） |
+| `lint-product-fact-source.js` | 检查产品事实源 Markdown 链接、事实卡元信息、主体事实混层风险（通常由 `lint-workspace.js` 调度，不单独记命令） | `node {resources_root}/tools/lint-product-fact-source.js {项目工作区路径}` |
+| `lint-ui-system.js` | 检查项目 `ui-system/`（规范层）：规则 ID 前缀与文件对应、全局唯一、状态取值合法、依据列非空、README 与 `change-log.md` 计数与文件实际一致 | `node {resources_root}/tools/lint-ui-system.js {项目工作区路径}` |
+| `validate-skill-suite.js` | 检查 Skill 清单、版本、入口元数据、资源定位判据、UI 规范层契约与构建包完整性 | `node {resources_root}/tools/validate-skill-suite.js` |
+| `check-prd-prototype-ids.js` | 检查 PRD 中页面、字段、操作、状态、步骤 ID 是否在原型中出现 | `node {resources_root}/tools/check-prd-prototype-ids.js {PRD路径} {原型目录}` |
+| `build-delivery-docs.js` | 校验并生成公司模板交付文档：`check` 检查 14 列契约、必填、正反成对、P0/P1 AC 覆盖率、需求说明书章节与内部 ID 泄漏、原型图路径存在性、`4.6/4.7` 与公司原文一致性；`emit` 生成真实 `.xlsx`（剔除内部列）与 `.docx`（封面页 + 修订记录页 + 目录页 + 图片内联 + 截断内部附录）。零第三方依赖 | `node {resources_root}/tools/build-delivery-docs.js check --cases <uat-test-cases.md> --prd <p1,p2> --scope <uat-scope.md> --doc <business-requirement-doc.md>`；`... emit --cases <md> --doc <md> --out <目录> [--scope x] [--systems 系统列表.csv] [--logo 标志.png] [--update-fields]` |
+| `shoot-prototype.js` | 原型页批量截图：启动本机 Chrome/Edge 无头实例，经 CDP 驱动真实原型逐镜头截 PNG，供需求说明书 4.5 引用。支持多端多视口、`readyJs` 就绪等待、`reset` 回初始态、PDF 页 fragment、`deviceScaleFactor` 高清输出；`--only` 按镜头名过滤、`--list` 列出镜头名 | `node {resources_root}/tools/shoot-prototype.js <figures-plan.json> [--only <规则,规则>] [--list]`（plan 契约见脚本头部注释） |
 | `verify-freeze.js` | 检查冻结记录、评审唯一入口、`package-manifest.json` 与快照清单的基础完整性 | `node {resources_root}/tools/verify-freeze.js {freeze-record路径} {delivery目录} {需求快照目录} [{原型快照目录}]` |
+| `finalize-delivery.js` | **交付包收口**：按规则给包内文件映射角色（`prototype_annotated` / `design_slice_asset` / `prd` …），校验标注版三件套齐套、`index-dev.html`/`slices.html` 引用的本地资源真实存在、切图 `@1x/@2x` 成套，并生成 `package-manifest.json`。`--check` 只体检不写盘，`--require-design` 强制要求切图随包 | `node {resources_root}/tools/finalize-delivery.js <delivery目录> [--check] [--require-design] [--version vX.Y]` |
+| `check-dev-annotation.js` | **标注版规格自检（无头）**：打开 `index-dev.html`，调 `window.__DEV__.scan()` 逐条比对规格表声明值与 DOM 实测值。退出码 0 = 全探针覆盖且全一致 / 1 = 有不符或探针未覆盖 / 2 = 环境或页面错误。用于把"自检"从人工按键变成冻结前可判定的门禁 | `node {resources_root}/tools/check-dev-annotation.js <index-dev.html> [--quiet] [--port 9455]` |
 | `create-freeze-snapshot.js` | 从 `working/` 创建不可覆盖的需求与原型快照，并生成 SHA-256 清单 | `node {resources_root}/tools/create-freeze-snapshot.js {iteration目录} {prototype迭代目录} {version}` |
+| `freeze-flat.js` | 平铺布局版本冻结 + 交付包生成（需求 md 直放迭代根、原型 mobile/admin 直放原型迭代根时用；一条命令完成快照 → 交付包 → 评审入口骨架 → 交付校验，支持子迭代合并与 xlsx/docx 交付文档） | `node {resources_root}/tools/freeze-flat.js --iteration <需求迭代目录> --prototype <原型迭代目录|-> --version vX.Y --delivery <delivery根> [--req-id x] [--req-name x] [--extra-prds 'a.md,b.md'] [--extra-proto <子迭代原型目录>] [--extra-docs 'uat-test-cases.xlsx,business-requirement-doc.docx'] [--write-freeze-record] [--dry-run|--apply]` |
+| `patch-template.js` | 通用补丁脚本模板（防 Edit 竞态）：统一锚点替换/追加、`node --check` 前置、锚点计数校验、干跑打印原文核对、apply 后 grep 复核、换行适配 | `node {resources_root}/tools/patch-template.js [--root <目录>] [--apply]`（改文件顶部 `CONFIG` 的 `files`/`patches` 即可，无需改逻辑；`patches[].mode` 支持 `replace`（默认）与 `append`——`append` 保留锚点并在其后追加内容，适用于给事实源表格/清单尾部加行） |
 
-运行前按 `workflow/SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`。源码形态下 `{resources_root}` 是 `{suite_root}/shared`；构建分发包中是 `{suite_root}/skills/shared`。
+运行前按 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`：向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录得 `{suite_root}`，其下**实际存在的** `shared/` 即 `{resources_root}`（扁平安装形态如 WorkBuddy 的 `skills/<package>/shared`；带 `skills/` 层的构建包为 `{suite_root}/skills/shared`）。
 
 `verify-freeze.js` 需要传入需求快照目录，原型快照存在时也必须传入；它会检查两个目录的 `snapshot-manifest.json`。
 
-`lint-product-fact-source.js` 不读取套件目录中的业务数据。必须显式传入项目工作区路径；脚本检查该目录下的 `product-fact-source/`，包括领域模型的必要区块和关系/约束/不变量 ID 重复。如只需指定事实源目录，可使用 `--fact-root {产品事实源路径}`。
+`finalize-delivery.js` 是交付包 `package-manifest.json` 的**唯一生成入口**，不要手写或手改角色。它把"标注版 vs 切图"的关系直接变成校验：有 `index-dev.html` 就必须有 `dev-annotate.js` / `dev-annotate.css`；有 `design/assets/` 就必须 `@1x`＋`@2x` 成套；`index-dev.html` 里 `src`/`href` 指向的本地文件必须在包内真实存在。三类问题一律以退出码 1 失败——交付给前端的残页比不交付更糟。对已冻结的包只跑 `--check`，不要重写清单。
+
+`check-dev-annotation.js` 依赖标注版暴露的 `window.__DEV__.scan()`（`dev-annotate.js` 内置）。它跑的是**全部场景 + 全部浮层**，比人工按 `C` 可靠：人工只会看当前页，探针未覆盖时容易被"全部一致"骗过去。冻结前把它当必跑项，退出码非 0 不得冻结。
+
+`freeze-flat.js` 的实际执行顺序是 S1 快照 → S3 交付包 → S4 评审入口 → S2 交付校验（编号沿用历史命名）。省略 `--delivery` 时 S3/S4/S2 都不执行，本次只生成快照，结束行会逐项列出各阶段状态；S2 缺少 `freeze-record.md` 时状态为 `PENDING`（**不等于通过**），可加 `--write-freeze-record` 由脚本写出含实测哈希的骨架，或加 `--require-verify` 把 PENDING 直接判为失败。若交付文件仍残留可识别的内部附录标题（含带章节号写法），脚本以退出码 1 失败，不静默交付。
+
+`lint-product-fact-source.js` 不读取套件目录中的业务数据。必须显式传入项目工作区路径；脚本检查该目录下的 `product-fact-source/`，包括领域模型的必要区块和关系/约束/不变量 ID 重复，以及 `ui-patterns/` 模式卡（`UIP-*`）的混层风险与确认依据。如只需指定事实源目录，可使用 `--fact-root {产品事实源路径}`。
+
+`lint-ui-system.js` 同样不读取套件数据，必须显式传入项目工作区路径；如只需指定规范目录，可使用 `--ui-root {ui-system 路径}`。`ui-system/` 不存在、或已建立但尚未登记任何规则时，输出提示并以 0 退出——「尚无规范」是合法状态，不作为失败；只有在登记了规则后出现 ID 重复/前缀不符/状态非法/计数漂移才报错。
+
+`lint-workspace.js` 不重复实现任何校验逻辑，只按顺序调用同目录的两个分层脚本——分层脚本的判据仍是唯一真相源。它把「未找到 `product-fact-source/`」视为路径错误并以 2 退出（fail-closed：正式工作区必有事实源），而「`ui-system/` 尚未建立」按合法状态放行：两类"缺失"语义不同，不要混同。
+
+`patch-template.js` 的补丁目标一律相对 `{root}`（默认当前工作目录）解析；不要依赖脚本自身目录，因为它位于 `{resources_root}/tools/`，上一级是 `shared/` 而非套件根或项目根。
+
+`shoot-prototype.js` 依赖本机已安装 Chrome 或 Edge（自动探测常见路径，也可在 plan 的 `browser` 字段指定绝对路径）。镜头的 `reset: true` 会重载页面，脚本必须重新等待 `readyJs` 为真再执行 `js`，否则会拍到脚本尚未初始化的空页面。截图是真实渲染结果，不做美化与裁剪。
+
+**增量改动只跑受影响镜头**：plan 镜头积累到几十张后，每次小改都全量重跑很浪费。先 `node shoot-prototype.js <plan> --list` 查看镜头名，再用 `--only <规则>` 只跑改动相关镜头——规则逗号分隔，支持三种写法：①纯数字/数字+字母（如 `44`、`14b`）按镜头名首段精确命中；②子串（如 `txn`、`bank`、`weekly`）按名字包含命中；③glob 通配符（如 `6?-bank-*`、`*-toast`）。命中规则取并集，未命中镜头不截图且不覆盖其旧图。不带 `--only` 时仍全量跑，行为与旧版完全一致。场景示例：v14 只改首登勾选/绑卡倒计时/银行卡列表/周周优惠四态/卡面滑动+交易明细，`--only "60,61,62,63,64,65,66,67,68,69,70,71,72,73,fa,bank,weekly,txn"` 即可，无需重跑其余 60+ 张。
+
+`build-delivery-docs.js` 的 `--update-fields` 走本机 Word COM 更新目录域与页码后回存；无 Word 环境会提示并保留 TOC 占位，需人工在 Word/WPS 中更新目录一次再交付。
 
 ## 3. 后续可沉淀的工具
 
@@ -35,3 +61,4 @@
 | 原型预览脚本 | 启动本地 HTML 原型预览服务 |
 | 深度 PRD/原型追溯 | 检查用户故事、验收项与“不适用说明”的语义完整性 |
 | 深度冻结快照校验 | 校验交付包文件哈希、快照内容与远端版本是否完全一致 |
+| 规范层与原型同源校验 | 比对 `ui-system/` 登记的 tokens 与原型实际样式取值是否漂移 |

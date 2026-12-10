@@ -1,6 +1,6 @@
 name: product-design-agent-workflow
-version: 0.9
-updated: 2026-09-20
+version: 0.16
+updated: 2026-12-08
 language: zh-CN
 canonical_terms:
   fact_source_zh: 产品事实源
@@ -45,7 +45,7 @@ artifact_maturity:
     - normalized artifacts may be structurally compliant but cannot be frozen without fact checking and review-candidate checks.
     - frozen artifacts must point to an immutable snapshot and, when available, a Git commit or tag.
 delivery_status:
-  values: [not_submitted, multica_reviewing, revision_required, approved, developing, effective, cancelled, archived]
+  values: [not_submitted, hotline_reviewing, revision_required, approved, developing, effective, cancelled, archived]
   rule: only iterations with delivery_status effective may update the current-system fact source.
 modules:
   - id: intake
@@ -79,9 +79,9 @@ global_rules:
   - HTML prototypes are runnable specifications and must stay aligned with PRDs.
   - Iteration prototypes must not overwrite baseline prototypes before effective confirmation.
   - Frozen review versions must not be overwritten.
-  - Multica feedback must be classified before source files are changed.
+  - Hotline feedback must be classified before source files are changed.
   - Unconfirmed changes must not be written into product-fact-source/.
-  - product-fact-source/ is product-side internal material and is not a default Multica deliverable.
+  - product-fact-source/ is product-side internal material and is not a default Hotline deliverable.
   - Pending changes before effective confirmation must be tracked in requirements/pending-change-register.md, not product-fact-source/.
   - Later iterations may depend on pending changes only when the dependency version, status, files, and fallback handling are explicit in PRD/prototype/freeze records.
   - A completed artifact gate and the user's authorization to enter another module are separate checks.
@@ -182,6 +182,10 @@ stages:
       - requirements/iterations/{iteration-id}/working/surfaces/{surface-id}/prd.md (preferred for new iterations)
       - requirements/iterations/{iteration-id}/admin-prd.md and mobile-prd.md (legacy-compatible)
       - requirements/iterations/{iteration-id}/product-fact-update-checklist.md
+      - requirements/iterations/{iteration-id}/business-requirement-doc.md (公司模板对外交付版)
+      - requirements/iterations/{iteration-id}/business-requirement-doc.docx
+      - requirements/iterations/{iteration-id}/uat-test-cases.md
+      - requirements/iterations/{iteration-id}/uat-test-cases.xlsx
       - requirements/iterations/{iteration-id}/ui-design-proposal.md for a new system without an effective UI baseline
       - ui-system/
       - requirements/iterations/{iteration-id}/ui-pattern-decision.md
@@ -197,6 +201,8 @@ stages:
     templates:
       - templates/shared-context.md
       - templates/iteration-prd.md
+      - templates/company-req-doc.md
+      - templates/uat-test-cases.md
       - templates/ui-design-proposal.md
       - templates/product-fact-update-checklist.md
     skills:
@@ -205,6 +211,7 @@ stages:
       - product-ui-system
       - exploration-prototype
       - html-prototype-builder
+      - delivery-doc-compiler
     gate: 规格与原型完整性门禁
     checklists:
       - checklists/stage-gate-check.md
@@ -217,7 +224,7 @@ stages:
     trigger_examples:
       - 修改需求和原型
       - 检查需求和原型
-      - 冻结并生成 Multica 交付包
+      - 冻结并生成 Hotline 交付包
     inputs:
       - requirements/iterations/{iteration-id}/state.md
       - requirements/iterations/{iteration-id}/shared-context.md
@@ -233,14 +240,14 @@ stages:
       - requirements/iterations/{iteration-id}/freeze-record.md
       - requirements/iterations/{iteration-id}/releases/{version}/
       - product-prototypes/iterations/{iteration-id}/releases/{version}/
-      - reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md
-      - reviews/multica/pending/{iteration-id}/delivery/{version}/package-manifest.json
-      - reviews/multica/pending/{iteration-id}/submission-record.md
+      - reviews/hotline/pending/{iteration-id}/delivery/{version}/hotline-review-package.md
+      - reviews/hotline/pending/{iteration-id}/delivery/{version}/package-manifest.json
+      - reviews/hotline/pending/{iteration-id}/submission-record.md
       - requirements/pending-change-register.md
     methods:
       - methods/consistency-check/README.md
       - methods/version-management/README.md
-      - methods/multica-review-package/README.md
+      - methods/hotline-review-package/README.md
     skills:
       - product-design-orchestrator
       - prd-prototype-consistency
@@ -248,34 +255,34 @@ stages:
     templates:
       - templates/consistency-check.md
       - templates/version-freeze.md
-      - templates/multica-review-package.md
+      - templates/hotline-review-package.md
       - templates/package-manifest.json
       - templates/submission-record.md
     checklists:
       - checklists/stage-gate-check.md
       - checklists/prd-prototype-consistency-check.md
-      - checklists/multica-review-readiness-check.md
+      - checklists/hotline-review-readiness-check.md
     gate: 修订、检查、冻结与交付包门禁
     next: stage-5
   - id: stage-5
-    name: Multica 反馈回收与分流
+    name: Hotline 反馈回收与分流
     card: stage-cards/stage-5-feedback.md
     trigger_examples:
-      - 处理 Multica 反馈
+      - 处理 Hotline 反馈
       - 根据评审意见修改
       - 分类这些反馈
     inputs:
       - requirements/iterations/{iteration-id}/state.md
       - requirements/iterations/{iteration-id}/freeze-record.md
-      - reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md
-      - reviews/multica/pending/{iteration-id}/submission-record.md
+      - reviews/hotline/pending/{iteration-id}/delivery/{version}/hotline-review-package.md
+      - reviews/hotline/pending/{iteration-id}/submission-record.md
       - requirements/iterations/{iteration-id}/product-fact-context.md
       - requirements/iterations/{iteration-id}/consistency-check.md
       - requirements/pending-change-register.md if dependency exists or feedback changes current pending status
-      - multica_feedback
+      - hotline_feedback
     outputs:
       - requirements/iterations/{iteration-id}/state.md
-      - reviews/multica/feedback/{iteration-id}/review-feedback.md
+      - reviews/hotline/feedback/{iteration-id}/review-feedback.md
       - requirements/iterations/{iteration-id}/revision-summary.md
       - requirements/iterations/{iteration-id}/product-fact-update-checklist.md
       - requirements/pending-change-register.md if dependency exists or current iteration status changes
@@ -296,12 +303,11 @@ stages:
       - stage-4
     next: stage-6
   - id: stage-6
-    name: 产品事实源回写与快照维护
+    name: 产品事实源回写与基线维护
     card: stage-cards/stage-6-fact-source-maintenance.md
     trigger_examples:
       - 更新产品事实源
       - 回写已生效需求
-      - 生成事实源快照
     inputs:
       - requirements/iterations/{iteration-id}/state.md
       - requirements/iterations/{iteration-id}/product-fact-update-checklist.md
@@ -313,7 +319,6 @@ stages:
       - requirements/iterations/{iteration-id}/product-fact-update-record.md
       - product-fact-source/index.md
       - product-fact-source/**/*.md
-      - snapshots/product-fact-source/{snapshot-id}/
       - product-prototypes/baseline/
       - product-prototypes/baseline/prototype-map.md
       - requirements/pending-change-register.md

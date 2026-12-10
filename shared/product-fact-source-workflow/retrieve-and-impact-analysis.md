@@ -80,7 +80,7 @@ product-fact-source/fact-source-log.md
 | 业务规则 | `business-rules/`、相关 `flows/`、`pages/`、`data-objects/` |
 | 原型修改 | 相关 `pages/`、`ui-patterns/`、`prototypes/` |
 | 依赖未上线前置迭代 | `requirements/pending-change-register.md`、前置迭代 `freeze-record.md`、冻结 PRD、冻结原型 README |
-| Multica 反馈 | 原交付包、PRD、原型、相关事实源对象、`gaps.md` |
+| Hotline 反馈 | 原交付包、PRD、原型、相关事实源对象、`gaps.md` |
 
 ## 5. 影响判断
 

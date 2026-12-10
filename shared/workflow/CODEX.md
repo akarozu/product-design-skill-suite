@@ -55,12 +55,12 @@ methods/context-recovery/README.md
 | 关键内容修改 | 更新 `state.md` 和 `change-log.md` |
 | PRD 与原型修改 | 保持稳定 ID 和路径引用一致 |
 | 冻结评审版 | 先完成一致性检查，再生成 `freeze-record.md` 和不可变 releases 快照 |
-| Multica 反馈 | 先生成或更新 `review-feedback.md`，再判断回流阶段 |
+| Hotline 反馈 | 先生成或更新 `review-feedback.md`，再判断回流阶段 |
 | 产品事实源回写 | 仅处理已确认生效内容，并生成 `product-fact-update-record.md` |
 | 待生效变更 | 写入 `requirements/pending-change-register.md`，不得写入产品事实源主体 |
 | 阶段完成 | 复述阶段结论、门禁结果、产物、遗留问题和下一步，等待用户明确指示 |
 
-冻结版本、提交给 Multica 的材料和已确认生效的产品事实源，不得被直接覆盖。
+冻结版本、提交给 Hotline 的材料和已确认生效的产品事实源，不得被直接覆盖。
 
 ## 4. 需要询问用户
 
@@ -72,7 +72,7 @@ Codex 遇到以下情况先问用户：
 - 会改变核心权限、核心数据对象或状态机。
 - 用户输入与产品事实源冲突。
 - 前置待生效需求变化、取消或是否可依赖不明确。
-- Multica 反馈中存在阻塞但取舍不明确。
+- Hotline 反馈中存在阻塞但取舍不明确。
 - 原型需要引入明显不同的 UI 模式。
 
 ## 5. 可以自行推进
@@ -86,7 +86,7 @@ Codex 可以自行完成：
 - 列出澄清问题和风险追问判断。
 - 生成常规 PRD 结构、验收标准和 HTML 原型状态。
 - 修复 PRD 与原型之间的明显不一致。
-- 生成 Multica 交付包。
+- 生成 Hotline 交付包。
 - 对评审反馈进行编号、分类和回流建议。
 
 自行推进时仍需按阶段更新 `state.md` 和 `change-log.md`。
@@ -115,24 +115,24 @@ Codex 可以自行完成：
 - 未确认生效的迭代原型不得回写基线。
 - 基于待生效前置原型时，必须在迭代原型 README 中记录依赖路径、状态和变化处理方式。
 
-## 7. Multica 对接
+## 7. Hotline 对接
 
-提交给 Multica 时只交付冻结后的交付包入口：
+提交给 Hotline 时只交付冻结后的交付包入口：
 
 ```text
-reviews/multica/pending/{iteration-id}/delivery/{version}/multica-review-package.md
+reviews/hotline/pending/{iteration-id}/delivery/{version}/hotline-review-package.md
 ```
 
-交付包只引用冻结版 PRD、HTML 原型和必要验收清单。产品事实源、事实源上下文、一致性检查和冻结记录是产品侧内部门禁材料，默认不作为 Multica 交付物。
+交付包只引用冻结版 PRD、HTML 原型和必要验收清单。产品事实源、事实源上下文、一致性检查和冻结记录是产品侧内部门禁材料，默认不作为 Hotline 交付物。
 
-Multica issue、评论和 agent 运行日志不写入产品事实源主体。
+Hotline issue、评论和 agent 运行日志不写入产品事实源主体。
 
 ## 8. 禁止项
 
 - 不凭对话记忆继续跨阶段任务。
 - 不跳过 `product-fact-context.md` 直接生成正式 `analysis.md`。
 - 不跳过 `analysis.md` 直接生成正式 PRD 和 HTML 原型。
-- 不跳过一致性检查生成正式 Multica 交付包。
+- 不跳过一致性检查生成正式 Hotline 交付包。
 - 不把草稿、评审中、开发中未验收内容写入产品事实源主体。
 - 不把 `approved` 当成 `effective`。
 - 不把待生效前置需求当作当前系统事实。

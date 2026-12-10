@@ -1,6 +1,6 @@
 # UI 设计与 HTML 原型协作 SOP
 
-更新时间：2026-08-12
+更新时间：2026-09-17
 
 ## 1. 触发条件
 
@@ -10,7 +10,7 @@
 
 | 能力 | 使用对象 | 产出 |
 |---|---|---|
-| UI 规范 | `product-ui-system`、`ui-system/` | tokens、组件模式、页面模式、交互模式 |
+| UI 规范 | `product-ui-system`、`ui-system/` | tokens（`UIS-TOKEN`）、页面模式（`UIS-PAGE`）、组件模式（`UIS-COMP`）、交互模式（`UIS-INT`）、原型规则（`UIS-PROTO`）；模板见 `{resources_root}/workspace-template/ui-system/` |
 | HTML 原型 | `html-prototype-builder` | 可运行原型、状态切换、原型说明 |
 
 Skill 路径必须按 `skills.manifest.yaml` 解析。`product-ui-system` 和 `html-prototype-builder` 是阶段 3 必需 Skill，缺失时阻塞阶段 3。
@@ -23,7 +23,7 @@ Skill 路径必须按 `skills.manifest.yaml` 解析。`product-ui-system` 和 `h
 | `working/surfaces/{surface-id}/prd.md` | 页面、字段、操作、状态、权限 |
 | `working/shared-context.md` | 跨端共享规则 |
 | `product-fact-context.md` | 当前系统事实和约束 |
-| `ui-system/` | 项目 UI 事实 |
+| `ui-system/` | 项目 UI 规范（规范层）：可复用页面、组件、交互模式与原型规则 |
 | `product-prototypes/baseline/prototype-map.md` | 基线原型引用与受影响页面定位 |
 
 ## 4. UI 决策
@@ -35,6 +35,17 @@ Skill 路径必须按 `skills.manifest.yaml` 解析。`product-ui-system` 和 `h
 | 没有可用模式 | 新增 | 先写 `ui-pattern-decision.md`，再生成原型 |
 
 `ui-pattern-decision.md` 至少写：适用场景、不适用场景、复用/扩展/新增理由、影响组件、原型实现规则。
+
+### 4.0 规范层与事实层的边界
+
+`ui-system/` 是**规范层**（约束后续实现怎么做），`product-fact-source/ui-patterns/` 是**事实层**（描述当前系统现在是什么）。两者都会涉及"页面模式／组件模式／交互模式"，但不得互相替代：
+
+| 判断 | 去向 | 判据 |
+|---|---|---|
+| 有可追溯来源与确认依据的现状描述 | 事实源 `ui-patterns/`（`UIP-*`） | 纳入影响分析检索，保留缺口与完整度 |
+| 已确认生效、对后续原型有约束力 | `ui-system/`（`UIS-*`） | 可引用 `UIP-*` 作为事实依据，但模式卡不因此搬离事实源 |
+
+规范层规则格式（规则 ID 须为定义行首列，保留「依据」与「状态」两列）、命名（`UIS-{类型}-{序号}`）与状态取值（`已生效`／`待确认`／`待补充`／`deprecated`）见 `product-ui-system`。增删改后运行 `node {resources_root}/tools/lint-ui-system.js {project_root}` 校验命名、唯一性、状态取值与计数一致。
 
 ### 4.1 新系统：先确认 UI 方向
 
@@ -48,6 +59,8 @@ Skill 路径必须按 `skills.manifest.yaml` 解析。`product-ui-system` 和 `h
 
 已有基线或 UI 规则时，先按复用、扩展、新增三种结果判断。仅当选择会改变用户任务、业务风险、跨端职责、交付成本或已确认视觉方向时，再提出带推荐的确认项；否则按现有 UI 规范执行，不要求产品经理逐项决策。
 
+既有系统已上线但缺规范层时，允许从已生效证据（生产截图、已验收基线原型、`UIP-*` 模式卡）**提炼**最小规范集，但须在 `ui-system/README.md` 写明提炼来源、事实依据与未完成项，并先确认真实落点再登记取值（例如 token 以原型实际加载的样式文件为准，模板默认文件未被引用时不得假定其生效）。提炼不替代方向门禁：新需求首次进入阶段 3 时仍须出方案卡并请产品经理确认。
+
 ## 5. 执行动作
 
 1. 读取 PRD、分析结论、产品事实源上下文和 UI 规范。
@@ -55,11 +68,12 @@ Skill 路径必须按 `skills.manifest.yaml` 解析。`product-ui-system` 和 `h
 3. 判断管理后台和移动端是否分开生成。
 4. 对每个页面选择页面模式和组件模式。
 5. 对每个关键操作选择交互模式和反馈状态。
-6. 如需扩展或新增模式，先更新 UI 决策记录。
+6. 如需扩展或新增模式，先更新 UI 决策记录与 `ui-system/`，并运行 `lint-ui-system.js`。
 7. 对既有页面改造，先执行页面上下文保真判断：有基线时以基线页面为底稿或可追溯参考，只改本次受影响区域；无基线时读取当前页面证据并记录缺口。
 8. 调用 HTML 原型生成规则生成原型；字段交互样例只能辅助验证复杂交互，不能替代嵌入既有页面后的正式视图。
 9. 写入原型 README：覆盖页面、状态、运行方式、PRD 引用、UI 模式引用、基线/当前页面依据和上下文保真结论。
-10. 进入一致性检查。
+10. 需要交前端实现时，按 `dev-annotation-delivery.md` 产出尺寸标注版与页面切图，规格自检须收敛到「0 不符 · 全探针覆盖」。
+11. 进入一致性检查。
 
 ## 6. 禁止项
 
@@ -68,6 +82,9 @@ Skill 路径必须按 `skills.manifest.yaml` 解析。`product-ui-system` 和 `h
 - 不把外部参考资料的通用建议直接写成项目 UI 事实。
 - 不用一个响应式页面混合承载管理后台和移动端原型。
 - 不把完整 PRD 复制到 UI 规范库。
+- 不用现状事实冒充已确认规范：事实层模式卡（`UIP-*`）不得直接改写成规范层规则，须先确认其生效并对后续实现有约束力。
+- 不凭设计偏好填写规范层规则；每条 `UIS-*` 规则须有来源证据或用户确认。
+- 不为"看起来完整"预建空规范：无需求驱动时应保持 `ui-system/` 为空或标注待建，而非生成无依据的规则表。
 
 ## 7. 完成门禁
 
@@ -79,4 +96,6 @@ Skill 路径必须按 `skills.manifest.yaml` 解析。`product-ui-system` 和 `h
 | PRD 对齐 | 页面、字段、操作、状态、权限可追溯 |
 | 原型输入 | HTML 原型生成所需页面、状态、mock data 已明确 |
 | 页面上下文保真 | 既有页面改造已提供基线/当前页面上下文与变更位置；无法取得时已明确标记缺口，不宣称与现状一致 |
+| 标注交付 | 需要前端交接时，标注版三件套与切图齐套；标注版与原型同源（同一份 `app.js`/`data.js`/`mobile.css`）；规格自检「0 不符 · 全探针覆盖」；`index.html` 无调试节点 |
 | 决策记录 | 新增或扩展 UI 模式已记录 |
+| 规范层校验 | `lint-ui-system.js` 通过：规则 ID 唯一、状态取值合法、`README.md` 与 `change-log.md` 计数与文件实际一致 |

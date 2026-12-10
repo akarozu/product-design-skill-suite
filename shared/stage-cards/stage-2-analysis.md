@@ -8,7 +8,7 @@
 
 - 阶段 1 门禁通过。
 - 用户要求“分析需求”“判断影响范围”“生成 analysis.md”。
-- Multica 反馈要求重新判断目标、范围或方案。
+- Hotline 反馈要求重新判断目标、范围或方案。
 
 ## 读取
 
@@ -32,6 +32,7 @@
 - `methods/product-fact-retrieve-impact/README.md`
 - `methods/requirement-analysis/README.md`
 - `methods/requirement-analysis/decision-clarification.md`，存在业务取舍、冲突或待确认的阻塞项时
+- `methods/product-method-library/README.md`，需用分析框架收敛时（按需选用 ≤2 个方法卡）
 - `product-requirement-analysis`，按 `skills.manifest.yaml` 解析本地 Skill 路径
 
 异常：

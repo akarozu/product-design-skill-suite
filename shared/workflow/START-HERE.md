@@ -62,9 +62,9 @@ requirements/pending-change-register.md
 | 阶段 1 | 需求输入、轻量现状预检、澄清与问题定义 | `state.md`、`README.md`、`intake.md`、`change-log.md` |
 | 阶段 2 | 正式产品事实源检索、影响分析与需求分析 | `product-fact-context.md`、`analysis.md` |
 | 阶段 3 | 需求规格、UI 规范与 HTML 原型制作 | `shared-context.md`、端侧 PRD、迭代 HTML 原型 |
-| 阶段 4 | 内部修订、一致性检查、版本冻结与交付包生成 | `consistency-check.md`、`freeze-record.md`、`multica-review-package.md` |
-| 阶段 5 | Multica 反馈回收与分流 | `review-feedback.md`、`revision-summary.md` |
-| 阶段 6 | 产品事实源回写与快照维护 | `product-fact-update-record.md`、产品事实源更新、基线原型更新 |
+| 阶段 4 | 内部修订、一致性检查、版本冻结与交付包生成 | `consistency-check.md`、`freeze-record.md`、`hotline-review-package.md` |
+| 阶段 5 | Hotline 反馈回收与分流 | `review-feedback.md`、`revision-summary.md` |
+| 阶段 6 | 产品事实源回写与基线维护 | `product-fact-update-record.md`、产品事实源更新、基线原型更新 |
 
 六阶段也是可独立调用模块。调用入口、成熟度定义和“已有 PRD 仅需格式规范化”的处理方式见 `WORKFLOW-V0.4-DESIGN.md`。
 
@@ -74,8 +74,8 @@ requirements/pending-change-register.md
 2. 每个迭代必须维护 `state.md`，用于记录当前阶段、产物、门禁、待确认问题和下一步。
 3. 未生成 `product-fact-context.md`，不生成正式 `analysis.md`。
 4. 未生成 `analysis.md`，不生成正式 PRD 和 HTML 原型。
-5. 未完成一致性检查和版本冻结，不生成正式 Multica 交付包。
-6. Multica 反馈必须先分类分流，再决定是否回到阶段 2、3 或 4。
+5. 未完成一致性检查和版本冻结，不生成正式 Hotline 交付包。
+6. Hotline 反馈必须先分类分流，再决定是否回到阶段 2、3 或 4。
 7. 未确认生效的内容不得写入 `product-fact-source/` 主体。
 8. 尚未生效但会被后续需求依赖的变化，登记在 `requirements/pending-change-register.md`。
 9. 后续需求依赖待生效变化时，必须在 intake、product-fact-context、PRD、原型 README 和冻结记录中写明依赖版本、状态和变化处理方式。
@@ -93,5 +93,5 @@ requirements/pending-change-register.md
 ```
 
 ```text
-请按阶段 4 检查 PRD 与 HTML 原型一致性，冻结版本并生成 Multica 交付包。
+请按阶段 4 检查 PRD 与 HTML 原型一致性，冻结版本并生成 Hotline 交付包。
 ```

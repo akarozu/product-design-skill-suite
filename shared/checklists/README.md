@@ -23,8 +23,9 @@
 | `product-fact-quality-check.md` | 阶段 2 / 阶段 6 | 检查产品事实源索引、ID、事实性、引用、废弃、决策、重复和缺口 |
 | `prd-quality-check.md` | 阶段 3 / 阶段 4 | 检查 PRD 背景、目标、需求边界、页面、字段、流程、权限、状态、数据规则和验收标准 |
 | `prototype-quality-check.md` | 阶段 3 / 阶段 4 | 检查 HTML 原型可运行、页面覆盖、交互、状态、权限、模拟数据、响应尺寸和 ID 对齐 |
+| `delivery-docs-check.md` | 阶段 3 / 阶段 4 | 检查公司模板需求说明书的章节与合规项、UAT 测试案例的列契约、正反成对、AC 覆盖率与断言可测性 |
 | `prd-prototype-consistency-check.md` | 阶段 4 | 检查 PRD 与原型在页面、入口、字段、操作、状态、权限、流程、数据、验收和产品事实源引用上的一致性 |
-| `multica-review-readiness-check.md` | 阶段 4 | 检查冻结版本、交付包、文件路径、原型访问、前置依赖声明和 Multica 反馈口径 |
+| `hotline-review-readiness-check.md` | 阶段 4 | 检查冻结版本、交付包、文件路径、原型访问、前置依赖声明和 Hotline 反馈口径 |
 | `feedback-processing-check.md` | 阶段 5 | 检查反馈编号、分类、处理结论、影响文件、回流阶段、处理追踪和产品事实源待办 |
 
 ## 3. 使用原则

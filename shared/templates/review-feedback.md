@@ -1,4 +1,4 @@
-# Multica 评审反馈记录：{需求名称}
+# Hotline 评审反馈记录：{需求名称}
 
 ## 1. 基本信息
 
@@ -8,13 +8,13 @@
 | 需求名称 | `{需求名称}` |
 | 迭代 ID | `{iteration-id}` |
 | 评审版本 | `{version}` |
-| 反馈来源 | Multica |
+| 反馈来源 | Hotline |
 | 反馈时间 | `{YYYY-MM-DD}` |
 | 处理状态 | open / processing / resolved |
 
 ## 2. 评审结论摘录
 
-| 项目 | Multica 结论 | Codex 判断 |
+| 项目 | Hotline 结论 | Codex 判断 |
 |---|---|---|
 | 是否通过 | 通过 / 需修订 / 不通过 |  |
 | 是否存在产品侧阻塞问题 | 是 / 否 |  |
@@ -35,7 +35,7 @@
 | PRD 缺失 | 阶段 3 | `admin-prd.md` / `mobile-prd.md` / `shared-context.md` |  |
 | 原型缺失 | 阶段 3 | HTML 原型目录 |  |
 | PRD 与原型不一致 | 阶段 3 → 阶段 4 | PRD、HTML 原型、`consistency-check.md` |  |
-| 评审包表达不清 | 阶段 4 | `multica-review-package.md` |  |
+| 评审包表达不清 | 阶段 4 | `hotline-review-package.md` |  |
 | 技术实现建议 | 记录，不作为产品侧必改项 | 后续开发设计流程 |  |
 | 产品事实源缺失或过时 | 阶段 2 / 阶段 6 | `product-fact-context.md`、`product-fact-update-checklist.md`、必要时产品事实源主体 |  |
 | 前置依赖变化 | 阶段 2 / 阶段 3 | `product-fact-context.md`、PRD、HTML 原型 README、`pending-change-register.md` |  |
@@ -70,7 +70,7 @@
 | 是否已更新变更记录 | 是 / 否 |
 | 是否已重新做一致性检查 | 是 / 否 |
 | 是否已重新冻结版本 | 是 / 否 |
-| 是否需要再次提交 Multica | 是 / 否 |
+| 是否需要再次提交 Hotline | 是 / 否 |
 
 ## 9. 处理门禁检查
 
