@@ -31,7 +31,7 @@
 | `product-fact-retrieve-impact/README.md` | 阶段 2 | 接入 SOP | `working/product-fact-context.md` |
 | `requirement-analysis/README.md` | 阶段 2 | 分析 SOP | `working/analysis.md`、PRD 指令、原型指令 |
 | `requirement-analysis/decision-clarification.md` | 阶段 2 | 决策澄清协议 | `DEC-*` 确认记录、分析边界 |
-| `product-method-library/README.md` | 阶段 2 | 可选分析透镜 | `analysis.md` 结论（方法不替代证据） |
+| `product-method-library/README.md` | 阶段 2 | 可选分析透镜（选用结论须落 `analysis.md` §14） | `analysis.md` §14 与结论（方法不替代证据） |
 | `prd-writing/admin-console.md` | 阶段 3 | PRD 写法 | `working/surfaces/admin/prd.md` |
 | `prd-writing/mobile-app.md` | 阶段 3 | PRD 写法 | `working/surfaces/mobile/prd.md` |
 | `prd-writing/workflow-requirements.md` | 阶段 3 | PRD 写法 | 流程规则章节 |
@@ -56,7 +56,7 @@
 |---|---|
 | 新需求建档 | `iteration-start/README.md` + `requirement-intake/README.md` |
 | 需求澄清访谈 | `requirement-intake/README.md` + `requirement-intake/requirement-clarification-risk-followup.md` |
-| 需求分析 | `product-fact-retrieve-impact/README.md` + `requirement-analysis/README.md`；按需叠加 `product-method-library/`（≤2 个框架） |
+| 需求分析 | `product-fact-retrieve-impact/README.md` + `requirement-analysis/README.md`；按需叠加 `product-method-library/`（≤2 个框架），无论用否均在 `analysis.md` §14 声明 |
 | 管理后台 PRD | `prd-writing/admin-console.md`，按需叠加权限、字段、流程方法 |
 | 移动端 PRD | `prd-writing/mobile-app.md`，按需叠加权限、字段、流程方法 |
 | HTML 原型 | `prototype-design/design-capability-workflow.md` + 端侧原型 SOP + `html-prototype-standards.md` |

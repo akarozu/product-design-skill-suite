@@ -79,6 +79,7 @@ for (const skill of skills) {
   "shared/tools/lint-product-fact-source.js",
   "shared/tools/lint-ui-system.js",
   "shared/tools/lint-workspace.js",
+  "shared/tools/sync-spec-text.js",
   "shared/workspace-template/ui-system/README.md",
   "shared/workspace-template/ui-system/design-tokens.md",
   "shared/workspace-template/ui-system/page-patterns.md",

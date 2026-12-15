@@ -1,5 +1,5 @@
 manifest_version: 1
-updated: 2026-12-08
+updated: 2026-12-14
 
 path_base: manifest_dir
 
@@ -33,7 +33,7 @@ skills:
     required: true
     local_path: product-design-orchestrator
     repo: local-skill-suite
-    version: 0.13
+    version: 0.14
     used_in: [stage-1, stage-2, stage-3, stage-4, stage-5, stage-6]
     purpose: 路由 PM 请求、盘点已有产物，并选择最小必要能力。
 
@@ -65,7 +65,7 @@ skills:
     required: true
     local_path: product-requirement-analysis
     repo: local-skill-suite
-    version: 0.13
+    version: 0.14
     used_in:
       - stage-2
     purpose: 将 intake.md 和 product-fact-context.md 转化为 analysis.md，以有证据的分轮方式澄清阻塞性产品决策。

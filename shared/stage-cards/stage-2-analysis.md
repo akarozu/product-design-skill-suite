@@ -32,7 +32,7 @@
 - `methods/product-fact-retrieve-impact/README.md`
 - `methods/requirement-analysis/README.md`
 - `methods/requirement-analysis/decision-clarification.md`，存在业务取舍、冲突或待确认的阻塞项时
-- `methods/product-method-library/README.md`，需用分析框架收敛时（按需选用 ≤2 个方法卡）
+- `methods/product-method-library/README.md`，出现角色不清/优先级难收敛/根因不明/竞争判断时必读（选用 ≤2 个方法卡）
 - `product-requirement-analysis`，按 `skills.manifest.yaml` 解析本地 Skill 路径
 
 异常：
@@ -54,7 +54,7 @@
 4. 读取直接和间接受影响对象。
 5. 输出 `product-fact-context.md`；仅对阻塞缺口按依赖顺序一次询问一个最关键问题，优先请求截图、页面路径、原型或源码等最小证据，不要求 PM 预先收集全套历史物料。
 6. 先从材料和事实源检索可查证事实；对未决业务取舍建立 `DEC-*` 决策树，按前沿分轮提问，每轮最多 3 个互不依赖问题，并给出推荐与影响。
-7. 生成并校准 `analysis.md`，记录确认结论、假设、延期项和阻塞状态；阻塞决策未关闭时不得进入阶段 3。
+7. 生成并校准 `analysis.md`，记录确认结论、假设、延期项和阻塞状态；若本次判定须用分析框架，选 ≤2 个方法卡并把结论落 §14，不用则写明原因；阻塞决策未关闭时不得进入阶段 3。
 8. 为每个 P0/P1 用户目标生成 `US-*` 用户故事，并关联范围 ID、验收 ID；涉及 UI 时关联原型验证路径。
 9. 标记假设、风险、非目标、PRD 指令和原型指令；纯技术、迁移或非功能性工作不适用用户故事时写明原因。
 10. 更新 `state.md`。

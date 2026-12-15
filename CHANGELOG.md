@@ -7,10 +7,58 @@
 
 > 尚未发布的变更集中在此处。发布时把 "Unreleased" 标题替换为版本号 + 日期，并新增新的 Unreleased 段。
 
+## [v0.18.0] - 2026-12-14
+
+> 配套 git tag: `v0.18.0`。
+> 配套 GitHub Release: [v0.18.0](https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.18.0)。
+>
+> v0.17 与 v0.18 同日发布（2026-12-14），合并为一次推送；v0.17 无独立 tag，其变更完整记录在下方 v0.17.0 段。
+
+### Added
+
+- **`shared/tools/sync-spec-text.js`（新增工具）**：跨文件机械文本同步器，与 `patch-template.js` 分工——结构/逻辑改动走 patch-template，**同一文案跨文件广播走 sync-spec-text**。
+  - 规则外置为 JSON（`root` / `include` / `exclude` / `rules[]`），一条规则广播到一个文件集；`literal` / `regex` 双模式。
+  - `expectBefore` 断言影响面；`skip` 声明「刻意保留的历史原文」并断言其数量。
+  - `--verify` 只读幂等、退出码即门禁；`--apply` 写后自动跑等价校验；**任一条断言失败则一个字节都不写**。
+  - 实战验证（xez-mini-program / 2026-11-manager-connect）：17 目标文件、3 条规则，verify 首跑 FAIL 暴露原型侧 3 份文档标题仍是旧需求名，apply 后 PASS。
+- `.workbuddy/memory/2026-12-14.md`：方法库核查 + v0.17 硬门禁落地 + v0.18 同步脚本化的工作日志。
+
+### Changed
+
+- `SUITE-MANIFEST.yaml` `version` `0.17` → `0.18`，`updated` → `2026-12-14`；`shared/workflow/workflow.manifest.yaml` 同步为 `0.18`。
+- `shared/tools/README.md`：新增 sync-spec-text 工具行 + 三条硬要求（先干跑、历史记录必须 skip、改完 `--verify` 收口）。
+- `shared/tools/validate-skill-suite.js`：`requireFile` 清单加入 `sync-spec-text.js`。
+- 工具自身修 bug：`--verify` 初版规则行判 FAIL 但汇总仍报 PASS 且 exit 0（未声明残留没进 fails 集），现 exit 1 并逐文件点名。
+- `README.md` 版本 badge `v0.16` → `v0.18`。
+
+### Removed
+
+- `方案介绍_产品设计工作流.md`：按 v0.16.0 弃用声明（「保留 2 个版本周期 v0.16、v0.17，v0.18 起彻底删除」）在本版本删除。替代内容见 README.md 与 `产品设计专业Skill目录.md`。
+
+## [v0.17.0] - 2026-12-14
+
+> 无独立 git tag（与 v0.18.0 同日合并推送）。
+
+### Changed
+
+- **分析方法库由「按需读取」改为阶段 2 硬门禁（存量豁免）**：
+  - `product-design-orchestrator/SKILL.md`：路由表「判断现状与影响」加方法透镜说明；新增「角色/优先级/根因/竞争难收敛」路由行；文末加阶段 2 显式判定约束。
+  - `shared/stage-cards/stage-2-analysis.md`：按需读取改「必读」；执行动作新增「落 §14 / 写明不用原因」。
+  - `shared/checklists/stage-gate-check.md` §4：硬门禁新增「分析框架选用」行（选用 ≤2 并写理由与落点，或明确不选并写原因）。
+  - `shared/templates/requirement-analysis.md`：新增 §14「分析框架选用」5 行表（是否启用 / 方法卡 / 理由 / 结论落点 / 不启用原因）。
+  - `product-requirement-analysis/SKILL.md`：第 1 步读方法库；插入新第 4 步（判定 + §14 留痕），原第 4 步顺延第 5。
+  - `shared/methods/README.md`、`shared/methods/product-method-library/README.md`：同步「结论须落 §14 / 无论用否均声明」，不写即视为阶段 2 未完成。
+- `SUITE-MANIFEST.yaml` / `workflow.manifest.yaml` `0.16` → `0.17`；`skills.manifest.yaml` 中 orchestrator 与 product-requirement-analysis 各 `0.13` → `0.14`。
+
+### Notes
+
+- 方法库实装为 **10 个试点方法卡**（persona / empathy-map / user-journey / kano / 5-why / issue-tree / competitive-analysis / rice / moscow / swot），「100 种」是外部站点 PMFrame.works 的框架总数，不是套件实装数量。
+- 阈值保持硬性 ≤2；**存量迭代（2026-12-14 前）豁免**，不回溯补 §14。
+
 ## [v0.16.0] - 2026-12-08
 
 > 配套 git tag: `v0.16.0`。
-> 配套 GitHub Release: [v0.16.0](https://github.com/HotlLabs/product-design/releases/tag/v0.16.0)。
+> 配套 GitHub Release: [v0.16.0](https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.16.0)。
 >
 > 本次是 v0.9.0 之后的首次同步，跨越 v0.10 – v0.16 共 7 个版本。
 
@@ -67,7 +115,7 @@
 ## [v0.9.0] - 2026-09-20
 
 > 配套 git tag: `v0.9.0`。
-> 配套 GitHub Release: [v0.9.0](https://github.com/HotlLabs/product-design/releases/tag/v0.9.0)。
+> 配套 GitHub Release: [v0.9.0](https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.9.0)。
 
 ### Added
 - **新增 Skill `prototype-iteration-hardening`（第 14 个）**：对进入开发后期的可运行原型做批量修订、冻结与便携交付的提效编排（防同文件多 Edit 并行竞态 + 平铺布局一键冻结打包），不替代 `html-prototype-builder` 与 `version-freeze-review-package` 的前置门禁。
@@ -93,7 +141,7 @@
 ## [v0.8.0] - 2026-09-20
 
 > 配套 git tag: `v0.8.0`。
-> 配套 GitHub Release: [v0.8.0](https://github.com/HotlLabs/product-design/releases/tag/v0.8.0)。
+> 配套 GitHub Release: [v0.8.0](https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.8.0)。
 
 ### Changed
 - `SUITE-MANIFEST.yaml` `version` 字段从 `0.7` → `0.8`，`updated` 从 `2026-08-13` → `2026-09-20`。
@@ -109,7 +157,7 @@
 ## [v0.7.0] - 2026-08-13
 
 > 配套 git tag: `v0.7.0`（打在 `577e06d`）。
-> 配套 GitHub Release: [v0.7.0](https://github.com/HotlLabs/product-design/releases/tag/v0.7.0)。
+> 配套 GitHub Release: [v0.7.0](https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.7.0)。
 
 ### Added
 - 新增 `shared/workflow/SUITE-RESOURCE-RESOLUTION.md`：跨运行时资源解析规范（`SUITE-MANIFEST.yaml` → 资源入口 → 实际文件）。
@@ -147,8 +195,10 @@
 
 ---
 
-[v0.16.0]: https://github.com/HotlLabs/product-design/releases/tag/v0.16.0
-[v0.9.0]: https://github.com/HotlLabs/product-design/releases/tag/v0.9.0
-[v0.8.0]: https://github.com/HotlLabs/product-design/releases/tag/v0.8.0
-[v0.7.0]: https://github.com/HotlLabs/product-design/releases/tag/v0.7.0
-[v0.6.0]: https://github.com/HotlLabs/product-design/releases/tag/v0.6.0
+[v0.18.0]: https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.18.0
+[v0.17.0]: https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.18.0
+[v0.16.0]: https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.16.0
+[v0.9.0]: https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.9.0
+[v0.8.0]: https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.8.0
+[v0.7.0]: https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.7.0
+[v0.6.0]: https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.6.0

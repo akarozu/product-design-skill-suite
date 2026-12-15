@@ -1,6 +1,6 @@
 # 工具脚本目录
 
-更新时间：2026-11-18
+更新时间：2026-12-14
 
 ## 1. 定位
 
@@ -25,6 +25,7 @@
 | `create-freeze-snapshot.js` | 从 `working/` 创建不可覆盖的需求与原型快照，并生成 SHA-256 清单 | `node {resources_root}/tools/create-freeze-snapshot.js {iteration目录} {prototype迭代目录} {version}` |
 | `freeze-flat.js` | 平铺布局版本冻结 + 交付包生成（需求 md 直放迭代根、原型 mobile/admin 直放原型迭代根时用；一条命令完成快照 → 交付包 → 评审入口骨架 → 交付校验，支持子迭代合并与 xlsx/docx 交付文档） | `node {resources_root}/tools/freeze-flat.js --iteration <需求迭代目录> --prototype <原型迭代目录|-> --version vX.Y --delivery <delivery根> [--req-id x] [--req-name x] [--extra-prds 'a.md,b.md'] [--extra-proto <子迭代原型目录>] [--extra-docs 'uat-test-cases.xlsx,business-requirement-doc.docx'] [--write-freeze-record] [--dry-run|--apply]` |
 | `patch-template.js` | 通用补丁脚本模板（防 Edit 竞态）：统一锚点替换/追加、`node --check` 前置、锚点计数校验、干跑打印原文核对、apply 后 grep 复核、换行适配 | `node {resources_root}/tools/patch-template.js [--root <目录>] [--apply]`（改文件顶部 `CONFIG` 的 `files`/`patches` 即可，无需改逻辑；`patches[].mode` 支持 `replace`（默认）与 `append`——`append` 保留锚点并在其后追加内容，适用于给事实源表格/清单尾部加行） |
+| `sync-spec-text.js` | **跨文件机械同步**：一条替换规则广播到一个文件集（改名、部门、规则口径批量落地）。规则外置为 JSON、支持 literal/regex、`expectBefore` 断言影响面、`skip` 声明"刻意保留的历史原文"并断言其数量；干跑只报影响面不写盘，`--verify` 把"改干净了"变成可判定门禁（幂等，可反复跑） | `node {resources_root}/tools/sync-spec-text.js <rules.json> [--apply\|--verify] [--root <目录>] [--only R1,R3]`（规则契约见脚本头部注释） |
 
 运行前按 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md` 定位 `{resources_root}`：向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录得 `{suite_root}`，其下**实际存在的** `shared/` 即 `{resources_root}`（扁平安装形态如 WorkBuddy 的 `skills/<package>/shared`；带 `skills/` 层的构建包为 `{suite_root}/skills/shared`）。
 
@@ -43,6 +44,13 @@
 `lint-workspace.js` 不重复实现任何校验逻辑，只按顺序调用同目录的两个分层脚本——分层脚本的判据仍是唯一真相源。它把「未找到 `product-fact-source/`」视为路径错误并以 2 退出（fail-closed：正式工作区必有事实源），而「`ui-system/` 尚未建立」按合法状态放行：两类"缺失"语义不同，不要混同。
 
 `patch-template.js` 的补丁目标一律相对 `{root}`（默认当前工作目录）解析；不要依赖脚本自身目录，因为它位于 `{resources_root}/tools/`，上一级是 `shared/` 而非套件根或项目根。
+
+`sync-spec-text.js` 与 `patch-template.js` 的分工要分清，别混用：**改动结构或逻辑（加字段、改段落、补表格行）走 `patch-template.js`**，它按锚点逐条精确落，能防 Edit 竞态；**同一句文案要在多份文件里统一换掉（需求改名、部门更名、规则口径变更）走 `sync-spec-text.js`**，它按规则广播，一条规则覆盖一个文件集，不必逐份手写补丁。
+
+使用 `sync-spec-text.js` 的三条硬要求：
+1. **先干跑再写入**。干跑会列出每个文件命中几处，这一步是人工确认"波及面是否符合预期"的唯一机会；`expectBefore` 把预期写进规则，文件集或文案变了会直接拦下。
+2. **历史记录必须声明为 `skip`**。变更记录、修订记录、状态说明里常有「由旧规则改为新规则」这类原句，广播替换会把它们改成「由新规则改为新规则」的废句。`skip` 不只是"别动这个文件"，它同时断言残留数量：声明 1 实际 2 说明还有漏改，声明 1 实际 0 说明声明已过期，两者都判失败。
+3. **改完用 `--verify` 收口**。它只读、幂等，可反复跑，也可以直接当冻结前的门禁；`--apply` 成功后会自动跑一遍等价校验，所以「写完即通过」有据可查。
 
 `shoot-prototype.js` 依赖本机已安装 Chrome 或 Edge（自动探测常见路径，也可在 plan 的 `browser` 字段指定绝对路径）。镜头的 `reset: true` 会重载页面，脚本必须重新等待 `readyJs` 为真再执行 `js`，否则会拍到脚本尚未初始化的空页面。截图是真实渲染结果，不做美化与裁剪。
 

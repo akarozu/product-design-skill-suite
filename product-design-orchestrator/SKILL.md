@@ -24,7 +24,7 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 |---|---|
 | 导入、保留或澄清需求 | `requirement-intake` |
 | 建立当前系统事实 | `product-fact-source-build` |
-| 判断现状与影响 | `product-fact-source-retrieve-impact` → `product-requirement-analysis` |
+| 判断现状与影响 | `product-fact-source-retrieve-impact` → `product-requirement-analysis`（按需叠加 `product-method-library` 分析透镜） |
 | 规范或补全 PRD | `prd-writing` |
 | 生成公司模板需求说明书与 UAT 测试案例 | `delivery-doc-compiler` |
 | 决定 UI 复用或新方向 | `product-ui-system` |
@@ -35,6 +35,7 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 | 冻结、提交 Hotline | `version-freeze-review-package` |
 | 处理评审意见 | `review-feedback-triage` |
 | 回写已生效能力 | `product-fact-source-maintain` |
+| 角色/优先级/根因/竞争难收敛 | `product-requirement-analysis` + `product-method-library`（≤2 个方法卡，结论落 `analysis.md` §14） |
 
 ## 最小路径与用户确认
 
@@ -52,4 +53,4 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 | 处理评审反馈 | 已登记反馈与冻结版本 | `review-feedback.md`、回流建议 | 反馈涉及业务取舍或回流范围不明时 |
 | 回写当前系统事实 | 已验收、上线或明确生效证据 | 事实卡、更新记录、基线原型 | 生效范围或废弃策略不明确时 |
 
-复杂度为 S 的小变更，读取 `../shared/methods/iteration-start/lightweight-s-change.md`，使用最小产物集而非机械完成六阶段。成熟度依次为 `imported → normalized → fact_checked → review_candidate → frozen`，并与交付状态分开记录。产品经理默认从本 Skill 进入；专业 Skill 由本 Skill 路由，或在用户明确提出专业任务时直接调用。一次只加载所选能力及其所需方法/模板；完成模块后向用户说明结论、产物、门禁、遗留项和建议下一步，未获继续指示不自动跨模块。
+复杂度为 S 的小变更，读取 `../shared/methods/iteration-start/lightweight-s-change.md`，使用最小产物集而非机械完成六阶段。成熟度依次为 `imported → normalized → fact_checked → review_candidate → frozen`，并与交付状态分开记录。产品经理默认从本 Skill 进入；专业 Skill 由本 Skill 路由，或在用户明确提出专业任务时直接调用。一次只加载所选能力及其所需方法/模板；完成模块后向用户说明结论、产物、门禁、遗留项和建议下一步，未获继续指示不自动跨模块。阶段 2 若出现角色不清、优先级难排序、根因不明或竞争空白，必须显式判定是否启用分析框架，并在 `analysis.md` §14 记录结论。
