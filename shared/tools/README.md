@@ -1,6 +1,6 @@
 # 工具脚本目录
 
-更新时间：2026-12-14
+更新时间：2026-12-16
 
 ## 1. 定位
 
@@ -20,8 +20,11 @@
 | `build-delivery-docs.js` | 校验并生成公司模板交付文档：`check` 检查 14 列契约、必填、正反成对、P0/P1 AC 覆盖率、需求说明书章节与内部 ID 泄漏、原型图路径存在性、`4.6/4.7` 与公司原文一致性；`emit` 生成真实 `.xlsx`（剔除内部列）与 `.docx`（封面页 + 修订记录页 + 目录页 + 图片内联 + 截断内部附录）。零第三方依赖 | `node {resources_root}/tools/build-delivery-docs.js check --cases <uat-test-cases.md> --prd <p1,p2> --scope <uat-scope.md> --doc <business-requirement-doc.md>`；`... emit --cases <md> --doc <md> --out <目录> [--scope x] [--systems 系统列表.csv] [--logo 标志.png] [--update-fields]` |
 | `shoot-prototype.js` | 原型页批量截图：启动本机 Chrome/Edge 无头实例，经 CDP 驱动真实原型逐镜头截 PNG，供需求说明书 4.5 引用。支持多端多视口、`readyJs` 就绪等待、`reset` 回初始态、PDF 页 fragment、`deviceScaleFactor` 高清输出；`--only` 按镜头名过滤、`--list` 列出镜头名 | `node {resources_root}/tools/shoot-prototype.js <figures-plan.json> [--only <规则,规则>] [--list]`（plan 契约见脚本头部注释） |
 | `verify-freeze.js` | 检查冻结记录、评审唯一入口、`package-manifest.json` 与快照清单的基础完整性 | `node {resources_root}/tools/verify-freeze.js {freeze-record路径} {delivery目录} {需求快照目录} [{原型快照目录}]` |
-| `finalize-delivery.js` | **交付包收口**：按规则给包内文件映射角色（`prototype_annotated` / `design_slice_asset` / `prd` …），校验标注版三件套齐套、`index-dev.html`/`slices.html` 引用的本地资源真实存在、切图 `@1x/@2x` 成套，并生成 `package-manifest.json`。`--check` 只体检不写盘，`--require-design` 强制要求切图随包 | `node {resources_root}/tools/finalize-delivery.js <delivery目录> [--check] [--require-design] [--version vX.Y]` |
+| `finalize-delivery.js` | **交付包收口**：按规则给包内文件映射角色（`prototype_annotated` / `design_slice_asset` / `prd` …），校验标注版三件套齐套、`index-dev.html`/`slices.html` 引用的本地资源真实存在、切图 `@1x/@2x` 成套，并生成 `package-manifest.json`。`--check` 只体检不写盘；**默认要求包内带 `design/` 四件套**，仅当 `freeze-record.md` 已判定不需要前端交接物时显式加 `--no-design` 豁免 | `node {resources_root}/tools/finalize-delivery.js <delivery目录> [--check] [--no-design] [--version vX.Y]`（`--require-design` 保留为兼容别名，与 `--no-design` 互斥） |
 | `check-dev-annotation.js` | **标注版规格自检（无头）**：打开 `index-dev.html`，调 `window.__DEV__.scan()` 逐条比对规格表声明值与 DOM 实测值。退出码 0 = 全探针覆盖且全一致 / 1 = 有不符或探针未覆盖 / 2 = 环境或页面错误。用于把"自检"从人工按键变成冻结前可判定的门禁 | `node {resources_root}/tools/check-dev-annotation.js <index-dev.html> [--quiet] [--port 9455]` |
+| `capture-enablement-shots.js` | **培训 Deck 取图 + 取控件盒子**：按 plan.json 无头打开原型（应指向冻结快照）、执行动作脚本、截 PNG，并输出控件的 CSS px 盒子（`<name>.boxes.json`）供 `spec.json` 直接抄用。路径一律相对 plan 所在目录 | `node {resources_root}/tools/capture-enablement-shots.js <plan.json> [--only <name,...>] [--list]` |
+| `build-enablement-deck.js` | **培训 Deck 构建**：把 `spec.json` 的编号标注（`{{ANNO}}`/`{{LEG}}`）与 base64 图片（`{{IMG}}`）注入模板为单文件 HTML；校验 spec 字段、图片存在与占位符残留，任一不满足退出码 1 | `node {resources_root}/tools/build-enablement-deck.js --spec <spec.json> --tpl <tpl.html> --out <deck.html> [--shot-dir <目录>] [--quiet]` |
+| `check-enablement-deck.js` | **培训 Deck 无头自检**：页数/页码连续、逐页无溢出、格子无裁切、块不越界、初始态与 `__DECK` 探针、编号标注有数字且落在所属图片框内、禁项（`{{`、`--forbidden` 词，以及默认正则拦截的设计/技术细节词 `数字+px`/`缓存`/`实时获取`/`接口`/`字段`/`渲染`/`组件`/`埋点`/`占位`/`快照`/`本稿`/`并入全量`，可用 `--forbidden-re` 覆盖）。退出码 0 通过 / 1 不符 / 2 环境错误；用于阶段 4 增量短 deck 与阶段 6 全量指引的交付门禁 | `node {resources_root}/tools/check-enablement-deck.js <deck.html> [--port 9460] [--total N] [--text-limit 950] [--appendix-from N] [--forbidden "词1,词2"] [--forbidden-re "re1,re2"] [--quiet]` |
 | `create-freeze-snapshot.js` | 从 `working/` 创建不可覆盖的需求与原型快照，并生成 SHA-256 清单 | `node {resources_root}/tools/create-freeze-snapshot.js {iteration目录} {prototype迭代目录} {version}` |
 | `freeze-flat.js` | 平铺布局版本冻结 + 交付包生成（需求 md 直放迭代根、原型 mobile/admin 直放原型迭代根时用；一条命令完成快照 → 交付包 → 评审入口骨架 → 交付校验，支持子迭代合并与 xlsx/docx 交付文档） | `node {resources_root}/tools/freeze-flat.js --iteration <需求迭代目录> --prototype <原型迭代目录|-> --version vX.Y --delivery <delivery根> [--req-id x] [--req-name x] [--extra-prds 'a.md,b.md'] [--extra-proto <子迭代原型目录>] [--extra-docs 'uat-test-cases.xlsx,business-requirement-doc.docx'] [--write-freeze-record] [--dry-run|--apply]` |
 | `patch-template.js` | 通用补丁脚本模板（防 Edit 竞态）：统一锚点替换/追加、`node --check` 前置、锚点计数校验、干跑打印原文核对、apply 后 grep 复核、换行适配 | `node {resources_root}/tools/patch-template.js [--root <目录>] [--apply]`（改文件顶部 `CONFIG` 的 `files`/`patches` 即可，无需改逻辑；`patches[].mode` 支持 `replace`（默认）与 `append`——`append` 保留锚点并在其后追加内容，适用于给事实源表格/清单尾部加行） |
@@ -31,9 +34,11 @@
 
 `verify-freeze.js` 需要传入需求快照目录，原型快照存在时也必须传入；它会检查两个目录的 `snapshot-manifest.json`。
 
-`finalize-delivery.js` 是交付包 `package-manifest.json` 的**唯一生成入口**，不要手写或手改角色。它把"标注版 vs 切图"的关系直接变成校验：有 `index-dev.html` 就必须有 `dev-annotate.js` / `dev-annotate.css`；有 `design/assets/` 就必须 `@1x`＋`@2x` 成套；`index-dev.html` 里 `src`/`href` 指向的本地文件必须在包内真实存在。三类问题一律以退出码 1 失败——交付给前端的残页比不交付更糟。对已冻结的包只跑 `--check`，不要重写清单。
+`finalize-delivery.js` 是交付包 `package-manifest.json` 的**唯一生成入口**，不要手写或手改角色。它把"标注版 vs 切图"的关系直接变成校验：有 `index-dev.html` 就必须有 `dev-annotate.js` / `dev-annotate.css`；有 `design/assets/` 就必须 `@1x`＋`@2x` 成套；`index-dev.html` 里 `src`/`href` 指向的本地文件必须在包内真实存在。三类问题一律以退出码 1 失败——交付给前端的残页比不交付更糟。**`design/` 切图四件套默认必查**：缺 `design/` 直接失败并提示"已判定不需要则加 `--no-design`"；`--no-design` 只用于 `freeze-record.md` 已记录"不需要前端交接物"的迭代，且包内实际带 `design/` 时再加 `--no-design` 会报矛盾错误。对已冻结的包只跑 `--check`，不要重写清单；存量旧包若确无切图需求，体检时显式加 `--no-design`。
 
 `check-dev-annotation.js` 依赖标注版暴露的 `window.__DEV__.scan()`（`dev-annotate.js` 内置）。它跑的是**全部场景 + 全部浮层**，比人工按 `C` 可靠：人工只会看当前页，探针未覆盖时容易被"全部一致"骗过去。冻结前把它当必跑项，退出码非 0 不得冻结。
+
+`capture-enablement-shots.js` / `build-enablement-deck.js` / `check-enablement-deck.js` 是培训 Deck 的三段管线（取图取盒 → 构建内联 → 无头自检），契约见 `enablement-delivery/references/annotation-spec.md`，流程见 `methods/enablement-delivery/README.md`。三个脚本零第三方依赖，跨 Windows/macOS；`build` 不做 256 色量化（输出体积约为量化版的 2 倍），`check` 要求 deck 暴露 `window.__DECK = { total, cur, go }` 且每页有 `.slide` / `.pageno`（`NN / TT`）与内容容器（`.slide-pad` / `.cover` / `.chapter` / `.quote`）。`check` 的「标注落盒」断言只在 deck 含 `.anno` 时生效，无标注的内容型 deck 输出 `INFO`。`--forbidden-re` 默认拦面向一线稿件的设计/技术细节表述（`数字+px`、`缓存`、`实时获取`、`接口`、`字段`、`渲染`、`组件`、`埋点`、`占位`、`快照`、`本稿`、`并入全量`），传空串 `--forbidden-re ""` 可关闭，习惯性保留某词时须在 `enablement-record.md` 写明原因。
 
 `freeze-flat.js` 的实际执行顺序是 S1 快照 → S3 交付包 → S4 评审入口 → S2 交付校验（编号沿用历史命名）。省略 `--delivery` 时 S3/S4/S2 都不执行，本次只生成快照，结束行会逐项列出各阶段状态；S2 缺少 `freeze-record.md` 时状态为 `PENDING`（**不等于通过**），可加 `--write-freeze-record` 由脚本写出含实测哈希的骨架，或加 `--require-verify` 把 PENDING 直接判为失败。若交付文件仍残留可识别的内部附录标题（含带章节号写法），脚本以退出码 1 失败，不静默交付。
 

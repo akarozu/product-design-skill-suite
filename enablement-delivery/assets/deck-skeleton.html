@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>场景展业二维码 · 客户经理操作宣导（二期）</title>
+<style>
+/* ============================================================================
+   设计系统沿用《想法即交付 · 竞赛 Deck》：纸面 / 主墨 / 唯一强调朱红 / 纯平无阴影
+   画布 1920x1080 · 12 列栅格 · 衬线管标题 · 无衬线管正文 · 等宽管数字
+   ============================================================================ */
+:root{
+  --canvas-w: 1920px; --canvas-h: 1080px;
+  --pad-edge: 96px; --gutter: 32px; --col-count: 12;
+
+  --paper:   #EFEADD;
+  --paper-2: #E5DECE;
+  --ink:     #0E2747;
+  --ink-2:   #2E3D52;
+  --ink-3:   #586478;
+  --red:     #C5392E;
+
+  --rule:    rgba(14,39,71,0.42);
+  --rule-2:  rgba(14,39,71,0.28);
+  --rule-w:  3px;
+  --rule-w2: 2px;
+
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --sans:  "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono:  "IBM Plex Mono", "Consolas", "Courier New", monospace;
+
+  --fs-display: 132px; --fs-h1: 76px; --fs-h2: 52px; --fs-lead: 36px;
+  --fs-body: 28px; --fs-cap: 24px; --fs-data: 96px; --fs-data-sm: 56px;
+
+  --w-black: 900; --w-bold: 700; --w-med: 500;
+  --gap-xl: 48px; --gap-lg: 32px; --gap-md: 24px; --gap-sm: 16px; --gap-xs: 8px;
+  --bar-w: 12px;
+}
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; height:100%; background:#33302a; overflow:hidden; }
+
+/* ── 舞台：1920x1080 等比缩放铺满视口 ───────────────────── */
+.stage-wrap{ position:fixed; inset:0; }
+.stage{ position:absolute; width:var(--canvas-w); height:var(--canvas-h); transform-origin:0 0; }
+
+.slide{
+  position:absolute; inset:0;
+  width:var(--canvas-w); height:var(--canvas-h);
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); -webkit-font-smoothing:antialiased;
+  overflow:hidden; visibility:hidden;
+}
+.slide.is-on{ visibility:visible; }
+.slide-pad{ position:absolute; inset:var(--pad-edge); display:flex; flex-direction:column; }
+
+/* ── 标题组（红条 + 大标题 + 右下页码 同一行）─────────────── */
+.head{ display:flex; align-items:stretch; gap:var(--gap-md); margin-bottom:var(--gap-lg); flex:0 0 auto; }
+.head .bar{ flex:0 0 var(--bar-w); background:var(--red); }
+.title{ font-family:var(--serif); font-weight:var(--w-black); font-size:var(--fs-h1); line-height:1.08; letter-spacing:-0.015em; margin:0; }
+.title.sm{ font-size:var(--fs-h2); }
+.title .accent{ color:var(--red); }
+.pageno{ position:absolute; right:0; bottom:-52px; white-space:nowrap; font-family:var(--mono); font-weight:600; font-size:var(--fs-cap); letter-spacing:0.12em; color:var(--ink-3); }
+
+/* ── 文字 ───────────────────────────────────────────────── */
+.t-hero{ font-family:var(--serif); font-weight:var(--w-black); font-size:300px; line-height:0.92; letter-spacing:-0.03em; margin:0; }
+.t-lead{ font-family:var(--serif); font-weight:var(--w-med); font-size:var(--fs-lead); line-height:1.4; margin:0; color:var(--ink); }
+.t-body{ font-family:var(--sans); font-weight:var(--w-med); font-size:var(--fs-body); line-height:1.6; margin:0; color:var(--ink-2); }
+.t-body b,.t-body strong{ color:var(--ink); font-weight:var(--w-bold); }
+.t-en{ font-family:var(--mono); font-weight:600; font-size:var(--fs-cap); letter-spacing:0.16em; color:var(--ink-3); text-transform:uppercase; }
+.accent{ color:var(--red); font-style:normal; }
+.spacer{ flex:1 1 auto; }
+.note{ margin-top:var(--gap-md); font-family:var(--sans); font-weight:var(--w-med); font-size:var(--fs-body); line-height:1.6; color:var(--ink-2); }
+.note b{ color:var(--ink); font-weight:var(--w-bold); }
+
+/* ── 封面 ───────────────────────────────────────────────── */
+.cover{ position:absolute; inset:var(--pad-edge); display:flex; flex-direction:column; }
+.cover .topbar{ display:flex; justify-content:space-between; align-items:flex-start; flex:0 0 auto; }
+.cover .center{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+.cover .kick{ font-family:var(--serif); font-weight:var(--w-med); font-size:var(--fs-h1); line-height:1.15; color:var(--ink-2); margin-bottom:var(--gap-md); }
+.cover .foot{ flex:0 0 auto; display:flex; justify-content:space-between; align-items:flex-end; border-top:var(--rule-w) solid var(--ink); padding-top:var(--gap-md); }
+.cover .concl{ font-family:var(--serif); font-weight:var(--w-bold); font-size:var(--fs-h2); color:var(--ink); text-align:right; }
+.cover .byline{ font-family:var(--sans); font-weight:var(--w-med); font-size:var(--fs-cap); letter-spacing:0.04em; color:var(--ink-2); }
+
+/* ── 一二期角标 ─────────────────────────────────────────── */
+.era{ display:inline-block; font-family:var(--sans); font-weight:var(--w-bold); font-size:20px; line-height:1;
+      padding:5px 10px; border:var(--rule-w2) solid var(--rule-2); color:var(--ink-3); white-space:nowrap; vertical-align:middle; }
+.era.p2{ border-color:var(--red); color:var(--red); }
+.legend{ display:flex; align-items:center; gap:var(--gap-sm); font-family:var(--sans); font-weight:var(--w-med); font-size:var(--fs-cap); color:var(--ink-3); }
+
+/* ── 表格（平铺框线，纯墨线）────────────────────────────── */
+.tbl{ width:100%; border-collapse:collapse; }
+.tbl th,.tbl td{ text-align:left; vertical-align:top; padding:10px 22px; border-bottom:var(--rule-w2) solid var(--rule-2); }
+.tbl thead th{ font-family:var(--sans); font-weight:var(--w-bold); font-size:var(--fs-cap); color:var(--ink-3);
+               border-bottom:var(--rule-w) solid var(--ink); letter-spacing:0.02em; padding-bottom:10px; }
+.tbl td{ font-family:var(--sans); font-weight:var(--w-med); font-size:25px; line-height:1.38; color:var(--ink-2); }
+.tbl td.k{ font-family:var(--serif); font-weight:var(--w-bold); font-size:28px; color:var(--ink); }
+.tbl td.k .era{ display:block; margin-top:8px; }
+.tbl tr:last-child td{ border-bottom:none; }
+.tbl td b{ color:var(--ink); font-weight:var(--w-bold); }
+.tbl td .bad{ color:var(--red); font-weight:var(--w-bold); }
+.tbl.dense th,.tbl.dense td{ padding:8px 20px; }
+.tbl.dense thead th{ padding-bottom:8px; }
+.tbl.dense td{ font-size:23px; line-height:1.32; }
+.tbl.dense td.k{ font-size:26px; }
+
+/* ── 价值对照格（3x2）───────────────────────────────────── */
+.valgrid{ flex:1; display:grid; grid-template-columns:repeat(3,1fr); border-top:var(--rule-w) solid var(--ink); min-height:0; }
+.val{ padding:var(--gap-lg) var(--gap-lg) var(--gap-md); border-right:var(--rule-w2) solid var(--rule-2); border-bottom:var(--rule-w2) solid var(--rule-2); display:flex; flex-direction:column; gap:12px; }
+.val:nth-child(3n){ border-right:none; }
+.val:nth-child(n+4){ border-bottom:none; }
+.val .vn{ font-family:var(--mono); font-weight:700; font-size:var(--fs-cap); letter-spacing:0.1em; color:var(--red); }
+.val .vt{ font-family:var(--serif); font-weight:var(--w-black); font-size:40px; line-height:1.1; }
+.val .va{ font-family:var(--sans); font-weight:var(--w-med); font-size:var(--fs-cap); line-height:1.5; color:var(--ink-3); }
+.val .va .lb{ font-family:var(--sans); font-weight:var(--w-bold); font-size:22px; color:var(--ink-3); margin-right:8px; }
+.val .vb{ font-family:var(--sans); font-weight:var(--w-med); font-size:var(--fs-cap); line-height:1.5; color:var(--ink); }
+.val .vb .lb{ font-family:var(--sans); font-weight:var(--w-bold); font-size:22px; color:var(--red); margin-right:8px; }
+.val .va s{ text-decoration:line-through; text-decoration-color:var(--rule); }
+
+/* ── 五步链路 ───────────────────────────────────────────── */
+.flow5{ flex:1; display:grid; grid-template-columns:repeat(5,1fr); border-top:var(--rule-w) solid var(--ink); min-height:0; }
+.fs{ padding:var(--gap-lg) var(--gap-md); border-right:var(--rule-w2) solid var(--rule-2); display:flex; flex-direction:column; gap:14px; }
+.fs:last-child{ border-right:none; }
+.fs .no{ font-family:var(--mono); font-weight:700; font-size:var(--fs-cap); letter-spacing:0.1em; color:var(--red); }
+.fs .nm{ font-family:var(--serif); font-weight:var(--w-black); font-size:40px; line-height:1.1; }
+.fs .lbl{ font-family:var(--sans); font-weight:var(--w-bold); font-size:21px; color:var(--ink-3); letter-spacing:0.04em; }
+.fs .tx{ font-family:var(--sans); font-weight:var(--w-med); font-size:var(--fs-cap); line-height:1.5; color:var(--ink-2); }
+.fs .pit{ margin-top:auto; padding-top:var(--gap-sm); border-top:var(--rule-w2) solid var(--rule-2); font-family:var(--sans); font-weight:var(--w-med); font-size:22px; line-height:1.45; color:var(--ink); }
+.fs .pit .lbl{ color:var(--red); display:block; margin-bottom:6px; }
+
+/* ── 双栏 / 三栏 ────────────────────────────────────────── */
+.cols2{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:var(--gap-xl); min-height:0; }
+.cols3{ flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap-lg); min-height:0; align-items:start; }
+.pane{ display:flex; flex-direction:column; min-height:0; }
+.pane .ph{ font-family:var(--sans); font-weight:var(--w-bold); font-size:var(--fs-cap); color:var(--red); letter-spacing:0.02em; margin-bottom:var(--gap-sm); }
+.pane .ph.gray{ color:var(--ink-3); }
+
+/* ── 要点条（左侧朱红短条 + 正文）───────────────────────── */
+.li{ display:flex; gap:16px; padding:11px 0; border-bottom:var(--rule-w2) solid var(--rule-2); font-family:var(--sans); font-weight:var(--w-med); font-size:26px; line-height:1.45; color:var(--ink-2); }
+.li:last-child{ border-bottom:none; }
+.li .m{ flex:0 0 auto; font-family:var(--mono); font-weight:700; font-size:22px; color:var(--red); min-width:34px; padding-top:3px; }
+.li b{ color:var(--ink); font-weight:var(--w-bold); }
+.li.tight{ font-size:25px; padding:8px 0; }
+.li .era{ margin-left:8px; }
+
+/* ── 截图 ───────────────────────────────────────────────── */
+.shot{ display:flex; flex-direction:column; align-items:center; min-height:0; }
+.shot img{ display:block; width:auto; border-radius:20px; }
+.shot .cap{ margin-top:14px; font-family:var(--sans); font-weight:var(--w-bold); font-size:22px; line-height:1.4; color:var(--ink-2); text-align:center; }
+.shot .cap .era{ margin-right:8px; }
+
+/* ── 强调块（唯一强调色，每页只点亮 1 处）──────────────── */
+.hero-rule{ border:var(--rule-w) solid var(--red); padding:var(--gap-md) var(--gap-lg); margin-bottom:var(--gap-md); }
+.hero-rule .hr-t{ font-family:var(--serif); font-weight:var(--w-black); font-size:46px; line-height:1.15; color:var(--red); margin-bottom:12px; }
+.hero-rule .hr-b{ font-family:var(--sans); font-weight:var(--w-med); font-size:var(--fs-cap); line-height:1.55; color:var(--ink); }
+
+/* ── 速查卡 ─────────────────────────────────────────────── */
+.cards6{ flex:1; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; border-top:var(--rule-w) solid var(--ink); min-height:0; }
+.card{ padding:var(--gap-lg) var(--gap-lg) var(--gap-md); border-right:var(--rule-w2) solid var(--rule-2); border-bottom:var(--rule-w2) solid var(--rule-2); display:flex; flex-direction:column; gap:10px; }
+.card:nth-child(3n){ border-right:none; }
+.card:nth-child(n+4){ border-bottom:none; }
+.card .cn{ font-family:var(--sans); font-weight:var(--w-bold); font-size:var(--fs-cap); color:var(--red); }
+.card .ct{ font-family:var(--serif); font-weight:var(--w-black); font-size:38px; line-height:1.12; margin-bottom:4px; }
+.card .cl{ font-family:var(--sans); font-weight:var(--w-med); font-size:23px; line-height:1.5; color:var(--ink-2); }
+.card .cl b{ color:var(--ink); font-weight:var(--w-bold); }
+
+/* ── HUD（投屏导航条，不进打印）────────────────────────── */
+.hud{ position:fixed; right:24px; bottom:20px; z-index:99; display:flex; align-items:center; gap:14px;
+      padding:6px 12px; background:rgba(14,39,71,0.88);
+      font-family:var(--mono); font-size:15px; letter-spacing:0.08em; color:rgba(239,234,221,0.82);
+      transition:opacity 0.4s ease; }
+.hud.is-idle{ opacity:0; pointer-events:none; }
+.hud button{ font-family:var(--mono); font-size:15px; background:transparent; color:rgba(239,234,221,0.72);
+      border:1px solid rgba(239,234,221,0.32); padding:5px 12px; cursor:pointer; }
+.hud button:hover{ color:#EFEADD; border-color:rgba(239,234,221,0.7); }
+.hud .tip{ opacity:0.55; }
+
+/* ── 打印 / 导 PDF：1920x1080 每页一张 ─────────────────── */
+@page{ size:1920px 1080px; margin:0; }
+@media print{
+  html,body{ background:none !important; overflow:visible !important; height:auto !important; }
+  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .stage-wrap{ position:static; }
+  .stage{ position:static; width:auto; height:auto; transform:none !important; }
+  .slide{ position:relative; inset:auto; visibility:visible !important; break-after:page; page-break-after:always; }
+  .slide:last-child{ break-after:auto; page-break-after:auto; }
+  .hud{ display:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+<div class="stage" id="stage">
+
+  <!-- ══════════ 01 封面 ══════════ -->
+  <section class="slide is-on">
+    <div class="cover">
+      <div class="topbar">
+        <div><span class="era p2">二期</span></div>
+        <div class="pageno" style="position:static">01 / 13</div>
+      </div>
+      <div class="center">
+        <div class="kick">移动端零售客户经营工具 · 场景展业二维码</div>
+        <h1 class="t-hero">客户经理<br>操作宣导</h1>
+      </div>
+      <div class="foot">
+        <div class="byline">厦门银行 · 零售客户经营</div>
+        <div class="concl">怎么申请 · 现场怎么用 · 要注意什么</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 02 项目说明 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">项目说明：这是什么，<span class="accent">对你有什么用</span></h1>
+        <span class="pageno">02 / 13</span>
+      </div>
+
+      <div class="t-lead">场景展业二维码＝你在<b>慧展业</b>里为一场活动申请一张码，客户到现场扫码完成<b>签到</b>。二期把一期的申请配置能力全部还给客户经理，并补上排队叫号与数据复盘。</div>
+
+      <div class="cols2" style="margin-top:var(--gap-lg); align-items:center;">
+        <div class="pane">
+          <div class="ph">二期 · 你新拿到什么</div>
+          <div class="li tight"><span class="m">01</span><span><b>申请页开关全解锁</b>——地理定位、预填开卡、查询权限、叫号、红包雨、限定企业 / 客群，全部可配</span></div>
+          <div class="li tight"><span class="m">02</span><span><b>关联红包雨</b>——选本分行 CRM 管理员创建的活动，关联已有场次或新建场次</span></div>
+          <div class="li tight"><span class="m">03</span><span><b>排队叫号</b>——客户签到即取号，你在叫号台呼叫 / 过号 / 过号重入 / 优先办理</span></div>
+          <div class="li tight"><span class="m">04</span><span><b>数据入口</b>——活动客群 / 业绩跟踪 / 签到客户明细，按开关联动展示</span></div>
+        </div>
+        <div class="pane">
+          <div class="ph gray">一期 · 你已经在用的</div>
+          <div class="li tight"><span class="m">·</span><span>申请 → 两级审批 → 生成二维码 → 客户扫码签到，主链路一期已通</span></div>
+          <div class="li tight"><span class="m">·</span><span>二维码<b>不绑客户身份</b>，可被转发；资格靠扫码那一刻实时校验</span></div>
+          <div class="li tight"><span class="m">·</span><span>签到人数、业绩等基础数据一期已有，二期把明细与时效讲清楚</span></div>
+          <div class="li tight"><span class="m">·</span><span>一期为控节奏锁住了申请配置，二期逐项解锁</span></div>
+        </div>
+      </div>
+
+      <div class="note">本稿只讲<b>移动端</b>（慧展业申请与展业、厦e站客户侧）你要用到的部分；后台配置与权限点不在本次范围。</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 03 流程全链路 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">流程全链路：一张码的<span class="accent">六个环节</span></h1>
+        <span class="pageno">03 / 13</span>
+      </div>
+
+      <div class="t-lead">后面每一页都按这张图的顺序走——你在哪个环节、要做什么、要注意什么。</div>
+
+      <div class="flow5" style="grid-template-columns:repeat(6,1fr); margin-top:var(--gap-lg);">
+        <div class="fs">
+          <div class="no">01</div>
+          <div class="nm">申请</div>
+          <div class="tx">慧展业「场景」→ 新建申请，逐项开开关、配定位与客群</div>
+          <div class="pit"><span class="lbl">注意</span>开关决定现场体验，落笔前先想一遍客户站在你面前的样子</div>
+        </div>
+        <div class="fs">
+          <div class="no">02</div>
+          <div class="nm">审批</div>
+          <div class="tx">支行审批人一级通过；关联红包雨新建场次再加一级复核</div>
+          <div class="pit"><span class="lbl">注意</span>审批通过 ≠ 立刻能用，新建场次还要联动创建场次</div>
+        </div>
+        <div class="fs">
+          <div class="no">03</div>
+          <div class="nm">展码</div>
+          <div class="tx">场景详情页出示二维码，客户现场扫</div>
+          <div class="pit"><span class="lbl">注意</span>只有「待开展 / 开展中」才展码，其余状态看不到码</div>
+        </div>
+        <div class="fs">
+          <div class="no">04</div>
+          <div class="nm">客户扫码</div>
+          <div class="tx">登录 → 资格校验 → 自动签到；开预填则有开卡入口</div>
+          <div class="pit"><span class="lbl">注意</span>可签时段有两套规则，最容易把客户挡在门外</div>
+        </div>
+        <div class="fs">
+          <div class="no">05</div>
+          <div class="nm">排队叫号</div>
+          <div class="tx">开了叫号，签到即取号；你在叫号台呼叫、过号、优先办理</div>
+          <div class="pit"><span class="lbl">注意</span>呼叫与过号只推前 5 位，未授权订阅消息的不推送</div>
+        </div>
+        <div class="fs">
+          <div class="no">06</div>
+          <div class="nm">看数复盘</div>
+          <div class="tx">活动客群 / 业绩跟踪 / 签到客户明细，按开关联动</div>
+          <div class="pit"><span class="lbl">注意</span>明细与客群是 T-1 口径，当天只看趋势</div>
+        </div>
+      </div>
+
+      <div class="note"><span class="era">一期</span> 申请 · 两级审批 · 生成码 · 扫码签到　　　<span class="era p2">二期</span> 申请配置全解锁 · 红包雨关联 · 排队叫号 · 数据明细</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 04 申请 · 开关 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">① 申请：你勾的每一项，<span class="accent">现场都会兑现</span></h1>
+        <span class="pageno">04 / 13</span>
+      </div>
+
+      <div class="t-lead" style="font-size:27px; margin-bottom:var(--gap-sm);">申请页的开关分两类：一类决定<b>客户能不能签</b>，一类决定<b>你事后能看到什么</b>。</div>
+
+      <table class="tbl dense">
+        <thead>
+          <tr>
+            <th style="width:290px">申请开关</th>
+            <th>打开后，现场会发生什么</th>
+            <th style="width:560px">注意事项</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">地理定位 + 定位半径<span class="era p2">二期解锁</span></td>
+            <td>客户不在半径内 → 弹窗提示不在签到区域，不落库、不计入签到统计</td>
+            <td>半径填太小，客户站在场地边上也会被拒；半径必填，最小 0.05km。定位获取失败按「未开启」降级——<b>没被拒 ≠ 定位生效</b></td>
+          </tr>
+          <tr>
+            <td class="k">展示预填开卡入口<span class="era p2">二期解锁</span></td>
+            <td>签到成功页出现「预填开卡信息」，点击拉起空中柜台预约开户</td>
+            <td>入口只在签到落地页出现，需现场引导客户<b>当场点开</b>，签完就走等于白开</td>
+          </tr>
+          <tr>
+            <td class="k">开放客户信息查询权限<span class="era p2">二期解锁</span></td>
+            <td>你可见「活动客群」入口与客群名单</td>
+            <td>只控制「活动客群」<b>一个</b>入口，不影响业绩跟踪与签到客户明细</td>
+          </tr>
+          <tr>
+            <td class="k">开启叫号功能<span class="era p2">二期解锁</span></td>
+            <td>客户签到后直接进「我的号牌」页；场景详情页出现「叫号系统」入口</td>
+            <td>呼叫与过号只推<b>前 5 位</b>；客户未授权订阅消息则不推送、不重试，需口头告知</td>
+          </tr>
+          <tr>
+            <td class="k">关联红包雨活动<span class="era p2">二期解锁</span></td>
+            <td>客户签到成功即得参与资格，首次进入成功页弹框提示，页面常驻入口</td>
+            <td>只能选本分行 CRM 管理员创建的有效活动；创建人无审批权限时提交会被拦下，需管理员先配权限点</td>
+          </tr>
+          <tr>
+            <td class="k">限定客群 / 限定企业<span class="era p2">二期解锁</span></td>
+            <td>客户须先登录 + 在厦e站完成实名才能过校验；两者同开＝须企业代发且属客群内</td>
+            <td><span class="bad">限定客群须提前至少 2 天申请</span>——活动当天才想起就来不及；未实名的客户在现场一定会被拦</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note" style="font-size:26px;">开关是给「现场」用的，不是给「申请」用的。落笔前先想一遍客户站在你面前的样子。</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 05 申请 · 关联红包雨 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">① 申请：关联红包雨，<span class="accent">三级依次选</span></h1>
+        <span class="pageno">05 / 13</span>
+      </div>
+
+      <div class="cols2" style="grid-template-columns:1fr 400px; gap:var(--gap-xl);">
+        <div class="pane">
+          <div class="ph">活动 → 关联类型 → 场次，缺一不可</div>
+          <div class="li"><span class="m">1</span><span><b>活动</b>：只能选本分行 CRM 管理员创建、且仍在有效期的活动，下拉里标注创建人</span></div>
+          <div class="li"><span class="m">2</span><span><b>关联类型</b>：已有场次 / 新建场次——这一项决定审批走几级</span></div>
+          <div class="li"><span class="m">3</span><span><b>场次</b>：仅「已有场次」时出现；切换活动会重置关联类型与场次</span></div>
+
+          <div class="ph" style="margin-top:var(--gap-lg);">提交前请自行核对</div>
+          <div class="li tight"><span class="m">①</span><span>活动创建人<b>有审批权限</b>吗？没有 → 提交那一刻就会被拦下</span></div>
+          <div class="li tight"><span class="m">②</span><span>所选场次的客户经理范围，<b>盖住</b>本申请单全部工号了吗？差一个就提交不了</span></div>
+          <div class="li tight"><span class="m">③</span><span>复制带入的场次时间<b>还没过期</b>吗？源自「已开展」活动的场次提交时会被拦</span></div>
+          <div class="li tight"><span class="m">④</span><span>选了<b>「新建场次」</b>就要预留更长时间——走两级审批</span></div>
+
+          <div class="note" style="font-size:25px;">新建场次由红包雨活动创建人复核；联动创建失败会<b>自动重试 3 次</b>，3 次都失败则二维码创建一并失败——系统不会给你一张半成品码，请重新提交。</div>
+        </div>
+        <div class="pane" style="align-items:center; justify-content:flex-start;">
+          <div class="shot">
+            <img src="{{IMG:m-apply}}" alt="场景二维码申请 · 二维码配置" style="height:700px;">
+            <div class="cap">慧展业 · 申请页「二维码配置」模块<span class="era p2">二期</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 06 审批 · 分角色 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">② 审批：同一个申请，<span class="accent">三个角色看到的不一样</span></h1>
+        <span class="pageno">06 / 13</span>
+      </div>
+
+      <div class="cols3">
+        <div class="pane" style="align-items:center;">
+          <div class="ph">客户经理 · 我的申请</div>
+          <div class="shot">
+            <img src="{{IMG:m-myapply}}" alt="我的申请" style="height:540px;">
+            <div class="cap">可复制历史申请重提；底部「新建申请」发起新单</div>
+          </div>
+        </div>
+        <div class="pane" style="align-items:center;">
+          <div class="ph">支行管理员 · 我的审批（一级）</div>
+          <div class="shot">
+            <img src="{{IMG:m-approve-admin}}" alt="支行管理员我的审批" style="height:540px;">
+            <div class="cap">筛选项含<b>「已开展」</b>——支行能看到活动最终状态</div>
+          </div>
+        </div>
+        <div class="pane" style="align-items:center;">
+          <div class="ph">分行管理员 · 我的审批（二级）</div>
+          <div class="shot">
+            <img src="{{IMG:m-approve-branch}}" alt="分行管理员我的审批" style="height:540px;">
+            <div class="cap">只看红包雨新建场次的复核，筛选项<b>无「已开展」</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note" style="font-size:26px;">一级审批＝申请人所在<b>支行</b>的审批人；二级审批＝<b>红包雨活动创建人</b>，且必须持有审批权限。只有「新建场次」才走两级，已有场次一级通过即可。</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 07 审批 · 状态 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">② 审批：状态怎么走，<span class="accent">看徽标不看筛选</span></h1>
+        <span class="pageno">07 / 13</span>
+      </div>
+
+      <div class="cols2" style="grid-template-columns:1fr 400px; gap:var(--gap-xl);">
+        <div class="pane">
+          <table class="tbl">
+            <thead>
+              <tr><th style="width:280px">你看到的徽标</th><th>含义与你要做的事</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="k">待审批</td><td>还在等审批，此时二维码<b>不可用</b>，不要做现场承诺</td></tr>
+              <tr><td class="k">已通过<span class="era p2">二期细化</span></td><td>二级审批下可能是「<b>支行已通过 · 待分行审批</b>」的中间态——徽标不同，别当成终态</td></tr>
+              <tr><td class="k">已驳回</td><td>看驳回理由后<b>复制重提</b>；二级驳回会用不同徽标区分，且会退回申请人重新提交</td></tr>
+              <tr><td class="k">已开展</td><td>活动已结束，不再展码，但仍可回看数据</td></tr>
+            </tbody>
+          </table>
+          <div class="note" style="font-size:25px;"><b>状态以徽标为准，不要用列表筛选代替判断。</b>筛选里的「已通过」包含中间态；对外报数请按数据状态位取，别用展示筛选拉，否则数字会虚高。</div>
+        </div>
+        <div class="pane" style="align-items:center;">
+          <div class="shot">
+            <img src="{{IMG:m-approve-detail}}" alt="场景审批详情" style="height:620px;">
+            <div class="cap">审批人点进申请单：<b>申请信息逐项只读</b> + 审批记录 + 底部「驳回 / 通过」</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 08 现场 · 展码 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">③ 现场：打开场景详情，<span class="accent">把码递给客户</span></h1>
+        <span class="pageno">08 / 13</span>
+      </div>
+
+      <div class="cols2" style="grid-template-columns:1fr 400px; gap:var(--gap-xl);">
+        <div class="pane">
+          <div class="ph">展码态会出现什么</div>
+          <div class="li"><span class="m">·</span><span><b>二维码卡</b>：长按可下载到本地；已有签到时显示已扫码人数</span></div>
+          <div class="li"><span class="m">·</span><span><b>数据入口</b>：活动客群 / 业绩跟踪 / 签到客户明细——三个还是两个，取决于是否开了查询权限且有限定客群</span></div>
+          <div class="li"><span class="m">·</span><span><b>叫号入口</b>：只有「开启叫号功能＝是」且处于展码态，详情页才出现「叫号系统」</span></div>
+          <div class="li"><span class="m">·</span><span><b>状态条件</b>：只有「待开展 / 开展中」才展码；待审批、已驳回、已开展都不展码</span></div>
+
+          <div class="ph" style="margin-top:var(--gap-lg);">注意事项</div>
+          <div class="li tight"><span class="m">①</span><span>二维码<b>不绑客户身份</b>，可以被转发——要限人靠名额与客群限定，不是靠码本身</span></div>
+          <div class="li tight"><span class="m">②</span><span>已签到的客户再扫码会<b>直接进成功页</b>，不产生新记录，这是设计不是故障</span></div>
+          <div class="li tight"><span class="m">③</span><span>别人邀请你参与的活动在「我的场景」里，为<b>只读</b>，没有复制入口</span></div>
+        </div>
+        <div class="pane" style="align-items:center;">
+          <div class="shot">
+            <img src="{{IMG:m-detail}}" alt="场景详情 · 展码态" style="height:700px;">
+            <div class="cap">慧展业 · 场景详情（展码态）<span class="era p2">二期</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 09 客户扫码 · 8 种结果 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">④ 客户扫码：<span class="accent">8 种结果</span>，每种你该说什么</h1>
+        <span class="pageno">09 / 13</span>
+      </div>
+
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:27%">客户看到什么</th>
+            <th style="width:34%">真实原因</th>
+            <th style="width:39%">你该说 / 该做</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">自动签到成功（页面上没有签到按钮）</td>
+            <td>登录 + 资格校验全部通过，系统自动完成签到</td>
+            <td>签到页设计就是空白页 + 过场，<b>没有按钮是正常的</b></td>
+          </tr>
+          <tr>
+            <td class="k">首次签到成功 + 弹框提示获得红包雨资格</td>
+            <td>活动关联了红包雨，仅首次签到成功时弹一次</td>
+            <td>引导客户点「去抽奖」；别让客户反复扫码等弹框——<b>弹框只有第一次有</b></td>
+          </tr>
+          <tr>
+            <td class="k">再次扫码直接进成功页，不弹框</td>
+            <td>该客户本场已签到（每客每场只成功一次）</td>
+            <td>「您已经签过了」——不产生新记录，不用重复操作</td>
+          </tr>
+          <tr>
+            <td class="k">弹窗：不在签到区域</td>
+            <td>客户位置落在申请配置的定位半径之外</td>
+            <td><b>这条现场无法补救</b>，只能事后核对场地与半径是否匹配</td>
+          </tr>
+          <tr>
+            <td class="k">弹窗：本次活动限定指定客户参与</td>
+            <td>资格不足：限定客群 / 限定企业未命中</td>
+            <td>指引客户在厦e站完成实名；限企业的活动仅企业代发客户可签</td>
+          </tr>
+          <tr>
+            <td class="k">弹窗：请先登录 / 请先完成实名认证</td>
+            <td>未登录或未完成实名</td>
+            <td>现场指引客户走完登录 / 实名，再重新扫码</td>
+          </tr>
+          <tr>
+            <td class="k">弹窗：活动已结束 / 已取消</td>
+            <td>超出可签时段，或活动被取消</td>
+            <td>见下一页「可签时段」——<b>最容易被忽视的一条</b></td>
+          </tr>
+          <tr>
+            <td class="k">弹窗：二维码无效</td>
+            <td>码本身失效</td>
+            <td>从详情页重新出示二维码，不要让客户扫截图</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note" style="font-size:26px;">二维码<b>不绑客户身份，谁扫都能扫</b>——资格靠实时校验兜底，每客每场只成功一次。</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 10 客户扫码 · 可签时段 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">④ 客户扫码：<span class="accent">可签时段</span>，这一段请重点记</h1>
+        <span class="pageno">10 / 13</span>
+      </div>
+
+      <div class="hero-rule">
+        <div class="hr-t">可签时段有两套规则</div>
+        <div class="hr-b">
+          <b>未关联红包雨</b>＝ 活动审批通过之时 ~ 活动结束日 23:59（<b>可以提前签</b>）　｜　<b>关联红包雨</b>＝ 仅活动开展时间段内可签<br>
+          取消活动 → 入口立即关闭，已签数据保留但标记「已取消」，不计入有效统计；改期 → 时段跟随新日期，已签状态保留不重置。
+        </div>
+      </div>
+
+      <div class="cols2" style="grid-template-columns:1fr 400px; gap:var(--gap-xl);">
+        <div class="pane">
+          <div class="ph">现场怎么用这条规则</div>
+          <div class="li tight"><span class="m">①</span><span>关联了红包雨的活动，<b>提前到场也签不了</b>，客户会看到「活动已结束 / 尚未开始」提示</span></div>
+          <div class="li tight"><span class="m">②</span><span>活动开始前想先签一批，就别关联红包雨——但那样客户就没有红包雨资格</span></div>
+          <div class="li tight"><span class="m">③</span><span>这条规则<b>现场无法补救</b>：只能提前告知客户或管理方，调整集合时间</span></div>
+          <div class="li tight"><span class="m">④</span><span>活动改期后时段跟随新日期，已签状态保留不重置，无需重新组织签到</span></div>
+
+          <div class="note" style="font-size:25px;">同一场活动只讲这一次：后面不再重复。<b>关联红包雨＝必须先确认活动的实际开展时间</b>。</div>
+        </div>
+        <div class="pane" style="align-items:center;">
+          <div class="shot">
+            <img src="{{IMG:xe-success}}" alt="签到成功 + 红包雨资格" style="height:460px;">
+            <div class="cap">厦e站 · 签到成功页（关联红包雨时弹资格弹框 + 常驻入口）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 11 排队叫号 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">⑤ 排队叫号：<span class="accent">客户取号，你叫号</span></h1>
+        <span class="pageno">11 / 13</span>
+      </div>
+
+      <div class="cols2" style="grid-template-columns:1fr 320px 320px; gap:var(--gap-lg);">
+        <div class="pane">
+          <div class="ph">客户侧 · 签到后看什么</div>
+          <div class="li tight"><span class="m">·</span><span>开了叫号，客户签到成功后<b>直接进「我的号牌」页</b>，不再是签到成功页，别按旧心智解释</span></div>
+          <div class="li tight"><span class="m">·</span><span>号牌页显示：我的号牌 / 前方等待人数 / 预计办理时间；<b>每 3 分钟自动刷新</b>，也可下拉刷新</span></div>
+          <div class="li tight"><span class="m">·</span><span>预计办理时间 = 当前时刻 + 前方等待人数 × 5 分钟</span></div>
+
+          <div class="ph" style="margin-top:var(--gap-lg);">经理侧 · 叫号台四操作</div>
+          <div class="li tight"><span class="m">·</span><span>呼叫下一位 / 过号 / 过号重入 / 优先办理；四区列表：当前叫号、等待、过号、已完成</span></div>
+          <div class="li tight"><span class="m">·</span><span>姓名与手机号一律<b>掩码</b>展示</span></div>
+
+          <div class="ph" style="margin-top:var(--gap-lg);">注意事项</div>
+          <div class="li tight"><span class="m">①</span><span>呼叫 / 过号只推送等待顺位<b>前 5 位</b>；客户未授权订阅消息则不推送、不重试，需提醒下拉刷新</span></div>
+          <div class="li tight"><span class="m">②</span><span>号牌编号＝<b>字母前缀 + 两位序号</b>（如 <b>A16</b>），字母代表场次段位、序号按场次重置</span></div>
+          <div class="li tight"><span class="m">③</span><span><b>过号重入保留原号牌，不重新取号</b>，客户问「我怎么还是这个号」时这样解释</span></div>
+        </div>
+        <div class="pane" style="align-items:center;">
+          <div class="shot">
+            <img src="{{IMG:xe-ticket}}" alt="我的号牌" style="height:620px;">
+            <div class="cap">厦e站 · 我的号票页</div>
+          </div>
+        </div>
+        <div class="pane" style="align-items:center;">
+          <div class="shot">
+            <img src="{{IMG:m-call}}" alt="叫号台" style="height:620px;">
+            <div class="cap">慧展业 · 叫号台（四区四操作）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 12 看数复盘 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">⑥ 看数复盘：<span class="accent">三个入口，两套时效</span></h1>
+        <span class="pageno">12 / 13</span>
+      </div>
+
+      <div class="cols2" style="grid-template-columns:1fr 320px 320px; gap:var(--gap-lg);">
+        <div class="pane">
+          <div class="ph">三个入口在展码态的场景详情页</div>
+          <div class="li tight"><span class="m">·</span><span><b>活动客群</b>：随「开放客户信息查询权限」开关联动；名单至活动结束<b>3 个月</b></span></div>
+          <div class="li tight"><span class="m">·</span><span><b>业绩跟踪</b>：常驻，不受查询权限开关影响</span></div>
+          <div class="li tight"><span class="m">·</span><span><b>签到客户明细</b>：常驻，支持 8 条件筛选与按等级直达</span></div>
+
+          <div class="ph" style="margin-top:var(--gap-lg);">注意事项</div>
+          <div class="li tight"><span class="m">①</span><span>签到明细与客群快照都是 <b>T-1 口径</b>——当天只看趋势，看齐要等第二天</span></div>
+          <div class="li tight"><span class="m">②</span><span>明细最长统计活动开展后 <b>30 天</b>，30 日后停止更新（仍可回看但不更新）</span></div>
+          <div class="li tight"><span class="m">③</span><span>场景卡片上的标签不亮是<b>判定结果</b>：「客群」＝开了查询权限且限定客群；「业绩」＝已审批通过</span></div>
+          <div class="li tight"><span class="m">④</span><span>查询权限开关只管「活动客群」<b>一个入口</b>，与另两个入口无关</span></div>
+        </div>
+        <div class="pane" style="align-items:center;">
+          <div class="shot">
+            <img src="{{IMG:m-group}}" alt="活动客群" style="height:620px;">
+            <div class="cap">慧展业 · 活动客群（客群 / 等级 / 资产 / 代发 四组汇总）</div>
+          </div>
+        </div>
+        <div class="pane" style="align-items:center;">
+          <div class="shot">
+            <img src="{{IMG:m-customers}}" alt="签到客户明细" style="height:620px;">
+            <div class="cap">慧展业 · 签到客户明细（掩码列表 · 数据日期 T-1 · 每客每场去重）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 13 收尾 ══════════ -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head">
+        <span class="bar"></span>
+        <h1 class="title sm">带走三句话</h1>
+        <span class="pageno">13 / 13</span>
+      </div>
+
+      <div class="valgrid" style="flex:0 0 auto; margin-top:var(--gap-lg); border-bottom:var(--rule-w2) solid var(--rule-2);">
+        <div class="val">
+          <div class="vn">01</div>
+          <div class="vt">开关是给现场的</div>
+          <div class="vb">申请时勾的每一项，都会在客户扫码那一刻兑现。落笔前先想一遍客户站在那里会遇到什么——定位半径够不够、要不要叫号、要不要关联红包雨。</div>
+        </div>
+        <div class="val">
+          <div class="vn">02</div>
+          <div class="vt">时段先算清楚</div>
+          <div class="vb">关联红包雨＝只有活动开展时间段内可签。这条最容易把客户挡在门外，且现场无法补救；请提前把时段告知客户与管理方。</div>
+        </div>
+        <div class="val">
+          <div class="vn">03</div>
+          <div class="vt">状态看徽标</div>
+          <div class="vb">「已通过」里可能还在等二级、「已驳回」里可能标着二级驳回。按徽标判断，别用列表筛选代替；对外报数请按数据状态位取。</div>
+        </div>
+      </div>
+
+      <div style="flex:1; display:flex; align-items:center;">
+        <div style="font-family:var(--serif); font-weight:var(--w-black); font-size:60px; line-height:1.28; color:var(--ink);">申请时多想一步，<span class="accent">现场就少一次解释</span>。</div>
+      </div>
+
+      <div class="note">完整申请流程与字段口径见《移动展业二维码（二期）PRD》；本稿只覆盖客户经理视角的移动端操作。</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<div class="hud">
+  <span class="tip">← → 翻页 · F 全屏 · P 导 PDF</span>
+  <button type="button" id="hud-prev">‹</button>
+  <span id="hud-no">01 / 13</span>
+  <button type="button" id="hud-next">›</button>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.querySelectorAll('.slide'));
+  var hudNo = document.getElementById('hud-no');
+  var cur = 0, total = slides.length;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ')';
+    stage.style.left = Math.round((window.innerWidth - 1920 * s) / 2) + 'px';
+    stage.style.top = Math.round((window.innerHeight - 1080 * s) / 2) + 'px';
+  }
+
+  function show(n) {
+    if (n < 0) n = 0;
+    if (n > total - 1) n = total - 1;
+    cur = n;
+    for (var i = 0; i < total; i++) slides[i].classList.toggle('is-on', i === cur);
+    hudNo.textContent = pad(cur + 1) + ' / ' + total;
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { show(cur + 1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { show(cur - 1); e.preventDefault(); }
+    else if (k === 'Home') { show(0); e.preventDefault(); }
+    else if (k === 'End') { show(total - 1); e.preventDefault(); }
+    else if (k === 'f' || k === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    }
+    else if (k === 'p' || k === 'P') { window.print(); }
+  });
+
+  document.getElementById('hud-next').addEventListener('click', function () { show(cur + 1); });
+  document.getElementById('hud-prev').addEventListener('click', function () { show(cur - 1); });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && (e.target.closest('.hud') || e.target.closest('a'))) return;
+    show(cur + (e.clientX > window.innerWidth / 2 ? 1 : -1));
+  });
+
+  // HUD 只在鼠标移到右下角热区时出现；翻页（键盘 / 点击 / 空格）一律不唤醒，避免遮挡正文
+  var hud = document.querySelector('.hud'), idleT = null;
+  function hudShow() { clearTimeout(idleT); hud.classList.remove('is-idle'); }
+  function hudHideSoon(ms) { clearTimeout(idleT); idleT = setTimeout(function () { hud.classList.add('is-idle'); }, ms); }
+  hud.classList.add('is-idle');
+  document.addEventListener('mousemove', function (e) {
+    var inHot = (window.innerWidth - e.clientX) < 280 && (window.innerHeight - e.clientY) < 140;
+    if (inHot) hudShow(); else hudHideSoon(600);
+  }, true);
+  window.addEventListener('mouseleave', function () { hud.classList.add('is-idle'); });
+
+  window.addEventListener('resize', fit);
+  fit(); show(0);
+
+  // 供无头验证读取的自检探针
+  window.__DECK = { total: total, cur: function () { return cur; }, go: show };
+})();
+</script>
+</body>
+</html>

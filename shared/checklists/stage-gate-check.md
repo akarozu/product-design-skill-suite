@@ -1,6 +1,6 @@
 # 阶段门禁检查清单
 
-更新时间：2026-07-29
+更新时间：2026-12-16
 
 ## 1. 使用时机
 
@@ -108,6 +108,8 @@
 | 跨机交付 | 团队访问 URL 已验证，或已生成并共享便携交付包；本机路径不是唯一入口 | 通过 / 不通过 |  |
 | 冻结引用 | 评审包只引用冻结版 PRD、冻结版原型和对应 commit / tag | 通过 / 不通过 |  |
 | 依赖冻结 | 前置依赖版本和状态已写入 `freeze-record.md`，或说明无依赖 | 通过 / 不通过 |  |
+| 前端交接物适用性 | `freeze-record.md` 已记录判定结论：**需要** → 标注三件套（`index-dev.html` + `dev-annotate.js/.css`）+ `design/` 四件套齐备、`check-dev-annotation.js` 退出码 0、`finalize-delivery.js` 通过；**不需要** → 写明原因并经用户确认。未判定或只写"无 `design/`"均判不通过 | 通过 / 不通过 |  |
+| 一线培训交付物适用性（增量短 deck） | `freeze-record.md` §8.1 已记录判定结论：**适用**（面向一线且本迭代有可见界面/流程/规则变化）→ 已从冻结快照生成增量短 deck 到 `enablement/increments/{iteration-id}/{version}/`，`build-enablement-deck.js` 退出码 0 且 `LEFTOVER\|0`、`check-enablement-deck.js` 退出码 0（标注图需「标注落盒」PASS）、`enablement-record.md` 已登记；**不适用** → 写明具体原因并经用户确认。未判定或只写"没有 deck 文件"均判不通过 | 通过 / 不通过 |  |
 
 ### 软门禁
 
@@ -147,6 +149,7 @@
 | 回写记录 | `product-fact-update-record.md` 已生成 | 通过 / 不通过 |  |
 | 回写处理 | 所有已确认待回写项都有处理结果 | 通过 / 不通过 |  |
 | 原型基线 | 涉及原型时已更新基线和覆盖清单，或说明无需更新 | 通过 / 不通过 |  |
+| 一线培训交付物（上线全量指引） | 冻结时判定为**适用**的迭代：项目根 `enablement/` 累积全量操作指引已滚动到新版本，`enablement-record.md` 记录生效版本、来源迭代、快照哈希、改动范围与自检结论（`check-enablement-deck.js` 退出码 0）；判定为**不适用**的迭代：记录不适用原因。未处理或只写"无培训材料"均判不通过 | 通过 / 不通过 |  |
 
 ### 软门禁
 

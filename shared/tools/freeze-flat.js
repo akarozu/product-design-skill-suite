@@ -363,8 +363,9 @@ ${dmRows.join('\n')}
       pm.manifest_sha256 = crypto.createHash('sha256').update(pmRaw).digest('hex');
       fs.writeFileSync(path.join(DELIVERY, 'package-manifest.json'), JSON.stringify(pm, null, 2) + '\n', 'utf8');
       console.log('S3 package-manifest 生成，files=' + pmFiles.length + ' manifest_sha256=' + pm.manifest_sha256);
-      console.log('S3 提示：如需精确角色（prototype_annotated / design_slice_asset …）与标注版齐套校验，'
-        + '接着跑 node ' + path.join(__dirname, 'finalize-delivery.js') + ' ' + DELIVERY + ' --check');
+      console.log('S3 提示：如需精确角色（prototype_annotated / design_slice_asset …）与标注版/切图齐套校验，'
+        + '接着跑 node ' + path.join(__dirname, 'finalize-delivery.js') + ' ' + DELIVERY + ' --check'
+        + '（默认校验 design/ 四件套；已判定不需要前端交接物时加 --no-design）');
     }
     // 交付包内部附录残留硬门禁：截断漏匹配时显式失败，不静默交付
     if (leaked.length > 0) {
@@ -459,21 +460,52 @@ if (DELIVERY && APPLY) {
 | 快照清单哈希 | 需求 \`${reqManifest.selfHash}\`；原型 \`${protoManifest ? protoManifest.selfHash : '不适用'}\` |
 | 冻结时间 | \`${new Date().toISOString().slice(0, 10)}\` |
 
-## 2. 门禁结论（待产品侧填写）
-
-| 门禁 | 结论 |
-|---|---|
-| 一致性检查 consistency-check.md | 待填 |
-| 工作区校验 lint-workspace.js | 待填 |
-| 评审就绪 hotline-review-readiness-check.md | 待填 |
-
-## 3. 交付物
+## 7. 快照与交付物
 
 | 类型 | 路径 |
 |---|---|
 | 需求快照 | \`${rel(iterRelease, ITER)}\` |
 | 原型快照 | ${protoRelease ? `\`${rel(protoRelease, PROTO)}\`` : '不适用'} |
 | 便携交付包 | \`${DELIVERY}\` |
+| 标注版与切图 | \`${DELIVERY}/design/\`（需要前端交接物时；不需要填「—」） |
+| 增量短 deck | \`enablement/increments/${path.basename(ITER)}/${VER}/\`（一线培训适用时；不适用填「—」） |
+
+## 8. 冻结门禁检查（待产品侧填写）
+
+| 检查项 | 结果 | 说明 |
+|---|---|---|
+| 一致性检查 consistency-check.md | 通过 / 不通过 |  |
+| 工作区校验 lint-workspace.js | 通过 / 不通过 |  |
+| 评审就绪 hotline-review-readiness-check.md | 通过 / 不通过 |  |
+| 前端交接物适用性 | 通过 / 不通过 | 判定见 §8.2 |
+| 一线培训交付物已判定 | 通过 / 不通过 | 判定见 §8.1 |
+
+## 8.1 一线培训交付物判定（待产品侧填写）
+
+判定标准：受众含一线人员，且本迭代带来一线可见的界面/流程/规则口径变化；两条同时满足才判「适用」。详见 \`methods/enablement-delivery/README.md\`。
+
+| 项目 | 内容 |
+|---|---|
+| 判定结论 | 适用 / 不适用（待填） |
+| 判定依据 |  |
+| 用户确认 | 是 / 否（不适用时必填确认） |
+| 增量短 deck 路径 | \`enablement/increments/${path.basename(ITER)}/${VER}/\`（适用时；不适用填「—」） |
+| 增量短 deck 自检 | \`TOTAL\\|n\\|0\` / 未生成（不适用） |
+| 上线后累积全量指引 | 待阶段 6 滚动（适用）/ 不更新（不适用） |
+
+## 8.2 前端交接物判定（待产品侧填写）
+
+判定标准：本迭代是否需要向前端交付尺寸标注版与页面切图；只有"纯规则/后台调整、无界面变化"才判「不需要」。详见 \`methods/prototype-design/dev-annotation-delivery.md\`。
+
+| 项目 | 内容 |
+|---|---|
+| 判定结论 | 需要 / 不需要（待填） |
+| 判定依据 |  |
+| 用户确认 | 是 / 否（不需要时必填确认） |
+| 标注三件套 | \`index-dev.html\` + \`dev-annotate.js/.css\`（需要时；不需要填「—」） |
+| 页面切图 | \`design/\` 四件套（需要时；不需要填「—」） |
+| \`check-dev-annotation.js\` | 退出码 0 / 不适用 |
+| 上线剔除声明 | 评审入口已写明「上线整体剔除三个 dev 文件」/ 不适用 |
 `;
     recordPath = recordCandidates[0];
     fs.writeFileSync(recordPath, skeleton, 'utf8');

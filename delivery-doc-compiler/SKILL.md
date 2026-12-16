@@ -22,13 +22,13 @@ description: 将已定稿的迭代 PRD 编译为公司模板《业务需求说�
 
 ## 核心步骤
 
-1. 读取输入：涉及端 PRD、`shared-context.md`、`analysis.md`、`product-fact-context.md`、原型 `README.md`、`../methods/delivery-docs/README.md`、`../templates/company-req-doc.md`、`../templates/company-req-doc-boilerplate.md`、`../templates/uat-test-cases.md`、`../checklists/delivery-docs-check.md`。
+1. 读取输入：涉及端 PRD、`shared-context.md`、`analysis.md`、`product-fact-context.md`、原型 `README.md`、`{resources_root}/methods/delivery-docs/README.md`、`{resources_root}/templates/company-req-doc.md`、`{resources_root}/templates/company-req-doc-boilerplate.md`、`{resources_root}/templates/uat-test-cases.md`、`{resources_root}/checklists/delivery-docs-check.md`。
    - 完成条件：涉及端 PRD 全部定位，PRD §11 可解析出 `AC-*` 及优先级，原型流程链接可访问。
 
 2. 先建映射清单，不急着写正文：按 `methods/delivery-docs/README.md` §4 把 PRD 章节映射到公司模板章节，并单独列出四类**只能人工确认**的内容——3.1 干系事项、4.6 信息安全需求、4.7 非功能需求、2.3.1 量化收益。
    - 完成条件：每个模板章节都有来源或标为【待确认】；没有一处是靠推断补全的。
 
-3. 截取原型图：为 4.5 每个分项准备**至少一张真实原型截图**，不画示意图、不复刻静态 HTML。写一份 `figures-plan.json`（契约见 `../tools/shoot-prototype.js` 头部注释），用 headless Chrome/Edge + CDP 打开原型实际页面逐镜头截图。
+3. 截取原型图：为 4.5 每个分项准备**至少一张真实原型截图**，不画示意图、不复刻静态 HTML。写一份 `figures-plan.json`（契约见 `{resources_root}/tools/shoot-prototype.js` 头部注释），用 headless Chrome/Edge + CDP 打开原型实际页面逐镜头截图。
    ```bash
    node {resources_root}/tools/shoot-prototype.js {iteration}/figures-plan.json
    ```

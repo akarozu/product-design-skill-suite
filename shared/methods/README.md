@@ -43,6 +43,7 @@
 | `prototype-design/html-prototype-standards.md` | 阶段 3/4 | 实现 SOP | 原型版本目录、`prototype-readme.md` |
 | `prototype-design/interaction-states.md` | 阶段 3/4 | 状态 SOP | 状态规则、状态 ID |
 | `prototype-design/dev-annotation-delivery.md` | 阶段 3/4（前端交接） | 标注交付 SOP | 尺寸标注版原型（`index-dev.html` + `dev-annotate.*`）、页面切图（`design/`）、规格自检结论 |
+| `enablement-delivery/README.md` | 阶段 4/6（一线宣导） | 培训交付 SOP | 增量短 deck（冻结时）、累积全量操作指引（上线时）、`enablement/enablement-record.md` |
 | `delivery-docs/README.md` | 阶段 3 | 文档编译 SOP | `business-requirement-doc.md`、`uat-test-cases.md` 及 `.docx` / `.xlsx` |
 | `consistency-check/README.md` | 阶段 4 | 检查 SOP | `consistency-check.md` |
 | `version-management/README.md` | 阶段 1/4/5/6 | 版本 SOP | `state.md`、`change-log.md`、`freeze-record.md` |

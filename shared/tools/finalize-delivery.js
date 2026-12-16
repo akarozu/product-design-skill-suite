@@ -6,10 +6,12 @@
  * 这里把角色映射变成规则，并把"标注版引用的 css/js 是否真的在包里"列为硬校验。
  *
  * 用法：
- *   node finalize-delivery.js <delivery目录> [--check] [--require-design] [--version vX.Y]
+ *   node finalize-delivery.js <delivery目录> [--check] [--no-design] [--version vX.Y]
  *
  *   --check            只校验并打印角色表，不写 manifest（对已冻结的包做体检用）
- *   --require-design   包里必须带 design/ 切图（本迭代有切图需求时必须加）
+ *   （默认）           要求包内带 design/ 切图四件套，防止"忘了判定"静默通过
+ *   --no-design        显式豁免切图校验——仅当 freeze-record.md 已判定本迭代不需要前端交接物时使用
+ *   --require-design   兼容旧写法的别名（与默认等价；与 --no-design 互斥）
  *   --version <v>      覆盖 manifest 的 version 字段（默认取目录名）
  *
  * 退出码：0 通过 / 1 校验失败（缺件、引用断链、切图不成套） / 2 参数或环境错误
@@ -22,7 +24,7 @@ const crypto = require('crypto');
 const ARGV = process.argv.slice(2);
 const DIR = ARGV[0];
 if (!DIR || DIR.startsWith('--')) {
-  console.error('用法：node finalize-delivery.js <delivery目录> [--check] [--require-design] [--version vX.Y]');
+  console.error('用法：node finalize-delivery.js <delivery目录> [--check] [--no-design] [--version vX.Y]');
   process.exit(2);
 }
 const ROOT = path.resolve(DIR);
@@ -31,7 +33,14 @@ if (!fs.existsSync(ROOT) || !fs.statSync(ROOT).isDirectory()) {
   process.exit(2);
 }
 const CHECK_ONLY = ARGV.includes('--check');
-const REQUIRE_DESIGN = ARGV.includes('--require-design');
+const NO_DESIGN = ARGV.includes('--no-design');
+const REQUIRE_DESIGN_ARG = ARGV.includes('--require-design');
+if (NO_DESIGN && REQUIRE_DESIGN_ARG) {
+  console.error('错误：--no-design 与 --require-design 互斥，不能同时使用');
+  process.exit(2);
+}
+/* 默认要求 design/；只有显式 --no-design 才豁免（必须与 freeze-record.md 的判定一致） */
+const REQUIRE_DESIGN = !NO_DESIGN;
 const vIdx = ARGV.indexOf('--version');
 const VERSION = vIdx >= 0 ? ARGV[vIdx + 1] : path.basename(ROOT);
 
@@ -113,13 +122,20 @@ if (!annotated && (devJs || devCss)) {
   errors.push('包内有 dev-annotate 文件但没有 index-dev.html：半套标注资产，请补入口或整体剔除');
 }
 
-/* 切图成套性 */
+/* 切图成套性：默认必查；仅 --no-design 显式豁免 */
 const assets = files.filter((f) => rel(f).startsWith('design/') && /\.png$/i.test(f));
-if (REQUIRE_DESIGN || assets.length) {
-  for (const req of ['design/DESIGN-SPEC.md', 'design/SLICES.md']) {
-    if (!has(req)) (REQUIRE_DESIGN ? errors : warnings).push(`缺少设计交付件：${req}`);
+if (NO_DESIGN) {
+  if (hasAny((p) => p.startsWith('design/'))) {
+    errors.push('包内带 design/ 却传了 --no-design：豁免与包内容矛盾，请去掉 --no-design 或移除切图');
   }
-  if (REQUIRE_DESIGN && !hasAny((p) => path.basename(p) === 'slices.html')) {
+} else {
+  if (!hasAny((p) => p.startsWith('design/'))) {
+    errors.push('未带 design/ 页面切图（如已判定本迭代不需要前端交接物，须在 freeze-record.md 记录原因并加 --no-design）');
+  }
+  for (const req of ['design/DESIGN-SPEC.md', 'design/SLICES.md']) {
+    if (!has(req)) errors.push(`缺少设计交付件：${req}`);
+  }
+  if (!hasAny((p) => path.basename(p) === 'slices.html')) {
     errors.push('缺少切图对照页 design/slices.html');
   }
   const bases = {};
@@ -134,7 +150,7 @@ if (REQUIRE_DESIGN || assets.length) {
     if (!s[2]) errors.push(`切图 ${base} 缺 @2x 档（移动端必须齐）`);
     if (!s[3]) warnings.push(`切图 ${base} 缺 @3x 档（高倍屏会糊）`);
   }
-  if (!assets.length && REQUIRE_DESIGN) errors.push('design/ 目录下没有任何切图资源');
+  if (!assets.length) errors.push('design/ 目录下没有任何切图资源');
 }
 
 /* html 引用完整性 */
@@ -154,7 +170,7 @@ for (const [n, list] of Object.entries(byName)) {
 /* ---------- 输出 ---------- */
 const width = Math.max(...roles.map((r) => r.role.length), 5);
 console.log(`交付目录：${ROOT}`);
-console.log(`文件数：${files.length}　版本：${VERSION}　模式：${CHECK_ONLY ? '检查（不写盘）' : '写入 manifest'}`);
+console.log(`文件数：${files.length}　版本：${VERSION}　模式：${CHECK_ONLY ? '检查（不写盘）' : '写入 manifest'}　切图校验：${NO_DESIGN ? '已豁免（--no-design）' : '要求 design/'}`);
 console.log('');
 for (const r of roles) console.log(`  ${r.role.padEnd(width)}  ${r.path}`);
 

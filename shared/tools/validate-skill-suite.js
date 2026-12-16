@@ -147,6 +147,150 @@ if (!workflowManifest.includes("uat-test-cases.md") || !workflowManifest.include
   errors.push("workflow.manifest.yaml 的 stage-3 产出必须包含两份交付文档。");
 }
 
+// 一线培训交付物链不得被回退：技能须声明判定与产物，阶段 4/6 门禁须有对应硬门禁项，管线工具与模板须在包内
+const enablementSkill = read("enablement-delivery/SKILL.md");
+for (const token of ["capture-enablement-shots.js", "build-enablement-deck.js", "check-enablement-deck.js", "enablement-record.md"]) {
+  if (!enablementSkill.includes(token)) {
+    errors.push(`enablement-delivery/SKILL.md 缺少培训交付契约要素：${token}`);
+  }
+}
+const enablementContentTpl = read("enablement-delivery/references/content-template.md");
+for (const token of ["只写三件事：功能、操作路径、注意要点", "不写**设计细节**", "不写**技术细节**", "不写**编制说明与来源**"]) {
+  if (!enablementContentTpl.includes(token)) {
+    errors.push(`enablement-delivery/references/content-template.md 缺少一线书写范围约束：${token}`);
+  }
+}
+if (!enablementSkill.includes("只写**功能、操作路径、注意要点**三件事")) {
+  errors.push("enablement-delivery/SKILL.md 硬红线必须写明只写功能、操作路径、注意要点，不写设计/技术细节。");
+}
+const checkDeckScript = read("shared/tools/check-enablement-deck.js");
+for (const token of ["forbidden-re", "不含设计/技术细节表述", "本稿"]) {
+  if (!checkDeckScript.includes(token)) {
+    errors.push(`shared/tools/check-enablement-deck.js 缺少书写范围默认拦截（${token}）。`);
+  }
+}
+if (!freezeSkill.includes("enablement-delivery")) {
+  errors.push("version-freeze-review-package/SKILL.md 必须写出冻结入口的培训门禁（一线培训交付物判定与增量短 deck）。");
+}
+if (!read("product-fact-source-maintain/SKILL.md").includes("enablement-delivery")) {
+  errors.push("product-fact-source-maintain/SKILL.md 必须写出上线生效时滚动累积全量操作指引的步骤。");
+}
+if (!read("product-design-orchestrator/SKILL.md").includes("enablement-delivery")) {
+  errors.push("product-design-orchestrator/SKILL.md 路由表必须包含一线培训 / 操作指引入口。");
+}
+if (!stageGateCheck.includes("一线培训交付物适用性")) {
+  errors.push("shared/checklists/stage-gate-check.md 必须把「一线培训交付物适用性（增量短 deck）」写入阶段 4 硬门禁。");
+}
+if (!stageGateCheck.includes("一线培训交付物（上线全量指引）")) {
+  errors.push("shared/checklists/stage-gate-check.md 必须把「一线培训交付物（上线全量指引）」写入阶段 6 硬门禁。");
+}
+for (const required of [
+  "shared/methods/enablement-delivery/README.md",
+  "shared/templates/enablement-record.md",
+  "shared/tools/capture-enablement-shots.js",
+  "shared/tools/build-enablement-deck.js",
+  "shared/tools/check-enablement-deck.js",
+  "enablement-delivery/references/annotation-spec.md",
+  "enablement-delivery/references/content-template.md",
+  "enablement-delivery/references/deck-design-system.css",
+  "enablement-delivery/assets/deck-skeleton.html",
+]) {
+  requireFile(required);
+}
+if (!workflowManifest.includes("enablement/increments/")) {
+  errors.push("workflow.manifest.yaml 的 stage-4 产出必须包含 enablement 增量目录。");
+}
+if (!workflowManifest.includes("enablement/enablement-record.md")) {
+  errors.push("workflow.manifest.yaml 的 stage-4/stage-6 产出必须包含 enablement-record.md。");
+}
+
+// 阶段 4 两项强制判定（前端交接物 / 一线培训交付物）的记录与提效入口不得被回退
+const freezeTemplate = read("shared/templates/version-freeze.md");
+for (const token of ["前端交接物适用性", "8.1 一线培训交付物判定", "8.2 前端交接物判定"]) {
+  if (!freezeTemplate.includes(token)) {
+    errors.push(`shared/templates/version-freeze.md 缺少阶段 4 判定记录：${token}。`);
+  }
+}
+const freezeFlatScript = read("shared/tools/freeze-flat.js");
+for (const token of ["一线培训交付物判定", "前端交接物判定", "前端交接物适用性", "一线培训交付物已判定"]) {
+  if (!freezeFlatScript.includes(token)) {
+    errors.push(`freeze-flat.js 的 --write-freeze-record 骨架缺少阶段 4 判定预留：${token}。`);
+  }
+}
+const hardeningSkill = read("prototype-iteration-hardening/SKILL.md");
+for (const token of ["enablement-delivery", "check-dev-annotation.js", "§8.1", "§8.2", "--no-design"]) {
+  if (!hardeningSkill.includes(token)) {
+    errors.push(`prototype-iteration-hardening/SKILL.md 必须写明一键冻结不免除阶段 4 两项判定，缺少：${token}。`);
+  }
+}
+
+// workflow 阶段 skills 清单须与 skills.manifest 的 used_in 双向一致
+const skillsManifestText = read("shared/workflow/skills.manifest.yaml");
+const usedIn = {};
+{
+  let curSkill = null;
+  let inSkills = false;
+  let mode = "";
+  for (const line of skillsManifestText.split(/\r?\n/)) {
+    if (/^skills:\s*$/.test(line)) { inSkills = true; continue; }
+    if (!inSkills) continue;
+    const m = line.match(/^  ([a-z][a-z-]+):\s*$/);
+    if (m) { curSkill = m[1]; usedIn[curSkill] = []; mode = ""; continue; }
+    if (!curSkill) continue;
+    if (/^    used_in:\s*\[/.test(line)) {
+      const inline = line.match(/^    used_in:\s*\[([^\]]*)\]/);
+      usedIn[curSkill] = inline[1].split(",").map((s) => s.trim()).filter(Boolean);
+      mode = "";
+      continue;
+    }
+    if (/^    used_in:\s*$/.test(line)) { mode = "used"; continue; }
+    if (/^    [a-z_]+:/.test(line)) { mode = ""; continue; }
+    if (mode === "used") {
+      const item = line.match(/^      - (stage-\d)/);
+      if (item) usedIn[curSkill].push(item[1]);
+    }
+  }
+}
+const stageSkillLists = {};
+{
+  let curStage = null;
+  let mode = "";
+  for (const line of workflowManifest.split(/\r?\n/)) {
+    const s = line.match(/^  - id: (stage-\d)/);
+    if (s) { curStage = s[1]; stageSkillLists[curStage] = []; mode = ""; continue; }
+    if (/^  - id: /.test(line)) { curStage = null; mode = ""; continue; }
+    if (!curStage) continue;
+    if (/^    skills:\s*$/.test(line)) { mode = "skills"; continue; }
+    if (/^    [a-z_]+:/.test(line)) { mode = ""; continue; }
+    if (mode === "skills") {
+      const item = line.match(/^      - (.+)$/);
+      if (item) stageSkillLists[curStage].push(item[1].trim());
+    }
+  }
+}
+for (const [skillName, stages] of Object.entries(usedIn)) {
+  for (const st of stages) {
+    if (!stageSkillLists[st]) {
+      errors.push(`skills.manifest.yaml 中 ${skillName} 的 used_in 指向不存在的阶段：${st}。`);
+      continue;
+    }
+    if (!stageSkillLists[st].includes(skillName)) {
+      errors.push(`workflow.manifest.yaml 的 ${st} skills 清单缺少 ${skillName}（skills.manifest 的 used_in 含该阶段）。`);
+    }
+  }
+}
+for (const [st, list] of Object.entries(stageSkillLists)) {
+  for (const skillName of list) {
+    if (!usedIn[skillName]) {
+      errors.push(`workflow.manifest.yaml 的 ${st} 引用了 skills.manifest 未登记的 Skill：${skillName}。`);
+      continue;
+    }
+    if (!usedIn[skillName].includes(st)) {
+      errors.push(`skills.manifest.yaml 中 ${skillName} 的 used_in 未包含 ${st}（workflow.manifest 的 ${st} 已列入）。`);
+    }
+  }
+}
+
 for (const skill of skills) {
   const skillContent = read(`${skill}/SKILL.md`);
   if (!skillContent.includes("SUITE-RESOURCE-RESOLUTION.md")) {
@@ -160,6 +304,9 @@ for (const skill of skills) {
   }
   if (/node \.\.\/shared\//.test(skillContent) || /node \.\.\/scripts\//.test(skillContent)) {
     errors.push(`${skill}/SKILL.md 仍使用依赖当前工作目录的 Node 相对路径。`);
+  }
+  if (/`\.\.\//.test(skillContent)) {
+    errors.push(`${skill}/SKILL.md 仍使用 \`../\` 相对路径引用套件资源，应统一为 {resources_root}/。`);
   }
 }
 

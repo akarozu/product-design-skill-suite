@@ -29,6 +29,7 @@
 | `change-log.md` | `change-log.md` | 全阶段 |
 | `consistency-check.md` | `consistency-check.md` | 阶段 4 |
 | `version-freeze.md` | `freeze-record.md` | 阶段 4 |
+| `enablement-record.md` | `enablement/enablement-record.md` | 阶段 4 / 6（一线培训交付物判定与产物记录） |
 | `hotline-review-package.md` | `hotline-review-package.md` | 阶段 4 |
 | `package-manifest.json` | `package-manifest.json` | 阶段 4，便携交付包的机器可校验完整性附件 |
 | `submission-record.md` | `submission-record.md` | 阶段 4，记录共享与跨机验证后是否提交 |

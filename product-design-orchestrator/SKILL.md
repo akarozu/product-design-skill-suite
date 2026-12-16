@@ -36,6 +36,8 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 | 处理评审意见 | `review-feedback-triage` |
 | 回写已生效能力 | `product-fact-source-maintain` |
 | 角色/优先级/根因/竞争难收敛 | `product-requirement-analysis` + `product-method-library`（≤2 个方法卡，结论落 `analysis.md` §14） |
+| 前端交接 / 尺寸标注 / 页面切图 | `html-prototype-builder` → `version-freeze-review-package`（按 `methods/prototype-design/dev-annotation-delivery.md` 判定与产出，结论落 `freeze-record.md`） |
+| 操作指引 / 培训 / 宣导 / 增量短 deck | `enablement-delivery`（阶段 4 冻结出增量短 deck，阶段 6 上线滚动累积全量指引；判定落 `freeze-record.md` §8.1 与 `enablement/enablement-record.md`） |
 
 ## 最小路径与用户确认
 
@@ -49,8 +51,8 @@ description: 将产品经理的任意需求、旧 PRD、原型、反馈或冻结
 | 写 PRD 或制作正式原型 | 已完成 `analysis.md`；新系统还需 UI 方向 | PRD、`shared-context.md`、原型 | UI 方向或关键业务取舍确认后 |
 | 生成公司格式需求文档与测试案例 | 已完成端侧 PRD（含 `AC-*`）与原型 | `business-requirement-doc.docx`、`uat-test-cases.xlsx` | 覆盖不足或存在只能人工确认的合规/非功能项时 |
 | 快速验证假设 | 明确问题与判定标准 | 可丢弃探索原型与结论 | 探索结论拟进入正式规格前 |
-| 冻结、提交评审 | `review_candidate` 且一致性检查无 P0 | 快照、冻结记录、交付包 | 冻结完成后，提交/分发前 |
+| 冻结、提交评审 | `review_candidate` 且一致性检查无 P0 | 快照、冻结记录、交付包、增量短 deck（一线培训适用时） | 冻结完成后，提交/分发前 |
 | 处理评审反馈 | 已登记反馈与冻结版本 | `review-feedback.md`、回流建议 | 反馈涉及业务取舍或回流范围不明时 |
-| 回写当前系统事实 | 已验收、上线或明确生效证据 | 事实卡、更新记录、基线原型 | 生效范围或废弃策略不明确时 |
+| 回写当前系统事实 | 已验收、上线或明确生效证据 | 事实卡、更新记录、基线原型、累积操作指引（一线培训适用时） | 生效范围或废弃策略不明确时 |
 
-复杂度为 S 的小变更，读取 `../shared/methods/iteration-start/lightweight-s-change.md`，使用最小产物集而非机械完成六阶段。成熟度依次为 `imported → normalized → fact_checked → review_candidate → frozen`，并与交付状态分开记录。产品经理默认从本 Skill 进入；专业 Skill 由本 Skill 路由，或在用户明确提出专业任务时直接调用。一次只加载所选能力及其所需方法/模板；完成模块后向用户说明结论、产物、门禁、遗留项和建议下一步，未获继续指示不自动跨模块。阶段 2 若出现角色不清、优先级难排序、根因不明或竞争空白，必须显式判定是否启用分析框架，并在 `analysis.md` §14 记录结论。
+复杂度为 S 的小变更，读取 `{resources_root}/methods/iteration-start/lightweight-s-change.md`，使用最小产物集而非机械完成六阶段。成熟度依次为 `imported → normalized → fact_checked → review_candidate → frozen`，并与交付状态分开记录。产品经理默认从本 Skill 进入；专业 Skill 由本 Skill 路由，或在用户明确提出专业任务时直接调用。一次只加载所选能力及其所需方法/模板；完成模块后向用户说明结论、产物、门禁、遗留项和建议下一步，未获继续指示不自动跨模块。阶段 2 若出现角色不清、优先级难排序、根因不明或竞争空白，必须显式判定是否启用分析框架，并在 `analysis.md` §14 记录结论。用户提出冻结、生成交付包或出评审包时，先判定本迭代是否需要前端交接物（尺寸标注版 + 页面切图）：需要的补齐并自检后再冻结，不需要的在 `freeze-record.md` 写明原因并经用户确认。同时判定本迭代一线培训交付物是否适用（面向一线且有可见变更）：适用则从冻结快照生成增量短 deck，不适用则在 `freeze-record.md` 写明原因并经用户确认；累积全量操作指引只在阶段 6 上线生效时滚动更新，冻结阶段不得改动。

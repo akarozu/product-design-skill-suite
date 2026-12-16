@@ -7,6 +7,7 @@
 ## 触发
 
 - 需求已验收、上线或由用户确认生效。
+- 上线/验收确认后，若本迭代在冻结时判定为「面向一线、有可见变更」，同步更新项目根 `enablement/` 累积式全量操作指引（见 `methods/enablement-delivery/README.md`）。
 - 用户要求“更新产品事实源”“回写已生效需求”。
 
 本模块可独立调用，但必须先登记可追溯的 `effective` 证据；“已评审通过”或“开发中”都不足以触发回写。
@@ -22,6 +23,7 @@
 - `requirements/pending-change-register.md`
 - `templates/product-fact-update-record.md`
 - `checklists/stage-gate-check.md`
+- `methods/enablement-delivery/README.md`（冻结时判定为「适用」时）
 
 按需：
 
@@ -43,6 +45,7 @@
 - 受影响的 `product-fact-source/**/*.md`
 - `product-prototypes/baseline/`，如生效变更影响基线原型
 - `product-prototypes/baseline/prototype-map.md`，如基线覆盖范围变化
+- `enablement/{产品线操作指引}.html` 与 `enablement/enablement-record.md`，判定为适用时（全量指引滚动到新版本）
 
 ## 执行动作
 
@@ -54,6 +57,7 @@
 6. 将当前迭代在 `pending-change-register.md` 中更新为 `effective`，并标记依赖它的后续迭代需重检。
 7. 生成 `product-fact-update-record.md`。
 8. 更新 `state.md`。
+9. 按冻结时的判定处理一线培训交付物：**适用** → 在项目根 `enablement/` 既有构建源上把累积全量操作指引滚动到新版本（只改受影响页 + 更新「本次变化索引」与全部页码），跑自检退出码 0，并在 `enablement/enablement-record.md` 记录生效版本、来源迭代与快照哈希、改动范围与自检结论；**不适用** → 在记录中写明原因。不修改已冻结的增量短 deck。
 
 ## 门禁
 

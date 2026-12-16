@@ -1,6 +1,6 @@
 # Hotline 交付准备检查清单
 
-更新时间：2026-09-17
+更新时间：2026-12-16
 
 ## 1. 使用时机
 
@@ -22,9 +22,10 @@
 | 产品问题已关闭 | 无未关闭产品问题；产品依赖确认项已单独列明或写“无” | 通过 / 不通过 |  |
 | 前置依赖已声明 | 如依赖待生效前序需求，PRD 已写明依赖 ID、状态、版本和变化处理方式；无依赖时写“无” | 通过 / 不通过 |  |
 | PRD 与原型已对齐 | 一致性检查通过或说明不适用 | 通过 / 不通过 |  |
-| 标注版已交付 | 迭代存在前端交接需求时，`index-dev.html` + `dev-annotate.js` + `dev-annotate.css` 三件齐套；标注版页面自检为「0 不符 · 全探针覆盖」 | 通过 / 不通过 |  |
-| 切图已交付 | `design/` 含 `DESIGN-SPEC.md` / `SLICES.md` / `slices.html`，`assets/` 各图标 `@1x/@2x` 成套 | 通过 / 不通过 |  |
-| 交付包自校验 | `finalize-delivery.js --check --require-design` 退出码 0（角色映射正确、标注版与切图引用的本地资源均在包内） | 通过 / 不通过 |  |
+| 前端交接物已判定 | `freeze-record.md` 已记录适用性判定：需要 → 下方标注版/切图/自校验/剔除声明四项均通过；不需要 → 写明原因并经用户确认 | 通过 / 不通过 |  |
+| 标注版已交付 | 判定为需要前端交接物时，`index-dev.html` + `dev-annotate.js` + `dev-annotate.css` 三件齐套；标注版页面自检为「0 不符 · 全探针覆盖」；判定为不需要时不适用，须以判定行为准 | 通过 / 不通过 |  |
+| 切图已交付 | 判定为需要时，`design/` 含 `DESIGN-SPEC.md` / `SLICES.md` / `slices.html`，`assets/` 各图标 `@1x/@2x` 成套；判定为不需要时不适用 | 通过 / 不通过 |  |
+| 交付包自校验 | `finalize-delivery.js --check` 退出码 0（默认校验角色映射、标注版与切图引用的本地资源均在包内、`design/` 四件套齐备；已判定不需要前端交接物时加 `--no-design`） | 通过 / 不通过 |  |
 | 生产剔除已声明 | 评审入口写明上线需整体剔除 `index-dev.html` / `dev-annotate.css` / `dev-annotate.js` | 通过 / 不通过 |  |
 | 工作区校验已通过 | `lint-workspace.js` 结论为通过：事实层无 error；规范层未建立属合法状态，但已建立时须无 error | 通过 / 不通过 |  |
 | 交付口径明确 | 说明 PRD、原型冲突时停止开发并反馈 | 通过 / 不通过 |  |
@@ -43,7 +44,7 @@
 - 跨机访问未验证
 - PRD 与原型一致性检查未完成
 - 公司模板需求说明书或 UAT 测试案例缺失，或 `build-delivery-docs.js check` 未通过
-- 标注版或切图半套交付（有 `index-dev.html` 无 `dev-annotate.*`、切图缺 `@2x`、引用的 css/js 不在包内）
+- 前端交接物未作适用性判定；或判定为需要却整套/半套缺失（无 `index-dev.html`、无 `design/`、缺 `dev-annotate.*`、切图缺 `@2x`、引用的 css/js 不在包内）
 - 交付包 `finalize-delivery.js` 校验未通过
 - 工作区校验（`lint-workspace.js`）未通过
 - PRD 中需求边界不清

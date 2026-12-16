@@ -26,6 +26,8 @@
 - `templates/version-freeze.md`
 - `templates/hotline-review-package.md`
 - `templates/package-manifest.json`，生成便携交付包时
+- `methods/prototype-design/dev-annotation-delivery.md`（前端交接物判定与产物 SOP）
+- `methods/enablement-delivery/README.md`（一线培训交付物判定与增量短 deck 产出 SOP）
 - `checklists/stage-gate-check.md`
 
 按需：
@@ -50,7 +52,11 @@
 - `requirements/iterations/{iteration-id}/freeze-record.md`
 - `reviews/hotline/pending/{iteration-id}/delivery/{version}/hotline-review-package.md`
 - `reviews/hotline/pending/{iteration-id}/delivery/{version}/package-manifest.json`
+- `reviews/hotline/pending/{iteration-id}/delivery/{version}/prototype/{surface-id}/index-dev.html` 与 `dev-annotate.js/.css`，判定为需要前端交接物时
+- `reviews/hotline/pending/{iteration-id}/delivery/{version}/design/`，判定为需要前端交接物时
 - `reviews/hotline/pending/{iteration-id}/submission-record.md`
+- `enablement/increments/{iteration-id}/{version}/`（增量短 deck 与构建源），判定为适用时
+- `enablement/enablement-record.md`，判定为适用时
 
 ## 执行动作
 
@@ -62,9 +68,11 @@
 6. 生成需求和原型的不可变 releases 快照；评审包与待生效登记只能引用快照及对应 commit/tag（如有）。
 7. 更新或新增 `requirements/pending-change-register.md` 中当前迭代记录。
 8. 选择团队 Git 仓库、静态原型站点、团队文件库或便携交付包作为跨机分发方式；外部发布前取得用户授权。
-9. 基于冻结快照仅在 `delivery/{version}/` 中生成一份 `hotline-review-package.md`（Hotline 唯一业务入口）、`package-manifest.json`（完整性附件）与内部 `submission-record.md`。
-10. 仅本地冻结或尚未完成跨机访问验证时，保持 `not_submitted`；已共享并在非作者机器验证的便携包，或已验证的远端发布版本，才可设为 `hotline_reviewing`。
-11. 从 `working/` 创建同版本的需求与原型 `releases/{version}/` 快照及 `snapshot-manifest.json`，再更新 `state.md`。不允许直接冻结或交付工作稿。
+9. 判定本迭代是否需要前端交接物（尺寸标注版 + 页面切图）：**需要**则确保 `working/` 下三件套与 `design/` 四件套齐备、跑 `check-dev-annotation.js` 退出码 0，随包复制到 `delivery/{version}/` 并在评审入口声明上线剔除；**不需要**则把原因写入 `freeze-record.md` 并取得用户确认，不得只写"无 `design/`"。
+10. 判定本迭代是否需要一线培训交付物（面向一线且有可见界面/流程/规则变化）：**适用**则冻结快照生成后，从快照取图取盒，构建并在 `enablement/increments/{iteration-id}/{version}/` 产出增量短 deck，`build-enablement-deck.js` 与 `check-enablement-deck.js` 均退出码 0，结论与路径写入 `freeze-record.md` §8.1 与 `enablement/enablement-record.md`（不进入 Hotline 交付包，不改全量指引）；**不适用**则把具体原因写入 `freeze-record.md` 并取得用户确认。
+11. 基于冻结快照仅在 `delivery/{version}/` 中生成一份 `hotline-review-package.md`（Hotline 唯一业务入口）、`package-manifest.json`（完整性附件）与内部 `submission-record.md`。
+12. 仅本地冻结或尚未完成跨机访问验证时，保持 `not_submitted`；已共享并在非作者机器验证的便携包，或已验证的远端发布版本，才可设为 `hotline_reviewing`。
+13. 从 `working/` 创建同版本的需求与原型 `releases/{version}/` 快照及 `snapshot-manifest.json`，再更新 `state.md`。不允许直接冻结或交付工作稿。
 
 ## 门禁
 

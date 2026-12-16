@@ -5,7 +5,7 @@ description: 将需求整理、补全或修订为可开发、可测试的 PRD。
 
 # PRD 规范化与编写
 
-执行前先定位 `{resources_root}`：从本 Skill 目录向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录，即为 `{suite_root}`（`{resources_root}` 取该目录下实际存在的 `shared/`：扁平安装形态即 `{suite_root}/shared`，带 `skills/` 层的分发包为 `{suite_root}/skills/shared`）；完整解析契约见 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md`。以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+执行前先定位 `{resources_root}`：从本 Skill 目录向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录，即为 `{suite_root}`（`{resources_root}` 取该目录下实际存在的 `shared/`：扁平安装形态即 `{suite_root}/shared`，带 `skills/` 层的分发包为 `{suite_root}/skills/shared`）；完整解析契约见 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md`。以下资源均从 `{resources_root}/` 读取。
 
 ## 贯穿约束：单一版本快照
 
@@ -19,7 +19,7 @@ PRD 是**当前版本生效规格的快照**，是开发/测试的当前依据�
 
 ## 核心步骤
 
-1. 读取迭代分析和事实上下文（如存在）、`../shared/methods/prd-writing/README.md`、适用端侧/流程/权限/数据规则方法及 PRD 模板。
+1. 读取迭代分析和事实上下文（如存在）、`{resources_root}/methods/prd-writing/README.md`、适用端侧/流程/权限/数据规则方法及 PRD 模板。
    - 完成条件：已选择与目标端匹配的方法，未加载无关细节。
 2. 导入 PRD 时保留原意；新增内容在确认前标为建议、假设或开放问题。
    - 完成条件：格式修订与业务变更可以区分和追溯；导入旧 PRD 时，其正文中的历次修订痕迹按「单一版本快照」迁移到 `change-log.md`，不随正文带入。

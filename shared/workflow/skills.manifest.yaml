@@ -1,5 +1,5 @@
 manifest_version: 1
-updated: 2026-12-14
+updated: 2026-12-16
 
 path_base: manifest_dir
 
@@ -33,7 +33,7 @@ skills:
     required: true
     local_path: product-design-orchestrator
     repo: local-skill-suite
-    version: 0.14
+    version: 0.16
     used_in: [stage-1, stage-2, stage-3, stage-4, stage-5, stage-6]
     purpose: 路由 PM 请求、盘点已有产物，并选择最小必要能力。
 
@@ -125,9 +125,9 @@ skills:
     required: true
     local_path: version-freeze-review-package
     repo: local-skill-suite
-    version: 0.14
+    version: 0.16
     used_in: [stage-4]
-    purpose: 创建不可变发布快照和 Hotline 评审交付包；冻结前须通过 `lint-workspace.js` 工作区校验门禁。
+    purpose: 创建不可变发布快照和 Hotline 评审交付包；冻结前须通过 `lint-workspace.js` 工作区校验门禁，并判定一线培训交付物（增量短 deck）与前端交接物。
 
   review-feedback-triage:
     required: true
@@ -150,6 +150,15 @@ skills:
     required: true
     local_path: product-fact-source-maintain
     repo: local-skill-suite
-    version: 0.13
+    version: 0.14
     used_in: [stage-6]
-    purpose: 将已生效变化回写至事实源和基线原型。
+    purpose: 将已生效变化回写至事实源和基线原型；适用迭代上线时滚动累积全量操作指引。
+
+  enablement-delivery:
+    required: true
+    local_path: enablement-delivery
+    repo: local-skill-suite
+    version: 0.3
+    used_in: [stage-4, stage-6]
+    purpose: 面向一线人员的增量短 deck（阶段 4 冻结时，从冻结快照取图）与累积全量操作指引（阶段 6 上线时滚动）交付；判定与产物记录落 freeze-record.md §8.1 与 enablement/enablement-record.md。
+    lifecycle: stable

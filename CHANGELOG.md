@@ -7,6 +7,83 @@
 
 > 尚未发布的变更集中在此处。发布时把 "Unreleased" 标题替换为版本号 + 日期，并新增新的 Unreleased 段。
 
+## [v0.22.0] - 2026-12-16
+
+> 配套 git tag: `v0.22.0`。
+> 配套 GitHub Release: [v0.22.0](https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.22.0)。
+>
+> v0.19 – v0.22 同日落地（2026-12-16），合并为一次推送；v0.19 / v0.20 / v0.21 无独立 tag，其变更完整记录在下方各段。
+
+### Changed
+
+- `enablement-delivery/references/content-template.md`：禁写清单新增第 4 条「编制说明与来源」——版本来源、并入全量指引、完整步骤以全量指引为准等只进 `enablement-record.md`，页面一律不出现；一览表写页码不加「本稿」前缀。
+- `shared/tools/check-enablement-deck.js`：默认 `--forbidden-re` 追加 `快照` / `本稿` / `并入全量`。
+- `enablement-delivery/SKILL.md` 硬红线、`shared/methods/enablement-delivery/README.md` §5、`shared/tools/README.md` 同步禁写项。
+- `shared/tools/validate-skill-suite.js` 补对应防回退断言。
+- `SUITE-MANIFEST.yaml` / `shared/workflow/workflow.manifest.yaml` `0.21` → `0.22`；`skills.manifest.yaml` 中 `enablement-delivery` `0.2` → `0.3`。
+
+### Notes
+
+- 实战验证（xez-mini-program / 2026-11-manager-connect）：删尾页编制说明与 P02 尾注、一览表 5 处去「本稿」前缀后重建 `LEFTOVER|0`，`check-enablement-deck.js` 17 项全 PASS；wisdom 23 页旧稿未误伤。
+
+## [v0.21.0] - 2026-12-16
+
+> 无独立 git tag（与 v0.22.0 同日合并推送）。
+
+### Changed
+
+- **培训稿件书写范围收窄为「只写三件事：功能、操作路径、注意要点」**：
+  - `enablement-delivery/references/content-template.md` §1 新增硬约束 + 三类禁写清单（设计细节 / 技术细节 / 与操作者无关的描述）+ 4 组改写对照；`references/annotation-spec.md` 的 `desc` 契约补正反例；`enablement-delivery/SKILL.md` 硬红线首条；`shared/methods/enablement-delivery/README.md` §5 与 §8 禁止项。
+  - `shared/tools/check-enablement-deck.js`：新增 `--forbidden-re`（默认正则 `\d+\s*px|缓存|实时获取|接口|字段|渲染|组件|埋点|占位`，传空串关闭），单独一行断言「不含设计/技术细节表述」；默认检查项 16 → 17。用 regex 而非简单子串，避免「活动效果」误伤「动效」。
+  - `shared/tools/validate-skill-suite.js` 新增 3 组防回退断言。
+- `SUITE-MANIFEST.yaml` / `shared/workflow/workflow.manifest.yaml` `0.20` → `0.21`；`enablement-delivery` `0.1` → `0.2`。
+
+### Notes
+
+- 实战验证：xez 稿件全部 `desc` 与 `tpl.html` 改写后重建 `LEFTOVER|0`、check 17 项全 PASS；注入违规文案的副本反向验证被拦（exit 1）；wisdom 23 页旧稿用新默认仍 17/0 通过。
+
+## [v0.20.0] - 2026-12-16
+
+> 无独立 git tag（与 v0.22.0 同日合并推送）。
+
+### Added
+
+- **新增 Skill `enablement-delivery`（第 16 个）**：面向一线人员（客户经理 / 柜员 / 运营）的操作指引与增量宣导短 deck 交付。
+  - `enablement-delivery/SKILL.md`（流程契约：适用性判定 / 两触发点 / 两形态 / 红线）+ `agents/openai.yaml` + `references/{deck-design-system.css, annotation-spec.md, content-template.md}` + `assets/deck-skeleton.html`。
+  - `shared/methods/enablement-delivery/README.md`（SOP §1–§9）、`shared/templates/enablement-record.md`（台账模板）。
+  - `shared/tools/capture-enablement-shots.js`（CDP 取图 + 取盒）→ `build-enablement-deck.js`（`{{IMG|ANNO|LEG:key}}` 注入 + 残留断言）→ `check-enablement-deck.js`（页码 / 溢出 / 裁切 / 越界 / `__DECK` / 标注落盒 / 禁项）。三工具均零第三方依赖、无绝对路径。
+- **一线培训交付物「强制显式判定」**：仅「面向一线 + 有一线可见的界面/流程/规则变化」同时满足才判适用；两形态并行、两触发点分开——增量短 deck 在阶段 4 冻结入口（落 `enablement/increments/{iteration-id}/{version}/`），累积全量操作指引在阶段 6 上线生效时滚动（落项目根 `enablement/`）。两产物都不进 Hotline 交付包、不改 `package-manifest.json`；唯一记录点 `enablement/enablement-record.md`；判定落 `freeze-record.md` §8.1。不适用须写具体原因并经用户确认。**存量迭代（0.20 前已冻结）豁免。**
+
+### Changed
+
+- 门禁与阶段卡：`shared/checklists/stage-gate-check.md` 阶段 4 加「一线培训交付物适用性（增量短 deck）」、阶段 6 加「一线培训交付物（上线全量指引）」；`shared/templates/version-freeze.md` 加门禁行 + §8.1 判定表；`version-freeze-review-package/SKILL.md` 步骤 1 加培训门禁、步骤 3 加培训交付边界；`stage-4` 卡必读/输出 + 新第 10 步；`stage-6` 卡触发/必读/输出 + 第 9 步；`product-fact-source-maintain/SKILL.md` 加第 5 步；`shared/product-fact-source-workflow/maintain-product-fact-source.md` 加第 13 步；`product-design-orchestrator/SKILL.md` 路由表 + 最小路径 + 文末判定；`shared/methods/hotline-review-package/README.md` 动作 9.1 与禁止项。
+- 清单与索引：`SUITE-MANIFEST.yaml`（skills +1）、`shared/workflow/skills.manifest.yaml`（新条目 + orchestrator `0.16` / version-freeze `0.16` / maintain `0.14`）、`shared/workflow/workflow.manifest.yaml`（stage-4/6 补 outputs/methods/skills/templates）、`shared/methods/README.md`、`shared/templates/README.md`、`shared/tools/README.md`、`产品设计专业Skill目录.md`（15 → 16）。
+- `shared/tools/validate-skill-suite.js`：新增培训链 token / requireFile / 门禁断言（防回退）。
+- **Skill 资源引用统一为 `{resources_root}/...`**：16 个 `SKILL.md` 的 `../shared/` 全部替换（sync-spec-text 规则，34 处）；`validate-skill-suite.js` 禁止 `` `../ `` 复活；`workflow.manifest.yaml` 阶段 `skills` 清单与 `skills.manifest.yaml` 的 `used_in` 双向一致（含 required:false / experimental 可选技能），校验脚本会拦漂移。
+- 0.20 收口补漏：`prototype-iteration-hardening/SKILL.md` 补阶段 4 两项强制判定；`freeze-flat.js --write-freeze-record` 骨架重排为 §1 / §7 / §8（5 行门禁）/ §8.1 / §8.2；`version-freeze.md` 模板补「前端交接物适用性」行与 §8.2 判定区；`delivery-doc-compiler` 的 `../methods/` 修正为 `{resources_root}/methods/`；阶段 4/6 卡与编排器措辞统一为「判定为适用」；`validate-skill-suite.js` 新增 4 组断言（冻结模板 / 骨架 / 提效技能 token、SKILL.md 禁 `../`、workflow 阶段 skills 与 used_in 双向一致）。
+
+### Notes
+
+- 实战验证：三工具 `node --check` 通过；wisdom 现网 23 页全量指引跑 `check-enablement-deck.js` 16 项全 PASS（含 104 处标注落盒）；xez 增量短 deck 10 页 capture 8 项 OK、build `LEFTOVER|0`、check 16/16。
+- 已知：`build-enablement-deck.js` 无 256 色量化，体积约为 Python 量化版的 2 倍（已写入 SOP §7 备注）；`WORKFLOW-V0.4-DESIGN.md` §8 Skill 表为历史文档（缺 4 个技能），未更新，权威清单以 `skills.manifest.yaml` 为准。
+
+## [v0.19.0] - 2026-12-16
+
+> 无独立 git tag（与 v0.22.0 同日合并推送）。
+
+### Changed
+
+- **前端交接物（标注版 + 切图）改为「强制显式判定」**：原触发条件写成「迭代存在 `working/design/` 或 `index-dev.html` 时」，产物不存在则规则自我失效。判定触发点锚**用户提出冻结 / 生成交付包 / 出评审包**（阶段 4 冻结入口），与生成快照同一次执行。
+  - `shared/checklists/stage-gate-check.md` §6 硬门禁新增「前端交接物适用性」行；`version-freeze-review-package/SKILL.md` 标注门禁与交付均改判定式、去 `--require-design` 补 `--no-design`；`shared/methods/hotline-review-package/README.md` 路径树注释 / 动作 8 / 完成门禁改判定式；`shared/checklists/hotline-review-readiness-check.md` 必查项新增「前端交接物已判定」，阻塞标准扩为「未判定；或判定为需要却整套/半套缺失」；`stage-4` 卡必读加 `dev-annotation-delivery.md`、插入新第 9 步；`stage-3` 卡按需读取点名 SOP + 门禁复述提一句；`shared/methods/prototype-design/dev-annotation-delivery.md` §1 触发条件改判定式；`product-design-orchestrator/SKILL.md` 路由表新增「前端交接 / 尺寸标注 / 页面切图」行。
+  - 需要 → `working/` 下三件套 + `design/` 四件套齐备、`check-dev-annotation.js` 退出码 0，随包进 `delivery/{version}/`；不需要 → `freeze-record.md` 写「不适用 + 原因 + 用户确认」，只写「无 `design/`」不算判定。**存量迭代（2026-12-16 前已冻结）豁免。**
+- **`shared/tools/finalize-delivery.js` 默认校验 `design/`**：`REQUIRE_DESIGN = !NO_DESIGN`；`--no-design` 显式豁免；`--require-design` 保留为兼容别名并与 `--no-design` 互斥（exit 2）；默认缺 `design/` → exit 1 并点名；传 `--no-design` 但包内实际有 `design/` → 矛盾错误 exit 1；输出模式行打印「切图校验：要求 design/ / 已豁免」。`shared/tools/README.md` 与 `freeze-flat.js` 提示语同步。
+- `SUITE-MANIFEST.yaml` / `shared/workflow/workflow.manifest.yaml` `0.18` → `0.19`。
+
+### Notes
+
+- 反向验证：xez `delivery/v1.0`（13 文件、无 `design/`）默认 `--check` exit 1、`--no-design` exit 0、两者同传 exit 2；最小样例带合法 `design/` 默认 exit 0，带 `design/` 却 `--no-design` exit 1。
+- 已知限制：`--no-design` 豁免目前只靠 `freeze-record.md` 人工一致，工具不读记录。
+
 ## [v0.18.0] - 2026-12-14
 
 > 配套 git tag: `v0.18.0`。

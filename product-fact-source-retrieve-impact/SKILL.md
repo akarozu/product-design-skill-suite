@@ -5,11 +5,11 @@ description: 检索已确认的产品现状，并判断需求或变更的直接�
 
 # 事实检索与影响判断
 
-执行前先定位 `{resources_root}`：从本 Skill 目录向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录，即为 `{suite_root}`（`{resources_root}` 取该目录下实际存在的 `shared/`：扁平安装形态即 `{suite_root}/shared`，带 `skills/` 层的分发包为 `{suite_root}/skills/shared`）；完整解析契约见 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md`。以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+执行前先定位 `{resources_root}`：从本 Skill 目录向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录，即为 `{suite_root}`（`{resources_root}` 取该目录下实际存在的 `shared/`：扁平安装形态即 `{suite_root}/shared`，带 `skills/` 层的分发包为 `{suite_root}/skills/shared`）；完整解析契约见 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md`。以下资源均从 `{resources_root}/` 读取。
 
 ## 核心步骤
 
-1. 读取 `../shared/product-fact-source-workflow/retrieve-and-impact-analysis.md`、`../shared/methods/domain-modeling.md`、目标工作区的索引、术语表、领域模型及相关对象卡。事实源为空、未命中或覆盖不足时，先按 SOP 发起“迭代驱动渐进建设”：从本次需求推导最小对象集，自动检索工作区证据，再只引导用户补充阻塞事实。
+1. 读取 `{resources_root}/product-fact-source-workflow/retrieve-and-impact-analysis.md`、`{resources_root}/methods/domain-modeling.md`、目标工作区的索引、术语表、领域模型及相关对象卡。事实源为空、未命中或覆盖不足时，先按 SOP 发起“迭代驱动渐进建设”：从本次需求推导最小对象集，自动检索工作区证据，再只引导用户补充阻塞事实。
    - 完成条件：检索范围覆盖需求涉及的对象及相邻模块。
 2. 建立或更新 `product-fact-context.md`，为每项结论引用来源路径，并区分当前事实、待生效依赖、候选事实、事实缺口和冲突；记录本次覆盖等级、已检索材料、候选包与主动引导结论。
    - 完成条件：后续分析可追溯每个现状判断，且没有把缺口当成事实。

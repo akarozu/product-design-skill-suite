@@ -5,11 +5,11 @@ description: 为需求和原型决定可复用的 UI 页面、组件、交互、
 
 # UI 方案与模式决策
 
-执行前先定位 `{resources_root}`：从本 Skill 目录向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录，即为 `{suite_root}`（`{resources_root}` 取该目录下实际存在的 `shared/`：扁平安装形态即 `{suite_root}/shared`，带 `skills/` 层的分发包为 `{suite_root}/skills/shared`）；完整解析契约见 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md`。以下 `../shared/` 资源均从 `{resources_root}/` 读取。
+执行前先定位 `{resources_root}`：从本 Skill 目录向上查找包含 `shared/workflow/skills.manifest.yaml` 的目录，即为 `{suite_root}`（`{resources_root}` 取该目录下实际存在的 `shared/`：扁平安装形态即 `{suite_root}/shared`，带 `skills/` 层的分发包为 `{suite_root}/skills/shared`）；完整解析契约见 `{resources_root}/workflow/SUITE-RESOURCE-RESOLUTION.md`。以下资源均从 `{resources_root}/` 读取。
 
 ## 核心步骤
 
-1. 读取 `../shared/methods/prototype-design/design-capability-workflow.md`、UI 方案模板及项目中的基线原型、设计令牌和既有模式决策。
+1. 读取 `{resources_root}/methods/prototype-design/design-capability-workflow.md`、UI 方案模板及项目中的基线原型、设计令牌和既有模式决策。
    - 完成条件：已判断系统是否拥有已生效的基线原型和 UI 规则。
 2. 新系统先生成 `ui-design-proposal.md`：给出一个推荐方向、低保真核心界面结构（或标注清楚的可点击结构稿）、初始页面/交互/状态策略，以及至多三个会实质影响体验、成本、跨端职责或品牌的选择。
    - 完成条件：产品经理已确认方向后，才建立最小 UI 系统规则并交给原型构建。

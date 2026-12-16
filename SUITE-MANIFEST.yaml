@@ -1,6 +1,6 @@
 name: product-design-skill-suite
-version: 0.18
-updated: 2026-12-14
+version: 0.22
+updated: 2026-12-16
 authority: 可复用产品设计工作流物料的唯一权威来源。
 entry_skill: product-design-orchestrator
 first_use_guide: product-design-orchestrator/references/first-use-guide.md
@@ -21,6 +21,7 @@ skills:
   - version-freeze-review-package
   - review-feedback-triage
   - prototype-iteration-hardening
+  - enablement-delivery
 shared_resources:
   workflow: shared/workflow/
   stage_cards: shared/stage-cards/

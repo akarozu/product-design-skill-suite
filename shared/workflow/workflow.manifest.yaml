@@ -1,6 +1,6 @@
 name: product-design-agent-workflow
-version: 0.18
-updated: 2026-12-14
+version: 0.22
+updated: 2026-12-16
 language: zh-CN
 canonical_terms:
   fact_source_zh: 产品事实源
@@ -117,6 +117,7 @@ stages:
     skills:
       - product-design-orchestrator
       - requirement-intake
+      - product-fact-source-build
     templates:
       - templates/iteration-state.md
       - templates/iteration-readme.md
@@ -158,6 +159,7 @@ stages:
       - product-design-orchestrator
       - product-fact-source-retrieve-impact
       - product-requirement-analysis
+      - exploration-prototype
     gate: 分析与影响门禁
     checklists:
       - checklists/stage-gate-check.md
@@ -212,6 +214,7 @@ stages:
       - exploration-prototype
       - html-prototype-builder
       - delivery-doc-compiler
+      - prototype-iteration-hardening
     gate: 规格与原型完整性门禁
     checklists:
       - checklists/stage-gate-check.md
@@ -243,21 +246,27 @@ stages:
       - reviews/hotline/pending/{iteration-id}/delivery/{version}/hotline-review-package.md
       - reviews/hotline/pending/{iteration-id}/delivery/{version}/package-manifest.json
       - reviews/hotline/pending/{iteration-id}/submission-record.md
+      - enablement/increments/{iteration-id}/{version}/
+      - enablement/enablement-record.md
       - requirements/pending-change-register.md
     methods:
       - methods/consistency-check/README.md
       - methods/version-management/README.md
       - methods/hotline-review-package/README.md
+      - methods/enablement-delivery/README.md
     skills:
       - product-design-orchestrator
       - prd-prototype-consistency
       - version-freeze-review-package
+      - prototype-iteration-hardening
+      - enablement-delivery
     templates:
       - templates/consistency-check.md
       - templates/version-freeze.md
       - templates/hotline-review-package.md
       - templates/package-manifest.json
       - templates/submission-record.md
+      - templates/enablement-record.md
     checklists:
       - checklists/stage-gate-check.md
       - checklists/prd-prototype-consistency-check.md
@@ -321,15 +330,21 @@ stages:
       - product-fact-source/**/*.md
       - product-prototypes/baseline/
       - product-prototypes/baseline/prototype-map.md
+      - enablement/{产品线操作指引}.html
+      - enablement/enablement-record.md
       - requirements/pending-change-register.md
     methods:
       - methods/product-fact-maintenance/README.md
       - product-fact-source-workflow/maintain-product-fact-source.md
+      - methods/enablement-delivery/README.md
     skills:
       - product-design-orchestrator
       - product-fact-source-maintain
+      - enablement-delivery
+      - product-fact-source-build
     templates:
       - templates/product-fact-update-record.md
+      - templates/enablement-record.md
     checklists:
       - checklists/stage-gate-check.md
       - checklists/product-fact-quality-check.md

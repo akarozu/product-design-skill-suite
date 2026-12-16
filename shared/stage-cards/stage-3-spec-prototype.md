@@ -36,6 +36,7 @@
 - `methods/prd-writing/README.md`
 - `methods/prd-writing/` 下按场景选择的专题文件
 - `methods/prototype-design/`
+- `methods/prototype-design/dev-annotation-delivery.md`（需向前端交尺寸标注版与切图时）
 - `product-prototypes/baseline/prototype-map.md`
 - `ui-system/`
 - `product-ui-system`，按 `skills.manifest.yaml` 解析本地 Skill 路径
@@ -75,6 +76,8 @@
 ## 门禁
 
 按 `checklists/stage-gate-check.md` 的阶段 3 检查；PRD、原型与两份交付文档质量分别按对应专项 checklist 检查（交付文档用 `checklists/delivery-docs-check.md`）。
+
+复述阶段 3 结论时，一并说明本迭代前端交接物（尺寸标注版 + 页面切图）是否已判定：已判定为需要但尚未产出的，按 `methods/prototype-design/dev-annotation-delivery.md` 在 `working/` 下补齐并跑 `check-dev-annotation.js` 到退出码 0 后再冻结；未判定的不得声称阶段 3 已完成，最终判定结论由阶段 4 冻结入口写入 `freeze-record.md`。
 
 ## 下一阶段
 
