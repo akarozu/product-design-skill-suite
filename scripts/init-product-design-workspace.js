@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 function fail(message) {
   process.stderr.write(`Error: ${message}\n`);
@@ -95,6 +96,24 @@ try {
   write('product-fact-source/fact-source-log.md', '# 产品事实源维护日志\n\n| 时间 | 动作 | 对象 | 依据 | 说明 |\n|---|---|---|---|---|\n');
   write('product-fact-source/source-inventory/source-materials.md', '# 源资料清单\n\n| 来源 | 类型 | 时间 | 可确认范围 | 备注 |\n|---|---|---|---|---|\n');
   write('product-prototypes/baseline/prototype-map.md', '# 基线原型覆盖清单\n\n当前尚无基线原型。只有已生效变更可以回写到此目录。\n');
+  const baselineDir = path.join(target, 'product-prototypes/baseline');
+  const baselineFiles = {};
+  function collectBaseline(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const abs = path.join(dir, entry.name);
+      if (entry.isDirectory()) collectBaseline(abs);
+      else if (entry.isFile()) {
+        baselineFiles[path.relative(baselineDir, abs).split(path.sep).join('/')] = crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex');
+      }
+    }
+  }
+  collectBaseline(baselineDir);
+  write('product-prototypes/baseline/.baseline-lock.json', `${JSON.stringify({
+    schema_version: 1,
+    created_at: new Date().toISOString(),
+    note: '初始化工作区时生成的基线指纹；迭代生效前 baseline/ 只读，阶段 6 回写后用 check-prototype-boundary.js --refresh 刷新。',
+    files: baselineFiles,
+  }, null, 2)}\n`);
   write('ui-system/README.md', '# 项目 UI 系统\n\n当前尚无已确认的 UI 规则。本目录保持为空是预期状态，不预建无依据的规则表。\n\n新系统首次进入原型设计时，先由 `product-ui-system` 生成并确认 UI 方向方案卡（`ui-design-proposal.md`）；既有系统可在一次迭代中从已生效证据提炼最小规范集。确认后按下列文件建立规则，模板见套件 `{resources_root}/workspace-template/ui-system/`：\n\n| 文件 | 内容 | 规则前缀 |\n|---|---|---|\n| `design-tokens.md` | 颜色、语义色、圆角、排版、尺寸间距、阴影 | `UIS-TOKEN-nn` |\n| `page-patterns.md` | 页面骨架与区域划分 | `UIS-PAGE-nn` |\n| `component-patterns.md` | 可复用组件形态与用法 | `UIS-COMP-nn` |\n| `interaction-patterns.md` | 交互模式与反馈状态 | `UIS-INT-nn` |\n| `prototype-rules.md` | 原型实现与验证约定 | `UIS-PROTO-nn` |\n| `change-log.md` | 本目录变更记录与规则计数 | — |\n\n规则 ID 为 `UIS-{类型}-{序号}`，须作为定义行首列并保留「依据」「状态」两列；状态取值 `已生效` / `待确认` / `待补充` / `deprecated`。增删改后运行 `node {resources_root}/tools/lint-ui-system.js {project_root}` 校验。\n\n## 与 `product-fact-source/ui-patterns/` 的边界\n\n两个目录都涉及"页面模式/组件模式/交互模式"，但回答的问题不同，不得互相替代或混写：\n\n| 判断 | 去向 | 判据 |\n|---|---|---|\n| 描述"当前系统现在是什么" | `product-fact-source/ui-patterns/`（事实层，`UIP-*`） | 有可追溯来源与确认依据，纳入影响分析检索 |\n| 约束"后续实现该怎么做" | 本目录 `ui-system/`（规范层，`UIS-*`） | 已确认生效、对后续原型有约束力 |\n\n`ui-patterns/` 的模式卡（`UIP-*`）是本目录规则的**事实依据**：从现状抽取的模式在 UI 方向确认后，才提炼为 tokens、页面/组件/交互模式与原型规则写到这里；模式卡不因被引用而搬离事实源。\n');
 
   copy(path.join(resourceRoot, 'workspace-template/product-fact-source/naming-conventions.md'), path.join(target, 'product-fact-source/naming-conventions.md'));

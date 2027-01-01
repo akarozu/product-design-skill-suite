@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 /**
- * lint-workspace.js —— 工作区校验唯一入口（两层 lint 总调度）
+ * lint-workspace.js —— 工作区校验唯一入口（三层校验总调度）
  *
- * 为什么存在：事实层与规范层分属两个校验脚本，冻结/交付前若靠人记，就会漏跑其中一层。
- * 本脚本**不重复实现任何校验逻辑**，只按顺序调用同目录下的两个脚本、透传输出、汇总结论，
+ * 为什么存在：事实层、规范层与原型边界分属三个校验脚本，冻结/交付前若靠人记，就会漏跑其中一层。
+ * 本脚本**不重复实现任何校验逻辑**，只按顺序调用同目录下的三个脚本、透传输出、汇总结论，
  * 让「一次调用 = 一个结论 = 一个退出码」。
  *
  * 用法：
  *   node lint-workspace.js <项目工作区路径>
  *   node lint-workspace.js --workspace <项目工作区路径>
- *   node lint-workspace.js --only fact|ui <项目工作区路径>   # 只跑其中一层（排障用）
+ *   node lint-workspace.js --only fact|ui|prototype <项目工作区路径>   # 只跑其中一层（排障用）
  *   node lint-workspace.js --help
  *
  * 退出码：
- *   0  两层均通过（含「规范层尚未建立」这一合法状态）
+ *   0  三层均通过（含「规范层尚未建立」这一合法状态）
  *   1  任一层存在 error → 不得冻结/交付，先修复
- *   2  参数或工作区路径有误（含两层都不适用——通常是路径给错）
+ *   2  参数或工作区路径有误（含事实层不适用——通常是路径给错）
  */
 
 const fs = require("fs");
@@ -37,6 +37,13 @@ const CHECKS = [
     target: "ui-system",
     scope: "UIS 规则命名、唯一性、状态取值与计数一致",
   },
+  {
+    key: "prototype",
+    label: "原型边界",
+    script: "check-prototype-boundary.js",
+    target: "product-prototypes",
+    scope: "基线只读指纹与未生效迭代原型路径声明",
+  },
 ];
 
 function usage() {
@@ -44,7 +51,7 @@ function usage() {
   console.log("      node lint-workspace.js --workspace <项目工作区路径>");
   console.log("      node lint-workspace.js --only fact|ui <项目工作区路径>");
   console.log("");
-  console.log("依次运行事实层与规范层 lint，汇总结论与退出码：");
+  console.log("依次运行事实层、规范层 lint 与原型边界校验，汇总结论与退出码：");
   console.log("  0 = 通过（含规范层未建立）；1 = 存在 error；2 = 参数或路径有误");
 }
 
@@ -71,8 +78,8 @@ function parseArgs(args) {
     if (!arg.startsWith("-")) rest.push(arg);
   }
 
-  if (only && !["fact", "ui"].includes(only)) {
-    console.error(`未知的 --only 取值："${only}"；应为 fact 或 ui。`);
+  if (only && !["fact", "ui", "prototype"].includes(only)) {
+    console.error(`未知的 --only 取值："${only}"；应为 fact、ui 或 prototype。`);
     process.exit(2);
   }
 
@@ -164,5 +171,5 @@ if (skipped.length > 0) {
   process.exit(0);
 }
 
-console.log(`结论：通过（${only ? "已选层" : "两层"}均无 error）→ 可继续冻结/交付。`);
+console.log(`结论：通过（${only ? "已选层" : "三层"}均无 error）→ 可继续冻结/交付。`);
 process.exit(0);

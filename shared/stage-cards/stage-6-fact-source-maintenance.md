@@ -53,7 +53,7 @@
 2. 根据待回写清单定位需新增、修改、废弃或更正的对象。
 3. 更新对象文件、索引和引用关系。
 4. 废弃内容标记为 `deprecated` 并说明原因。
-5. 按需回写基线原型和覆盖清单。
+5. 按需回写基线原型和覆盖清单，回写后运行 `node {resources_root}/tools/check-prototype-boundary.js <项目工作区路径> --refresh` 刷新基线指纹（此阶段是唯一允许改写 `product-prototypes/baseline/` 的环节）。
 6. 将当前迭代在 `pending-change-register.md` 中更新为 `effective`，并标记依赖它的后续迭代需重检。
 7. 生成 `product-fact-update-record.md`。
 8. 更新 `state.md`。

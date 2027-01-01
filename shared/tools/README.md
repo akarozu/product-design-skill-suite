@@ -12,7 +12,7 @@
 
 | 工具 | 作用 | 使用方式 |
 |---|---|---|
-| `lint-workspace.js` | **工作区校验唯一入口**：依次调用下面两层 lint，透传输出并汇总结论与退出码（0 通过 / 1 存在 error / 2 路径或参数有误）；冻结前必跑 | `node {resources_root}/tools/lint-workspace.js {项目工作区路径}`（排障时可加 `--only fact\|ui`） |
+| `lint-workspace.js` | **工作区校验唯一入口**：依次调用事实层 lint、规范层 lint 与原型边界校验，透传输出并汇总结论与退出码（0 通过 / 1 存在 error / 2 路径或参数有误）；冻结前必跑 | `node {resources_root}/tools/lint-workspace.js {项目工作区路径}`（排障时可加 `--only fact\|ui\|prototype`） |
 | `lint-product-fact-source.js` | 检查产品事实源 Markdown 链接、事实卡元信息、主体事实混层风险（通常由 `lint-workspace.js` 调度，不单独记命令） | `node {resources_root}/tools/lint-product-fact-source.js {项目工作区路径}` |
 | `lint-ui-system.js` | 检查项目 `ui-system/`（规范层）：规则 ID 前缀与文件对应、全局唯一、状态取值合法、依据列非空、README 与 `change-log.md` 计数与文件实际一致 | `node {resources_root}/tools/lint-ui-system.js {项目工作区路径}` |
 | `validate-skill-suite.js` | 检查 Skill 清单、版本、入口元数据、资源定位判据、UI 规范层契约与构建包完整性 | `node {resources_root}/tools/validate-skill-suite.js` |
@@ -27,6 +27,7 @@
 | `check-enablement-deck.js` | **培训 Deck 无头自检**：页数/页码连续、逐页无溢出、格子无裁切、块不越界、初始态与 `__DECK` 探针、编号标注有数字且落在所属图片框内、禁项（`{{`、`--forbidden` 词，以及默认正则拦截的设计/技术细节词 `数字+px`/`缓存`/`实时获取`/`接口`/`字段`/`渲染`/`组件`/`埋点`/`占位`/`快照`/`本稿`/`并入全量`，可用 `--forbidden-re` 覆盖）。退出码 0 通过 / 1 不符 / 2 环境错误；用于阶段 4 增量短 deck 与阶段 6 全量指引的交付门禁 | `node {resources_root}/tools/check-enablement-deck.js <deck.html> [--port 9460] [--total N] [--text-limit 950] [--appendix-from N] [--forbidden "词1,词2"] [--forbidden-re "re1,re2"] [--quiet]` |
 | `create-freeze-snapshot.js` | 从 `working/` 创建不可覆盖的需求与原型快照，并生成 SHA-256 清单 | `node {resources_root}/tools/create-freeze-snapshot.js {iteration目录} {prototype迭代目录} {version}` |
 | `freeze-flat.js` | 平铺布局版本冻结 + 交付包生成（需求 md 直放迭代根、原型 mobile/admin 直放原型迭代根时用；一条命令完成快照 → 交付包 → 评审入口骨架 → 交付校验，支持子迭代合并与 xlsx/docx 交付文档） | `node {resources_root}/tools/freeze-flat.js --iteration <需求迭代目录> --prototype <原型迭代目录|-> --version vX.Y --delivery <delivery根> [--req-id x] [--req-name x] [--extra-prds 'a.md,b.md'] [--extra-proto <子迭代原型目录>] [--extra-docs 'uat-test-cases.xlsx,business-requirement-doc.docx'] [--write-freeze-record] [--dry-run|--apply]` |
+| `check-prototype-boundary.js` | **原型边界门禁**：比对 `baseline/.baseline-lock.json` 指纹（新增/删除/改动即退出码 1）并校验未生效迭代的 PRD/原型 README 是否把「原型路径」误指 `baseline/`；`--init` 在迭代开工前建指纹（已有指纹拒绝覆盖），`--refresh` 仅用于阶段 6 生效回写后刷新。无指纹时仅做路径声明检查并输出 INFO（兼容存量工作区）；通常由 `lint-workspace.js` 调度 | `node {resources_root}/tools/check-prototype-boundary.js <工作区路径> [--init\|--refresh] [--quiet]` |
 | `patch-template.js` | 通用补丁脚本模板（防 Edit 竞态）：统一锚点替换/追加、`node --check` 前置、锚点计数校验、干跑打印原文核对、apply 后 grep 复核、换行适配 | `node {resources_root}/tools/patch-template.js [--root <目录>] [--apply]`（改文件顶部 `CONFIG` 的 `files`/`patches` 即可，无需改逻辑；`patches[].mode` 支持 `replace`（默认）与 `append`——`append` 保留锚点并在其后追加内容，适用于给事实源表格/清单尾部加行） |
 | `sync-spec-text.js` | **跨文件机械同步**：一条替换规则广播到一个文件集（改名、部门、规则口径批量落地）。规则外置为 JSON、支持 literal/regex、`expectBefore` 断言影响面、`skip` 声明"刻意保留的历史原文"并断言其数量；干跑只报影响面不写盘，`--verify` 把"改干净了"变成可判定门禁（幂等，可反复跑） | `node {resources_root}/tools/sync-spec-text.js <rules.json> [--apply\|--verify] [--root <目录>] [--only R1,R3]`（规则契约见脚本头部注释） |
 
@@ -46,7 +47,9 @@
 
 `lint-ui-system.js` 同样不读取套件数据，必须显式传入项目工作区路径；如只需指定规范目录，可使用 `--ui-root {ui-system 路径}`。`ui-system/` 不存在、或已建立但尚未登记任何规则时，输出提示并以 0 退出——「尚无规范」是合法状态，不作为失败；只有在登记了规则后出现 ID 重复/前缀不符/状态非法/计数漂移才报错。
 
-`lint-workspace.js` 不重复实现任何校验逻辑，只按顺序调用同目录的两个分层脚本——分层脚本的判据仍是唯一真相源。它把「未找到 `product-fact-source/`」视为路径错误并以 2 退出（fail-closed：正式工作区必有事实源），而「`ui-system/` 尚未建立」按合法状态放行：两类"缺失"语义不同，不要混同。
+`lint-workspace.js` 不重复实现任何校验逻辑，只按顺序调用同目录的三个校验脚本——分层脚本的判据仍是唯一真相源。它把「未找到 `product-fact-source/`」视为路径错误并以 2 退出（fail-closed：正式工作区必有事实源），而「`ui-system/` 尚未建立」按合法状态放行：两类"缺失"语义不同，不要混同。
+
+`check-prototype-boundary.js` 把「未确认生效的迭代原型不得回写 `baseline/`」变成可判定门禁：新工作区由 `init-product-design-workspace.js` 自动生成 `.baseline-lock.json`，存量工作区在阶段 2 开工前运行 `--init` 补建。阶段 2/3 与冻结前由 `lint-workspace.js` 自动比对指纹和路径声明；基线漂移或路径误指一律退出码 1，**「已备份 + 回归通过」不构成豁免**。只有阶段 6 取得生效确认并回写基线后才允许 `--refresh`。
 
 `patch-template.js` 的补丁目标一律相对 `{root}`（默认当前工作目录）解析；不要依赖脚本自身目录，因为它位于 `{resources_root}/tools/`，上一级是 `shared/` 而非套件根或项目根。
 

@@ -48,7 +48,7 @@
 
 ## 执行动作
 
-1. 根据 `intake.md` 定位相关产品事实源对象；若事实源为空、未命中或不足以判断本次页面、数据、权限、流程、规则或原型影响，启动迭代驱动渐进建设：先从工作区自动检索可用证据，定义本次最小对象集和 L1/L2/L3 覆盖目标。
+1. 迭代开工、首次读取原型前，先运行 `node {resources_root}/tools/check-prototype-boundary.js <项目工作区路径> --init` 建立基线指纹（已有指纹则不覆盖；后续每次阶段 2/3 门禁复用该指纹校验 `baseline/` 只读）；然后开始按 `intake.md` 定位相关产品事实源对象；若事实源为空、未命中或不足以判断本次页面、数据、权限、流程、规则或原型影响，启动迭代驱动渐进建设：先从工作区自动检索可用证据，定义本次最小对象集和 L1/L2/L3 覆盖目标。
 2. 如存在前置依赖，读取 `pending-change-register.md` 和前置迭代冻结 PRD / 原型。
 3. 区分当前事实、待生效依赖、缺口和冲突。
 4. 读取直接和间接受影响对象。
@@ -61,7 +61,7 @@
 
 ## 门禁
 
-按 `checklists/stage-gate-check.md` 的阶段 2 检查；产品事实源质量按 `checklists/product-fact-quality-check.md` 检查。
+按 `checklists/stage-gate-check.md` 的阶段 2 检查（含「基线只读」硬门禁，以 `check-prototype-boundary.js` 退出码 0 为据）；产品事实源质量按 `checklists/product-fact-quality-check.md` 检查。
 
 ## 下一阶段
 

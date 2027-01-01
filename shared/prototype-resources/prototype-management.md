@@ -69,6 +69,6 @@ PRD、冻结记录和评审包引用原型时必须写明：
 3. 更新 `product-prototypes/baseline/prototype-map.md`。
 4. 提交 Git，并在 `product-fact-update-record.md` 记录 commit / tag。
 
-未确认生效的迭代原型不得回写 `baseline/`。
+未确认生效的迭代原型不得回写 `baseline/`。迭代开工前运行 `node {resources_root}/tools/check-prototype-boundary.js <工作区> --init` 建立 `baseline/.baseline-lock.json` 指纹，阶段 2/3 门禁逐文件比对（新增/删除/改动即判不通过），阶段 6 生效回写后再运行 `--refresh`；用户字面要求「合并到基线」但迭代未生效时，必须先按总控停机表确认。
 
 如果某个迭代原型已被后续迭代依赖，回写或取消时必须通知依赖方重检。

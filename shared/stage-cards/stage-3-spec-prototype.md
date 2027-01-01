@@ -67,7 +67,7 @@
 1. 识别所有涉及端 `{surface-id}`，不假定只有管理后台和移动端。
 2. 先写 `shared-context.md`，再写端侧 PRD，并在 PRD 中显式声明前置依赖。
 3. 新系统先生成 UI 方案卡和低保真核心页面结构，取得产品经理对关键取舍的确认；既有系统则对照基线原型、前置迭代原型和 `ui-system/` 判断复用、扩展或新增 UI 模式。
-4. 生成或修订 HTML 原型，并在原型 README 中记录前置原型依赖。
+4. 在 `product-prototypes/iterations/{iteration-id}/working/{surface-id}/` 生成或修订 HTML 原型（严禁改 `baseline/`），并在原型 README 中记录前置原型依赖；完成前运行 `node {resources_root}/tools/check-prototype-boundary.js <项目工作区路径>` 确认基线只读与路径声明一致。
 5. 对齐页面、字段、操作、状态、权限和验收项的稳定 ID。
 6. 写回原型路径、运行方式和引用信息。
 7. 按 `methods/delivery-docs/README.md` 生成公司模板《业务需求说明书》与 UAT 测试案例，并运行 `tools/build-delivery-docs.js check`（覆盖率、正反成对、章节结构）后 `emit` 出 `.docx` / `.xlsx`。
@@ -75,7 +75,7 @@
 
 ## 门禁
 
-按 `checklists/stage-gate-check.md` 的阶段 3 检查；PRD、原型与两份交付文档质量分别按对应专项 checklist 检查（交付文档用 `checklists/delivery-docs-check.md`）。
+按 `checklists/stage-gate-check.md` 的阶段 3 检查（含「基线只读」硬门禁，以 `check-prototype-boundary.js` 退出码 0 为据）；PRD、原型与两份交付文档质量分别按对应专项 checklist 检查（交付文档用 `checklists/delivery-docs-check.md`）。
 
 复述阶段 3 结论时，一并说明本迭代前端交接物（尺寸标注版 + 页面切图）是否已判定：已判定为需要但尚未产出的，按 `methods/prototype-design/dev-annotation-delivery.md` 在 `working/` 下补齐并跑 `check-dev-annotation.js` 到退出码 0 后再冻结；未判定的不得声称阶段 3 已完成，最终判定结论由阶段 4 冻结入口写入 `freeze-record.md`。
 

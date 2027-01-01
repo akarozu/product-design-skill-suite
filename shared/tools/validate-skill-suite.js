@@ -204,6 +204,24 @@ if (!workflowManifest.includes("enablement/enablement-record.md")) {
   errors.push("workflow.manifest.yaml 的 stage-4/stage-6 产出必须包含 enablement-record.md。");
 }
 
+// 原型基线只读三道闸不得被回退：总控停机表、阶段 2/3 硬门禁、指纹校验脚本与初始化锁
+const orchestratorSkill = read("product-design-orchestrator/SKILL.md");
+for (const token of ["必须停下", "未确认生效的迭代原型不得回写 `baseline/`", "check-prototype-boundary.js"]) {
+  if (!orchestratorSkill.includes(token)) {
+    errors.push(`product-design-orchestrator/SKILL.md 缺少未生效改基线停机约束：${token}。`);
+  }
+}
+if (!read("html-prototype-builder/SKILL.md").includes("严禁写入 `product-prototypes/baseline/`")) {
+  errors.push("html-prototype-builder/SKILL.md 缺少原型基线只读硬边界。");
+}
+const stage2Gate = stageGateCheck.split("## 5. 阶段 3")[0];
+const stage3Gate = (stageGateCheck.split("## 5. 阶段 3")[1] || "").split("## 6. 阶段 4")[0];
+for (const token of ["基线只读", "check-prototype-boundary.js"]) {
+  if (!stage2Gate.includes(token)) errors.push(`stage-gate-check.md 阶段 2 硬门禁缺少基线只读约束：${token}。`);
+  if (!stage3Gate.includes(token)) errors.push(`stage-gate-check.md 阶段 3 硬门禁缺少基线只读约束：${token}。`);
+}
+requireFile("shared/tools/check-prototype-boundary.js");
+
 // 阶段 4 两项强制判定（前端交接物 / 一线培训交付物）的记录与提效入口不得被回退
 const freezeTemplate = read("shared/templates/version-freeze.md");
 for (const token of ["前端交接物适用性", "8.1 一线培训交付物判定", "8.2 前端交接物判定"]) {
@@ -349,6 +367,12 @@ run(process.execPath, [path.join(packageOutput, "skills/scripts/init-product-des
     errors.push(`初始化工作区缺少文件：${relativePath}`);
   }
 });
+
+// 初始化工作区即带基线只读指纹，保证迭代开工前基线已锁定
+if (!fs.existsSync(path.join(workspaceRoot, "product-prototypes/baseline/.baseline-lock.json"))) {
+  errors.push("初始化工作区缺少 product-prototypes/baseline/.baseline-lock.json 基线指纹。");
+}
+run(process.execPath, [path.join(packageOutput, "skills/shared/tools/check-prototype-boundary.js"), workspaceRoot]);
 
 // 空工作区不应因"尚未登记 UI 规则"而失败：未建立规范属合法状态
 run(process.execPath, [path.join(packageOutput, "skills/shared/tools/lint-ui-system.js"), workspaceRoot]);

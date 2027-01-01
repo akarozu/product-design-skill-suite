@@ -7,6 +7,40 @@
 
 > 尚未发布的变更集中在此处。发布时把 "Unreleased" 标题替换为版本号 + 日期，并新增新的 Unreleased 段。
 
+## [v0.23.0] - 2026-12-28
+
+> 配套 git tag: `v0.23.0`。
+> 配套 GitHub Release: [v0.23.0](https://github.com/akarozu/product-design-skill-suite/releases/tag/v0.23.0)。
+
+原型基线只读三道闸落地，源于 crm-activity「迭代未生效即直接改写 `product-prototypes/baseline/`」违规复盘。
+
+### Added
+
+- `shared/tools/check-prototype-boundary.js`：**原型边界门禁**。比对 `product-prototypes/baseline/.baseline-lock.json` 的 SHA-256 逐文件指纹（新增/删除/改动即退出码 1），并校验未生效迭代的 PRD / 原型 README 的「原型路径 / 本地根路径 / 原型目录」声明不得指向 `baseline/`。`--init` 在迭代开工前建指纹（已有指纹拒绝覆盖）、`--refresh` 仅用于阶段 6 生效回写后、`--quiet` 静默。无指纹时仅做路径声明检查并输出 INFO（兼容存量工作区）。
+- `scripts/init-product-design-workspace.js`：初始化工作区时自动生成 `product-prototypes/baseline/.baseline-lock.json`。
+- `shared/tools/validate-skill-suite.js`：新增三道闸防回退断言（总控停机表、阶段 2/3 硬门禁、指纹校验脚本与初始化锁）。
+- `shared/checklists/stage-gate-check.md`：阶段 2 / 阶段 3 硬门禁新增「基线只读」行。
+
+### Changed
+
+- `product-design-orchestrator/SKILL.md`：停机表新增「未生效迭代原型被要求合并/回写 `baseline/`」**必须停下**行（两选项：派生到迭代目录 / 用户显式批准提前回写并记录偏离）；路由表新增「原型基线」行；总控说明补阶段 2/3 基线只读硬门禁与 `--init` / `--refresh` 时点。
+- `html-prototype-builder/SKILL.md`：第 2 步完成条件补硬边界「严禁写入 `product-prototypes/baseline/`」。
+- `shared/workflow/CODEX.md`：§4 停机项与 §6 红线同步基线只读与指纹校验。
+- `shared/stage-cards/stage-2-analysis.md`：迭代开工、首次读取原型前先运行 `--init` 建基线指纹；门禁含「基线只读」。
+- `shared/stage-cards/stage-3-spec-prototype.md`：原型一律生成到 `iterations/{iteration-id}/working/{surface-id}/`，完成前运行边界校验。
+- `shared/stage-cards/stage-6-fact-source-maintenance.md`：回写基线后运行 `--refresh` 刷新指纹（唯一允许改写 `baseline/` 的环节）。
+- `shared/checklists/stage-gate-check.md`：阶段 6「原型基线」行补 `--refresh`。
+- `shared/prototype-resources/prototype-management.md` §6：补指纹建立/比对/刷新流程与停机确认要求。
+- `shared/tools/lint-workspace.js`：由两层调度升为三层调度（事实层 / 规范层 / 原型边界），新增 `--only prototype`。
+- `shared/tools/README.md`：补 `check-prototype-boundary.js` 说明与三层调度描述。
+- `SUITE-MANIFEST.yaml` / `shared/workflow/workflow.manifest.yaml` `0.22` → `0.23`；`shared/workflow/skills.manifest.yaml` `updated` → `2026-12-28`。
+- `.workbuddy/memory/MEMORY.md` 与工作日志（2026-12-24 / 12-25 / 12-28）同步。
+
+### Notes
+
+- **「已备份 + 回归通过」不构成豁免**：基线漂移或未生效迭代路径误指 `baseline/` 一律退出码 1。
+- 校验：`validate-skill-suite.js` 在源与安装副本均通过（16 个 Skill，版本 0.23）；`lint-workspace.js` 与 `check-prototype-boundary.js` 在 crm-activity 工作区三层 0 error；临时工作区正负例验证（基线漂移 / 路径误指均 exit 1）。
+
 ## [v0.22.0] - 2026-12-16
 
 > 配套 git tag: `v0.22.0`。
